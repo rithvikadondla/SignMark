@@ -1,7 +1,12 @@
+Flask
+Werkzeug
+tensorflow
+opencv-python
 Pillow
 numpy
 pandas
 matplotlib
 scikit-learn
-opencv-python
-flask
+mediapipe
+pytest
+

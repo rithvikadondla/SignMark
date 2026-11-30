@@ -38,19 +38,67 @@ def config():
 @bp.get("/api/insights")
 def insights():
     reports = Path(current_app.config["REPORTS_DIR"])
-    f = reports / "model_insights.json"
-    if not f.exists():
+    source = reports / "model_insights.json"
+    if not source.exists():
         return ok({"available": False, "message": "Evaluation has not been completed yet."})
-    data = json.loads(f.read_text(encoding="utf-8"))
-    images = [{"title": "Model comparison", "file": "model_comparison.png"},
-              {"title": "Per-class F1 (best model per task)", "file": "per_class_f1.png"}]
+    data = json.loads(source.read_text(encoding="utf-8"))
+    model_names = {
+        "cnn": "Convolutional neural network (CNN)",
+        "mobilenetv2": "MobileNetV2 (transfer learning)",
+        "random_forest": "Random Forest (32×32 pixel features)",
+        "svm_rbf": "RBF SVM (32×32 pixel features)",
+        "landmarks_mlp": "MLP (63 hand-landmark features)",
+        "landmarks_random_forest": "Random Forest (63 hand-landmark features)",
+        "landmarks_svm_rbf": "RBF SVM (63 hand-landmark features)",
+    }
+    def model_label(model_id):
+        return model_names.get(model_id, str(model_id or "Model").replace("_", " "))
+
+    images = [
+        {"title": "Model comparison", "description": "Held-out test accuracy and macro F1 across the evaluated models.", "file": "model_comparison.png"},
+        {"title": "Per-class F1 · active models", "description": "Class-level F1 scores for the models currently used by Sign Studio.", "file": "per_class_f1.png"},
+        {"title": "Training image balance", "description": "Number of training images available for each class.", "file": "class_distribution.png"},
+    ]
+    task_labels = {"alphabet": "Alphabet", "numbers": "Numbers", "phrases": "Phrases"}
     for task, info in data.get("tasks", {}).items():
-        if info.get("available") and info.get("confusion_matrix_file"):
-            images.append({"title": f"{task}: confusion matrix", "file": info["confusion_matrix_file"]})
-    models = [{"task": t, "algorithm": m["model"], "accuracy": m["accuracy"], "precision": m["precision_macro"],
-               "recall": m["recall_macro"], "f1": m["f1_macro"]}
-              for t, info in data.get("tasks", {}).items() if info.get("available") for m in info["models"]]
-    images = [dict(i, url=f"/reports/{i['file']}") for i in images if (reports / i["file"]).exists()]
+        if not info.get("available"):
+            continue
+        active = info.get("deployed_model") or {}
+        model_id = active.get("model") or info.get("details_describe")
+        if info.get("confusion_matrix_file"):
+            images.append({
+                "title": f"{task_labels.get(task, task.title())} · {model_label(model_id)} confusion matrix",
+                "description": "Held-out test predictions. Darker cells show more examples in that true/predicted class pair.",
+                "file": info["confusion_matrix_file"],
+            })
+        if model_id:
+            history_file = f"{task}_{model_id}_training_history.png"
+            if (reports / history_file).exists():
+                images.append({
+                    "title": f"{task_labels.get(task, task.title())} · {model_label(model_id)} training history",
+                    "description": "Training and validation loss and accuracy across epochs.",
+                    "file": history_file,
+                })
+    images = [dict(image, url=f"/reports/{image['file']}") for image in images if (reports / image["file"]).is_file()]
+    models = []
+    for task, info in data.get("tasks", {}).items():
+        if not info.get("available"):
+            continue
+        for model in info.get("models", []):
+            model_id = model.get("model")
+            models.append({
+                "task": task,
+                "algorithm": model_id,
+                "family": model.get("family"),
+                "features": model.get("features"),
+                "images": model.get("images"),
+                "accuracy": model.get("accuracy"),
+                "precision": model.get("precision_macro"),
+                "recall": model.get("recall_macro"),
+                "f1": model.get("f1_macro"),
+                "validation_accuracy": model.get("validation_accuracy"),
+                "deployed": model.get("deployed", False),
+            })
     return ok({"available": True, "generated": data.get("generated"), "models": models,
                "tasks": data.get("tasks"), "images": images, "notes": data.get("limitations", [])})
 

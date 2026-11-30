@@ -10,12 +10,14 @@ from src.api.routes_auth import current_user
 
 bp = Blueprint("pages", __name__)
 PAGES = [("/", "landing.html", False), ("/index", "index.html", False), ("/auth", "auth.html", False), ("/home", "home.html", True),
-         ("/studio", "studio.html", True), ("/dictionary", "dictionary.html", True),
+         ("/quiz", "quiz.html", True), ("/studio", "studio.html", True), ("/dictionary", "dictionary.html", True),
          ("/insights", "insights.html", True), ("/about", "about.html", True)]
 
 
 def make_view(template, needs_login):
     def view():
+        if template in ("landing.html", "index.html") and "user_id" in session:
+            return redirect("/home")
         if needs_login and current_app.config["REQUIRE_LOGIN"] and "user_id" not in session:
             return redirect("/auth")
         if (Path(current_app.template_folder) / template).exists():

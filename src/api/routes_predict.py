@@ -33,16 +33,22 @@ def decode_image(data):
 
 
 def get_task(mode):
-    task = normalize_mode(mode)
+    raw_mode = str(mode or "").strip().lower()
+    svc = current_app.extensions["signmark_models"]
+    if raw_mode == "auto":
+        if not any(svc.available(task) for task in ("alphabet", "numbers", "phrases")):
+            raise ApiError("MODEL_NOT_AVAILABLE", "No sign models are available yet.", 503)
+        return "auto"
+    task = normalize_mode(raw_mode)
     if task is None:
-        raise ApiError("BAD_MODE", "mode must be 'alphabet', 'number' or 'phrase'.")
-    if not current_app.extensions["signmark_models"].available(task):
+        raise ApiError("BAD_MODE", "mode must be 'auto', 'alphabet', 'number' or 'phrase'.")
+    if not svc.available(task):
         raise ApiError("MODEL_NOT_AVAILABLE", f"The {mode} model is not available yet.", 503)
     return task
 
 
-def frame_from_json(body):
-    """Read the base64 image from a JSON body (a data URL or plain base64)."""
+def frame_from_json(body, task):
+    """Decode a camera frame; honor a hand crop already centered by MediaPipe."""
     if not isinstance(body, dict) or not isinstance(body.get("image"), str):
         raise ApiError("VALIDATION_ERROR", "JSON body with an 'image' field (base64) is required.")
     text = body["image"].split(",", 1)[-1]
@@ -52,7 +58,16 @@ def frame_from_json(body):
         raw = base64.b64decode(text, validate=True)
     except (binascii.Error, ValueError):
         raise ApiError("BAD_IMAGE", "The image is not valid base64.")
-    return decode_image(raw)
+    rgb = decode_image(raw)
+
+    # Untargeted full-frame callers use the centered camera guide for alphabet/numbers.
+    if task in ("alphabet", "numbers") and body.get("hand_crop") is not True:
+        height, width = rgb.shape[:2]
+        side = max(1, round(min(height, width) * 0.8))
+        left = (width - side) // 2
+        top = (height - side) // 2
+        rgb = rgb[top:top + side, left:left + side]
+    return rgb
 
 
 def run_prediction(task, rgb):
@@ -66,9 +81,44 @@ def run_prediction(task, rgb):
 
 
 def prediction_payload(task, result):
-    return {"mode": PUBLIC_KEY[task], "hand_detected": None, "status": result["status"],
+    return {"mode": PUBLIC_KEY[task], "detected_mode": PUBLIC_KEY[task],
+            "hand_detected": None, "status": result["status"],
             "label": result["label"], "confidence": result["confidence"], "top3": result["top3"],
             "landmarks": None, "threshold": result["threshold"], "message": result["message"]}
+
+
+def run_auto_prediction(rgb, camera_frame=False):
+    svc = current_app.extensions["signmark_models"]
+    try:
+        return svc.predict_auto(rgb, camera_frame=camera_frame)
+    except LookupError as e:
+        raise ApiError("MODEL_NOT_AVAILABLE", str(e), 503)
+    except Exception as e:
+        raise ApiError("SERVER_ERROR", f"Prediction failed: {e}", 500)
+
+
+def capture_feedback(rgb):
+    """Give simple image-quality tips without claiming that a hand was detected."""
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    brightness = float(np.mean(gray))
+    sharpness = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+    tips = []
+    if brightness < 48:
+        tips.append("The frame looks dark. Add light in front of your hand.")
+    elif brightness > 215:
+        tips.append("The frame looks very bright. Avoid glare and strong backlight.")
+    if sharpness < 24:
+        tips.append("The frame looks blurry. Hold your hand and camera steady.")
+    if not tips:
+        tips.append("Lighting and image clarity look good. Keep your full hand inside the guide.")
+    return {"tips": tips, "brightness": round(brightness, 1), "sharpness": round(sharpness, 1)}
+
+
+def auto_prediction_payload(result):
+    return {"mode": "auto", "detected_mode": PUBLIC_KEY[result["detected_task"]],
+            "hand_detected": None, "status": result["status"], "label": result["label"],
+            "confidence": result["confidence"], "top3": result["top3"], "landmarks": None,
+            "threshold": result["threshold"], "message": result["message"]}
 
 
 @bp.post("/api/predict/image")
@@ -81,6 +131,8 @@ def predict_image():
         raise ApiError("BAD_FILE_TYPE", "Only JPG, JPEG and PNG images are accepted.")
     task = get_task(request.form.get("mode"))
     rgb = decode_image(file.read())
+    if task == "auto":
+        return ok(auto_prediction_payload(run_auto_prediction(rgb)))
     return ok(prediction_payload(task, run_prediction(task, rgb)))
 
 
@@ -88,8 +140,13 @@ def predict_image():
 def predict_frame():
     body = request.get_json(silent=True)
     task = get_task((body or {}).get("mode"))
-    rgb = frame_from_json(body)
-    return ok(prediction_payload(task, run_prediction(task, rgb)))
+    rgb = frame_from_json(body, task)
+    if task == "auto":
+        result = auto_prediction_payload(run_auto_prediction(rgb, camera_frame=True))
+    else:
+        result = prediction_payload(task, run_prediction(task, rgb))
+    result["capture_feedback"] = capture_feedback(rgb)
+    return ok(result)
 
 
 @bp.post("/api/practice/check")
@@ -102,7 +159,7 @@ def practice_check():
     svc = current_app.extensions["signmark_models"]
     if not isinstance(expected, str) or expected not in svc.class_names(task):
         raise ApiError("VALIDATION_ERROR", "expected_label must be one of the classes for this mode.")
-    result = run_prediction(task, frame_from_json(body))
+    result = run_prediction(task, frame_from_json(body, task))
     if result["status"] != "confident":
         state, msg = "yellow", "Adjusting... hold your hand steady in the box."
     elif result["label"] == expected:

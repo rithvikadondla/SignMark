@@ -1,338 +1,2289 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F3A">
+    <meta name="description"
+        content="SignMark supports American Sign Language (ASL) learning and sign recognition through AI-powered technology.">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo1.png') }}">
+    <title>SignMark | Every Sign Leaves a Meaningful Mark</title>
 
-    <title>SignMark | Breaking Communication Barriers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="/static/css/style.css">
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --cream: #F8FAFF;
+            --royal: #4169E1;
+            --royal-dark: #3156C5;
+            --navy: #0B1F3A;
+            --blue-soft: #A9BDEB;
+            --blue-pale: #DCE5F5;
+            --text: #26364C;
+            --muted: #748197;
+            --border: #E5EAF3;
+            --shadow: 0 18px 50px rgba(11, 31, 58, .09);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--white);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1160px, calc(100% - 48px));
+            margin: auto;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(229, 234, 242, .85);
+        }
+
+        .nav-inner {
+            min-height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--navy);
+            font-weight: 800;
+            font-size: 1.42rem;
+            letter-spacing: -.8px;
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, #4169E1, #3156C5);
+            color: var(--white);
+            font-family: "Playfair Display", serif;
+            font-size: 1.45rem;
+            box-shadow: 0 6px 15px rgba(65, 105, 225, .2);
+        }
+
+        .brand-dot {
+            color: var(--royal);
+        }
+
+        .brand-logo {
+            display: block;
+            width: 174px;
+            max-height: 44px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: #53627A;
+            font-size: .94rem;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--royal);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            min-height: 46px;
+            padding: 0 21px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            font-weight: 700;
+            font-size: .94rem;
+            transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--royal);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(65, 105, 225, .2);
+        }
+
+        .btn-primary:hover {
+            background: var(--royal-dark);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--navy);
+            border-color: #D8E0ED;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--royal);
+            color: var(--royal);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 43px;
+            height: 43px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            border-radius: 11px;
+            color: var(--navy);
+            font-size: 1.35rem;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 92px 0 96px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(169, 189, 235, .27), transparent 27%),
+                linear-gradient(115deg, #FFFFFF 0%, #FFFFFF 52%, #F7F9FE 100%);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(65, 105, 225, .10);
+            border-radius: 50%;
+            right: -170px;
+            bottom: -210px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            align-items: center;
+            gap: 64px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--royal-dark);
+            background: #EDF2FF;
+            border: 1px solid #DCE6FF;
+            border-radius: 100px;
+            padding: 8px 14px;
+            font-size: .79rem;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--royal);
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--navy);
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.8rem, 5.2vw, 4.65rem);
+            line-height: 1.12;
+            letter-spacing: -1.8px;
+            margin: 24px 0 21px;
+            max-width: 650px;
+        }
+
+        .hero h1 span {
+            color: var(--royal);
+        }
+
+        .hero-copy {
+            max-width: 550px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            line-height: 1.85;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 32px;
+        }
+
+        .hero-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 26px;
+            color: #718096;
+            font-size: .87rem;
+        }
+
+        .hero-note span {
+            color: var(--royal);
+            font-weight: 800;
+        }
+
+        /* Cinematic interactive ASL preview */
+        .hero-demo-wrap {
+            isolation: isolate;
+        }
+
+        .hero-demo-card {
+            position: relative;
+            z-index: 2;
+            justify-self: end;
+            margin-right: 4%;
+            width: min(84%, 430px);
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, .85);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .74);
+            box-shadow: 0 28px 80px rgba(11, 31, 58, .16);
+            backdrop-filter: blur(10px);
+            animation: demoFloat 6s ease-in-out infinite;
+        }
+
+        .hero-demo-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .hero-demo-head h2 {
+            font: 600 1.45rem "Playfair Display", serif;
+            margin-top: 5px;
+        }
+
+        .hero-live-dot {
+            width: 11px;
+            height: 11px;
+            flex: 0 0 11px;
+            border-radius: 50%;
+            background: #36A77B;
+            box-shadow: 0 0 0 6px rgba(54, 167, 123, .12);
+        }
+
+        .hero-sign-stage {
+            position: relative;
+            display: grid;
+            place-items: center;
+            min-height: 245px;
+            margin: 20px 0 16px;
+            overflow: hidden;
+            border-radius: 23px;
+            border: 1px solid #E7ECF5;
+            background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #F2F5FC 70%, #E8EEF9 100%);
+        }
+
+        .hero-sign-stage::before,
+        .hero-sign-stage::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(65, 105, 225, .10);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-sign-stage::before {
+            width: 205px;
+            height: 205px;
+        }
+
+        .hero-sign-stage::after {
+            width: 255px;
+            height: 255px;
+        }
+
+        .hero-sign-stage img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 245px;
+            object-fit: contain;
+            padding: 12px;
+        }
+
+        .hero-sign-fallback {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: var(--royal);
+        }
+
+        .hero-sign-fallback span {
+            font: 700 7.2rem/.95 "Playfair Display", serif;
+            text-shadow: 0 10px 28px rgba(65, 105, 225, .15);
+        }
+
+        .hero-sign-fallback small {
+            color: var(--muted);
+            font-size: .72rem;
+        }
+
+        .hero-sign-caption {
+            position: absolute;
+            z-index: 2;
+            right: 14px;
+            bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 11px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, .92);
+            border: 1px solid #E5EAF2;
+        }
+
+        .hero-sign-caption span {
+            color: var(--muted);
+            font-size: .61rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .hero-sign-caption strong {
+            color: var(--navy);
+            font-size: .9rem;
+        }
+
+        .hero-sign-picker {
+            display: flex;
+            justify-content: center;
+            gap: 9px;
+        }
+
+        .hero-letter-nav {
+            width: 36px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #DDE5F3;
+            border-radius: 12px;
+            background: #F5F7FC;
+            color: var(--navy);
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1;
+            transition: transform .2s, background .2s, border-color .2s;
+        }
+
+        .hero-letter-nav:hover,
+        .hero-letter-nav:focus-visible {
+            transform: translateY(-2px);
+            border-color: var(--royal);
+            background: #EAF0FF;
+            outline: none;
+        }
+
+        .hero-letter {
+            width: 39px;
+            height: 39px;
+            border: 1px solid #DDE5F3;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--navy);
+            font-weight: 800;
+            transition: transform .2s, background .2s, color .2s, border-color .2s;
+        }
+
+        .hero-letter:hover {
+            transform: translateY(-3px);
+            border-color: var(--royal);
+        }
+
+        .hero-letter.active {
+            color: #fff;
+            background: var(--royal);
+            border-color: var(--royal);
+            box-shadow: 0 7px 18px rgba(65, 105, 225, .24);
+        }
+
+        .hero-demo-foot {
+            margin-top: 13px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .73rem;
+        }
+
+        @keyframes demoFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(.3deg);
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(-.3deg);
+            }
+        }
+
+        @media (max-width:700px) {
+            .hero-demo-card {
+                width: min(100%, 430px);
+                justify-self: center;
+                margin-right: 0;
+                padding: 19px;
+            }
+
+            .hero-sign-stage,
+            .hero-sign-stage img {
+                min-height: 215px;
+                height: 215px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-demo-card {
+                animation: none;
+            }
+
+            .hero-letter {
+                transition: none;
+            }
+        }
+
+        /* Fixed, retractable SignMark logo launcher for the existing alphabet preview. */
+        .preview-dock { position: relative; z-index: 1200; }
+        .preview-launcher {
+            position: fixed; z-index: 1210; top: 54%; right: 0;
+            width: 70px; height: 70px; display: grid; place-items: center;
+            padding: 10px 27px 10px 9px; overflow: visible;
+            border: 1px solid rgba(255,255,255,.9); border-radius: 20px 0 0 20px;
+            background: linear-gradient(145deg, #fff, #edf2ff);
+            box-shadow: 0 0 22px rgba(65,105,225,.34), 0 12px 32px rgba(22,43,94,.2); cursor: pointer;
+            transform: translateX(42%) translateY(-50%);
+            transition: transform .32s cubic-bezier(.2,.75,.25,1), box-shadow .25s ease, filter .25s ease;
+        }
+        .preview-launcher:hover, .preview-launcher:focus-visible {
+            transform: translateX(0) translateY(-50%);
+            box-shadow: 0 0 0 4px rgba(65,105,225,.13), 0 0 28px rgba(65,105,225,.55), 0 14px 34px rgba(22,43,94,.24);
+            filter: saturate(1.12);
+        }
+        .preview-dock.open .preview-launcher {
+            transform: translateX(0) translateY(-50%);
+            box-shadow: 0 0 0 4px rgba(65,105,225,.13), 0 0 28px rgba(65,105,225,.55), 0 14px 34px rgba(22,43,94,.24);
+            filter: saturate(1.12);
+        }
+        .preview-launcher img { position: relative; z-index: 1; width: 43px; height: 43px; object-fit: contain; }
+        .preview-launcher-glow {
+            position: absolute; inset: -5px; border: 2px solid rgba(65,105,225,.58);
+            border-radius: 23px 0 0 23px; opacity: .72; pointer-events: none;
+            animation: previewGlow 2.1s ease-out infinite;
+        }
+        .preview-dock.open .preview-launcher-glow { animation-duration: 1.5s; opacity: .9; }
+        @keyframes previewGlow {
+            0% { opacity: .8; transform: scale(.96); }
+            100% { opacity: 0; transform: scale(1.22); }
+        }
+        .preview-panel.hero-demo-card {
+            position: fixed; z-index: 1205; top: 50%; right: 84px;
+            width: min(430px, calc(100vw - 102px)); max-height: calc(100dvh - 28px);
+            margin: 0; overflow-y: auto; overscroll-behavior: contain; animation: none;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transform: translate(18px, -50%);
+            transition: transform .36s cubic-bezier(.2,.75,.25,1), opacity .24s ease, visibility .24s;
+        }
+        .preview-dock.open .preview-panel.hero-demo-card {
+            opacity: 1; visibility: visible; pointer-events: auto; transform: translate(0, -50%);
+        }
+        .preview-close {
+            position: absolute; z-index: 3; top: 13px; right: 14px; width: 34px; height: 34px;
+            border: 1px solid #e1e7f2; border-radius: 50%; background: rgba(255,255,255,.92);
+            color: #24365d; font-size: 1.35rem; line-height: 1; cursor: pointer;
+        }
+        .preview-panel .hero-demo-head { padding-right: 38px; }
+        @media (max-width: 700px) {
+            .preview-panel.hero-demo-card { top: auto; right: 14px; bottom: 90px; width: calc(100vw - 28px); max-height: calc(100dvh - 110px); padding: 16px; border-radius: 22px; transform: translateY(12px); }
+            .preview-dock.open .preview-panel.hero-demo-card { transform: translateY(0); }
+            .preview-launcher { top: auto; right: 0; bottom: 18px; transform: translateX(42%); }
+            .preview-launcher:hover, .preview-launcher:focus-visible,
+            .preview-dock.open .preview-launcher { transform: translateX(0); }
+            .preview-panel .hero-sign-stage, .preview-panel .hero-sign-stage img { min-height: 190px; height: 190px; }
+            .preview-panel .hero-sign-fallback span { font-size: 5.8rem; }
+            .preview-panel .hero-sign-picker { gap: 5px; }
+            .preview-panel .hero-letter { width: 34px; height: 35px; }
+            .preview-panel .hero-letter-nav { width: 31px; height: 35px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .preview-launcher, .preview-panel.hero-demo-card { transition: none; }
+            .preview-launcher-glow { animation: none; opacity: .78; }
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            min-height: 440px;
+            position: relative;
+            display: grid;
+            place-items: center;
+        }
+
+        .visual-backdrop {
+            position: absolute;
+            z-index: 0;
+            left: 0;
+            top: 50%;
+            width: min(100%, 450px);
+            height: 390px;
+            background:
+                linear-gradient(90deg, rgba(248,250,255,.14), rgba(248,250,255,.34)),
+                url("{{ url_for('static', filename='ladybg2.jpeg') }}") left center / cover no-repeat;
+            border-radius: 48% 48% 26px 26px;
+            transform: translateY(-50%) rotate(3deg) scaleX(-1);
+        }
+
+        .visual-card {
+            position: relative;
+            z-index: 2;
+            width: min(88%, 390px);
+            min-height: 330px;
+            padding: 30px;
+            background: rgba(255, 255, 255, .78);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, .9);
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .visual-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .visual-label {
+            font-size: .78rem;
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .visual-pill {
+            background: #EAF0FF;
+            color: var(--royal-dark);
+            padding: 6px 11px;
+            border-radius: 50px;
+            font-size: .72rem;
+            font-weight: 800;
+        }
+
+        .hand-illustration {
+            height: 190px;
+            display: grid;
+            place-items: center;
+            color: var(--royal);
+        }
+
+        .hand-illustration svg {
+            width: 155px;
+            height: 155px;
+        }
+
+        .visual-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .visual-bottom strong {
+            display: block;
+            color: var(--navy);
+            font-size: .95rem;
+        }
+
+        .visual-bottom small {
+            color: var(--muted);
+            font-size: .77rem;
+        }
+
+        .visual-check {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #EAF0FF;
+            color: var(--royal);
+            font-weight: 900;
+        }
+
+        .floating-tag {
+            position: absolute;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 10px 28px rgba(11, 31, 58, .09);
+            color: var(--navy);
+            font-size: .82rem;
+            font-weight: 700;
+        }
+
+        .floating-tag.one {
+            top: 48px;
+            left: 0;
+        }
+
+        .floating-tag.two {
+            right: -5px;
+            bottom: 45px;
+        }
+
+        .floating-tag span {
+            color: var(--royal);
+            margin-right: 6px;
+        }
+
+        /* Trust strip */
+        .trust-strip {
+            background: var(--cream);
+            border-top: 1px solid #F0EBDD;
+            border-bottom: 1px solid #F0EBDD;
+            padding: 24px 0;
+        }
+
+        .trust-inner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 42px;
+            flex-wrap: wrap;
+            color: #66758A;
+            font-size: .88rem;
+            font-weight: 700;
+        }
+
+        .trust-inner span {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .trust-inner b {
+            color: var(--royal);
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        section.content-section {
+            padding: 92px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 48px;
+        }
+
+        .section-kicker {
+            color: var(--royal);
+            text-transform: uppercase;
+            font-weight: 800;
+            font-size: .78rem;
+            letter-spacing: 1.3px;
+        }
+
+        .section-heading h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.1rem, 4vw, 3.15rem);
+            line-height: 1.2;
+            margin: 13px 0 15px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--white);
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: #C9D6F2;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            background: #EDF2FF;
+            color: var(--royal);
+            font-size: 1.45rem;
+            margin-bottom: 22px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            font-size: .93rem;
+            line-height: 1.8;
+        }
+
+        /* How it works */
+        .how-section {
+            background: var(--cream);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            position: relative;
+            padding: 29px;
+            background: rgba(255, 255, 255, .82);
+            border: 1px solid #EFE9DE;
+            border-radius: var(--radius);
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 13px;
+            font-weight: 800;
+            margin-bottom: 21px;
+        }
+
+        .step-card h3 {
+            font-size: 1.12rem;
+            margin-bottom: 9px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: .92rem;
+            line-height: 1.8;
+        }
+
+        /* Mission */
+        .mission-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 48px;
+            padding: 55px;
+            border-radius: 30px;
+            background: var(--navy);
+            color: var(--white);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .mission-panel::after {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 50%;
+            right: -120px;
+            top: -170px;
+        }
+
+        .mission-panel h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--white);
+            font-size: clamp(2rem, 3.5vw, 2.8rem);
+            line-height: 1.2;
+            margin: 12px 0 17px;
+        }
+
+        .mission-panel p {
+            color: #C7D2E2;
+            line-height: 1.85;
+        }
+
+        .mission-panel .section-kicker {
+            color: #A9BDEB;
+        }
+
+        .mission-quote {
+            padding: 27px;
+            border: 1px solid rgba(255, 255, 255, .17);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, .06);
+            color: #F5F7FC;
+            font-family: "Playfair Display", serif;
+            font-size: 1.45rem;
+            line-height: 1.5;
+        }
+
+        .mission-quote small {
+            display: block;
+            margin-top: 17px;
+            color: #A9BDEB;
+            font-family: "DM Sans", sans-serif;
+            font-size: .78rem;
+            font-weight: 700;
+        }
+
+        /* CTA and footer */
+        .cta-section {
+            padding: 75px 0 90px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            color: var(--navy);
+            margin-bottom: 13px;
+        }
+
+        .cta-section p {
+            color: var(--muted);
+            margin: 0 auto 26px;
+            max-width: 570px;
+        }
+
+        footer {
+            background: #08182D;
+            color: #C6D0DE;
+            padding: 35px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        footer .brand {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        footer .brand-mark {
+            background: var(--royal);
+        }
+
+        .footer-copy {
+            font-size: .82rem;
+            color: #AAB7C8;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            font-size: .84rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid {
+                gap: 25px;
+            }
+
+            .hero-visual {
+                min-height: 390px;
+            }
+
+            .feature-grid,
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .mission-panel {
+                padding: 38px;
+                gap: 25px;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                width: min(100% - 34px, 560px);
+            }
+
+            .nav-inner {
+                min-height: 68px;
+            }
+
+            .menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 68px;
+                left: 0;
+                right: 0;
+                padding: 20px 25px 24px;
+                background: var(--white);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: stretch;
+                gap: 17px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-actions .btn-outline {
+                display: none;
+            }
+
+            .hero {
+                padding: 65px 0 58px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.65rem, 12vw, 3.7rem);
+            }
+
+            .hero-visual {
+                min-height: 390px;
+                margin-top: 10px;
+            }
+
+            .floating-tag.one {
+                left: -2px;
+            }
+
+            .floating-tag.two {
+                right: -2px;
+            }
+
+            section.content-section {
+                padding: 70px 0;
+            }
+
+            .feature-grid,
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-panel {
+                grid-template-columns: 1fr;
+                padding: 30px 24px;
+            }
+
+            .trust-inner {
+                gap: 17px 25px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+
+
+        /* =========================================
+   SIGNMARK INDEX — ICE BLUE VISUAL THEME
+   ========================================= */
+
+        :root {
+            --cream: #EAF3FF;
+            --green: #EAF3FF;
+            --green-deep: #0B1F3A;
+            --green-soft: #4169E1;
+        }
+
+        /* Hero */
+        .hero {
+            background:
+                radial-gradient(circle at 85% 20%, rgba(169, 189, 235, .35), transparent 28%),
+                linear-gradient(115deg, #EAF3FF 0%, #F5F8FF 55%, #FFFFFF 100%);
+        }
+
+        .hero::after {
+            border-color: rgba(65, 105, 225, .14);
+        }
+
+        /* Small decorative sign strip */
+        .sign-divider {
+            padding: 22px 0;
+            background: #EAF3FF;
+            overflow: hidden;
+        }
+
+        .sign-track {
+            gap: clamp(9px, 1.3vw, 16px);
+        }
+
+        .sign-tile {
+            width: clamp(42px, 5.3vw, 76px);
+            flex: 0 0 auto;
+            aspect-ratio: 1;
+            border-radius: 13px;
+            background: #FFFFFF;
+            border: 1px solid #DCE5F5;
+            box-shadow: 0 5px 14px rgba(11, 31, 58, .07);
+            overflow: hidden;
+        }
+
+        .sign-tile:nth-child(even) {
+            transform: translateY(5px);
+        }
+
+        .sign-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Trust strip */
+        .trust-strip {
+            background: #F2F6FF;
+            border-color: #E0E9F8;
+        }
+
+        /* How it works */
+        .how-section {
+            background: #F2F6FF;
+        }
+
+        .step-card {
+            background: #FFFFFF;
+            border-color: #E0E9F8;
+        }
+
+        /* Sign language, redefined */
+        .green-band {
+            background: #EAF3FF;
+            color: #0B1F3A;
+            border-radius: 0;
+        }
+
+        .green-band::before {
+            border-color: rgba(65, 105, 225, .13);
+        }
+
+        .green-copy {
+            color: #0B1F3A;
+        }
+
+        .green-kicker {
+            color: #4169E1;
+        }
+
+        .green-band h2 {
+            color: #0B1F3A;
+        }
+
+        .green-band h2 em {
+            color: #4169E1;
+        }
+
+        .green-band p.lead {
+            color: #52647C;
+        }
+
+        .green-points li {
+            color: #344963;
+            border-left-color: #4169E1;
+        }
+
+        .green-points b {
+            color: #0B1F3A;
+        }
+
+        /* Small sign illustrations instead of oversized tiles */
+        .green-signs {
+            max-width: 190px;
+            gap: 12px;
+        }
+
+        .green-tile {
+            width: 76px;
+            aspect-ratio: 1;
+            border-radius: 14px;
+            background: #FFFFFF;
+            color: #0B1F3A;
+            font-size: 1.8rem;
+            box-shadow: 0 7px 20px rgba(11, 31, 58, .08);
+            border: 1px solid #DCE5F5;
+        }
+
+        .green-tile:nth-child(even) {
+            margin-top: 12px;
+        }
+
+        .green-tile img {
+            object-fit: contain;
+        }
+
+        /* Scrolling sign experience */
+        .motion {
+            background: #FFFFFF;
+        }
+
+        .motion-panel {
+            background: #EAF3FF;
+            color: #0B1F3A;
+            border: 1px solid #DCE5F5;
+        }
+
+        .motion-panel::after {
+            border-color: rgba(65, 105, 225, .15);
+        }
+
+        .motion-panel h2 {
+            color: #0B1F3A;
+        }
+
+        .motion-steps li {
+            background: rgba(255, 255, 255, .75);
+            color: #52647C;
+        }
+
+        .motion-steps li.active {
+            background: #4169E1;
+            color: #FFFFFF;
+        }
+
+        .motion-card {
+            background: #F2F6FF;
+            border-color: #DCE5F5;
+        }
+
+        .motion-letters span {
+            background: #EAF3FF;
+            color: #0B1F3A;
+        }
+
+        .motion-letters span.active {
+            background: #4169E1;
+            color: #FFFFFF;
+        }
+
+        /* Footer sign strip */
+        .sign-divider.on-dark {
+            background: #08182D;
+        }
+
+        .sign-divider.on-dark .sign-tile {
+            background: rgba(255, 255, 255, .07);
+            border-color: rgba(255, 255, 255, .15);
+            box-shadow: none;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 700px) {
+            .sign-divider {
+                padding: 17px 0;
+            }
+
+            .sign-tile {
+                width: 46px;
+                border-radius: 10px;
+            }
+
+            .green-signs {
+                max-width: 180px;
+                justify-self: center;
+            }
+
+            .green-tile {
+                width: 68px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+
+            .green-copy,
+            .green-tile {
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+
+        /* SignMark wordmark: a small hand sign replaces the dot of the i */
+        .wm {
+            display: inline-block;
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -.4px;
+            white-space: nowrap;
+            line-height: 1
+        }
+
+        .wm .wm-sign {
+            font-style: italic;
+            color: inherit
+        }
+
+        .wm .wm-i {
+            position: relative;
+            display: inline-block;
+            color: inherit
+        }
+
+        .wm .wm-hand {
+            position: absolute;
+            left: 50%;
+            top: -.2em;
+            width: .5em;
+            height: .5em;
+            transform: translateX(-50%) rotate(-8deg);
+            fill: none;
+            stroke: var(--wm-mark, #4169E1);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round
+        }
+
+        .wm .wm-mark,
+        .wm .wm-dot {
+            color: var(--wm-mark, #4169E1);
+            font-style: normal
+        }
+
+        .welcome-panel .wm,
+        footer .wm,
+        .site-footer .wm {
+            --wm-mark: #A9BDEB
+        }
+
+        /* ---- hand-sign divider (fingerspells SIGNMARK with the project's own sign images) ---- */
+        :root {
+            --green: #17724F;
+            --green-deep: #0F5A3E;
+            --green-soft: #CFEFDC
+        }
+
+        .sign-divider {
+            padding: 30px 0;
+            background: var(--white);
+            overflow: hidden
+        }
+
+        .sign-divider.is-empty {
+            display: none
+        }
+
+        .sign-track {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: clamp(7px, 1.5vw, 16px);
+            will-change: transform
+        }
+
+        .sign-tile {
+            width: clamp(38px, 7.4vw, 78px);
+            aspect-ratio: 1;
+            border-radius: 18%;
+            overflow: hidden;
+            background: var(--blue-pale);
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 16px rgba(11, 31, 58, .08)
+        }
+
+        .sign-tile:nth-child(even) {
+            transform: translateY(8px)
+        }
+
+        .sign-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block
+        }
+
+        .sign-divider.on-dark {
+            background: #08182D
+        }
+
+        .sign-divider.on-dark .sign-tile {
+            border-color: rgba(255, 255, 255, .15);
+            box-shadow: none
+        }
+
+        /* ---- green statement section ---- */
+        .green-band {
+            position: relative;
+            background: var(--green);
+            color: #fff;
+            padding: clamp(80px, 12vw, 140px) 0;
+            overflow: hidden;
+            border-radius: 0 0 calc(var(--p, 0) * 64px) calc(var(--p, 0) * 64px)
+        }
+
+        .green-band::before {
+            content: "";
+            position: absolute;
+            width: 640px;
+            height: 640px;
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 50%;
+            right: -260px;
+            top: -220px
+        }
+
+        .green-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 56px;
+            align-items: center
+        }
+
+        .green-copy {
+            transform: translateY(calc(var(--p, 0) * -36px));
+            opacity: calc(1 - var(--p, 0) * .55)
+        }
+
+        .green-kicker {
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            font-weight: 800;
+            font-size: .78rem;
+            color: var(--green-soft)
+        }
+
+        .green-band h2 {
+            font-family: "Playfair Display", serif;
+            color: #fff;
+            font-size: clamp(2.7rem, 6.4vw, 5.4rem);
+            line-height: 1.03;
+            letter-spacing: -2px;
+            margin: 18px 0 24px
+        }
+
+        .green-band h2 em {
+            color: var(--green-soft);
+            font-style: italic
+        }
+
+        .green-band p.lead {
+            max-width: 560px;
+            color: #DDF3E6;
+            font-size: 1.08rem;
+            line-height: 1.85
+        }
+
+        .green-points {
+            list-style: none;
+            margin-top: 28px;
+            display: grid;
+            gap: 14px;
+            max-width: 560px
+        }
+
+        .green-points li {
+            padding-left: 18px;
+            border-left: 3px solid var(--green-soft);
+            color: #EAF8EF;
+            line-height: 1.7;
+            font-size: .98rem
+        }
+
+        .green-points b {
+            color: #fff
+        }
+
+        .green-signs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 360px;
+            justify-self: end
+        }
+
+        .green-tile {
+            aspect-ratio: 1;
+            border-radius: 24px;
+            background: #fff;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            color: var(--green-deep);
+            font: 700 3.4rem "Playfair Display", serif;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+            transform: translateY(calc(var(--p, 0) * var(--k, -30) * 1px))
+        }
+
+        .green-tile:nth-child(1) {
+            --k: -18
+        }
+
+        .green-tile:nth-child(2) {
+            --k: -52;
+            margin-top: 34px
+        }
+
+        .green-tile:nth-child(3) {
+            --k: -30
+        }
+
+        .green-tile:nth-child(4) {
+            --k: -66;
+            margin-top: 34px
+        }
+
+        .green-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        /* ---- signs in motion: sticky scroll story ---- */
+        .motion {
+            background: var(--white)
+        }
+
+        .motion-track {
+            height: 330vh;
+            position: relative
+        }
+
+        .motion-sticky {
+            position: sticky;
+            top: 78px;
+            height: calc(100vh - 78px);
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 34px;
+            align-items: center
+        }
+
+        .motion-panel {
+            background: var(--green);
+            color: #fff;
+            border-radius: 34px;
+            padding: clamp(28px, 4vw, 52px);
+            position: relative;
+            overflow: hidden
+        }
+
+        .motion-panel::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 50%;
+            right: -120px;
+            bottom: -140px
+        }
+
+        .motion-panel h2 {
+            font-family: "Playfair Display", serif;
+            color: #fff;
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            line-height: 1.1;
+            margin: 12px 0 18px
+        }
+
+        .motion-steps {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+            margin-top: 8px
+        }
+
+        .motion-steps li {
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .08);
+            color: #D8F0E2;
+            font-size: .93rem;
+            line-height: 1.6;
+            transition: background .3s ease, transform .3s ease, color .3s ease
+        }
+
+        .motion-steps li.active {
+            background: #fff;
+            color: var(--green-deep);
+            transform: translateX(6px)
+        }
+
+        .motion-steps li strong {
+            display: block;
+            font-size: 1rem
+        }
+
+        .motion-stage {
+            display: grid;
+            justify-items: center;
+            gap: 16px
+        }
+
+        .motion-card {
+            width: min(100%, 360px);
+            aspect-ratio: 1;
+            border-radius: 30px;
+            background: var(--cream);
+            border: 1px solid #EFE9DE;
+            box-shadow: var(--shadow);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            position: relative
+        }
+
+        .motion-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity .35s ease
+        }
+
+        .motion-card .fallback {
+            position: absolute;
+            inset: 0;
+            display: none;
+            place-items: center;
+            text-align: center;
+            padding: 20px;
+            color: var(--navy);
+            font: 700 6rem "Playfair Display", serif
+        }
+
+        .motion-card .fallback small {
+            display: block;
+            font: 500 .8rem "DM Sans", sans-serif;
+            color: var(--muted);
+            margin-top: 6px
+        }
+
+        .motion-card.no-image img {
+            display: none
+        }
+
+        .motion-card.no-image .fallback {
+            display: grid
+        }
+
+        .motion-letters {
+            display: flex;
+            gap: 8px
+        }
+
+        .motion-letters span {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: var(--blue-pale);
+            color: var(--navy);
+            font-weight: 800;
+            font-size: .9rem;
+            transition: background .3s, color .3s
+        }
+
+        .motion-letters span.active {
+            background: var(--royal);
+            color: #fff
+        }
+
+        .motion-caption {
+            color: var(--muted);
+            font-size: .88rem;
+            text-align: center
+        }
+
+        /* ---- footer ---- */
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 28px
+        }
+
+        .footer-grid h3 {
+            color: #fff;
+            font-size: .82rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 14px
+        }
+
+        .footer-grid p,
+        .footer-grid li {
+            color: #AAB7C8;
+            font-size: .88rem;
+            line-height: 1.8
+        }
+
+        .footer-grid ul {
+            list-style: none
+        }
+
+        .footer-grid a:hover {
+            color: #fff
+        }
+
+        .footer-base {
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            padding-top: 20px;
+            font-size: .8rem;
+            color: #8FA0B5;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        footer .wm {
+            font-size: 1.6rem
+        }
+
+        @media (max-width: 900px) {
+
+            .green-inner,
+            .motion-sticky {
+                grid-template-columns: 1fr
+            }
+
+            .green-signs {
+                justify-self: start;
+                max-width: 300px
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media (max-width: 700px) {
+            .motion-track {
+                height: 300vh
+            }
+
+            .motion-sticky {
+                gap: 14px;
+                align-content: center
+            }
+
+            .motion-panel {
+                padding: 22px;
+                border-radius: 26px
+            }
+
+            .motion-panel h2 {
+                font-size: 1.7rem;
+                margin-bottom: 10px
+            }
+
+            .motion-steps li {
+                padding: 8px 12px;
+                font-size: .82rem
+            }
+
+            .motion-steps li:not(.active) p {
+                display: none
+            }
+
+            .motion-card {
+                width: min(60vw, 230px)
+            }
+
+            .motion-card .fallback {
+                font-size: 4rem
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .green-copy,
+            .green-tile {
+                transform: none !important;
+                opacity: 1 !important
+            }
+
+            .green-band {
+                border-radius: 0
+            }
+
+            .motion-track {
+                height: auto
+            }
+
+            .motion-sticky {
+                position: static;
+                height: auto;
+                padding: 40px 0
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='site-footer.css') }}">
 </head>
 
 <body>
-
-<!-- NAVBAR -->
-<header>
-    <nav class="navbar">
-
-        <div class="logo">Sign<span>Mark.</span></div>
-
-        <ul class="nav-links">
-            <li><a href="/" class="active">Home</a></li>
-            <li><a href="/home">Dashboard</a></li>
-            <li><a href="/studio">Recognition</a></li>
-            <li><a href="/dictionary">Dictionary</a></li>
-            <li><a href="/quiz">Quiz</a></li>
-            <li><a href="/about">About</a></li>
-        </ul>
-
-        <a href="/auth" class="nav-btn">Get Started</a>
-
-    </nav>
-</header>
-
-<!-- HERO SECTION -->
-<section class="home-hero">
-
-    <div class="hero-content">
-
-        <div class="hero-text">
-
-            <span class="hero-tag">
-                ✦ AI POWERED SIGN LANGUAGE PLATFORM
-            </span>
-
-            <h1>
-                Your Hands,<br>
-                <span>Your Voice.</span>
-            </h1>
-
-            <p>
-                Breaking communication barriers with Artificial Intelligence.
-                Learn and recognize American Sign Language with SignMark.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="/auth" class="btn btn-primary">Get Started →</a>
-                <a href="/about" class="btn btn-secondary">Learn More</a>
-            </div>
-
-        </div>
-
-        <div class="hero-image">
-
-            <div class="hero-visual">
-
-                <div class="feature-icon">🤟</div>
-
-                <h2>Sign. Learn. Connect.</h2>
-
-                <p>Communication without limits.</p>
-
-                <br>
-
-                <span class="badge badge-primary">
-                    ASL • AI • INNOVATION
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- DASHBOARD PREVIEW -->
-<section class="home-section">
-
-    <div class="home-section-inner">
-
-        <div class="home-section-header">
-
-            <span class="badge badge-primary">
-                YOUR LEARNING SPACE
-            </span>
-
-            <h2>
-                Welcome to <span class="home-highlight">SignMark!</span>
-            </h2>
-
-            <p>
-                Your journey to understanding American Sign Language starts here.
-                Explore, learn and practice at your own pace.
-            </p>
-
-            <br>
-
-            <a href="/auth" class="btn btn-primary">
-                Enter Dashboard →
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="/index" aria-label="SignMark homepage">
+                <img class="brand-logo" src="{{ url_for('static', filename='signmark-wordmark.png') }}" alt="">
             </a>
 
+            <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#about">Our Mission</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn btn-outline" href="/auth">Log in</a>
+                <a class="btn btn-primary" href="/auth">Get Started <span aria-hidden="true">→</span></a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Open navigation"
+                    aria-expanded="false">☰</button>
+            </div>
         </div>
+    </header>
 
-        <div class="dashboard-grid">
-
-            <div class="dashboard-card">
-
-                <div class="dashboard-card-content">
-
-                    <div class="feature-icon">📷</div>
-
-                    <h3>Sign Recognition</h3>
-
-                    <p>
-                        Upload a hand sign image and explore
-                        AI-powered ASL recognition.
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-dot"></span> AI-powered ASL learning platform</div>
+                    <h1>Every sign deserves to be <span>understood.</span></h1>
+                    <p class="hero-copy">
+                        Explore American Sign Language (ASL) through interactive learning and AI-powered
+                        recognition for the signs supported by the SignMark models.
                     </p>
-
-                    <a href="/studio" class="btn btn-primary btn-small">
-                        Explore Studio →
-                    </a>
-
+                    <div class="hero-buttons">
+                        <a class="btn btn-primary" href="/auth">Explore SignMark <span aria-hidden="true">→</span></a>
+                        <a class="btn btn-outline" href="#how-it-works">Discover how it works</a>
+                    </div>
+                    <p class="hero-note"><span>✦</span> Learn, practise and communicate with greater confidence.</p>
                 </div>
 
+                <div class="hero-visual hero-demo-wrap" aria-label="Interactive ASL alphabet sign preview">
+                    <div class="visual-backdrop"></div>
+                    <div class="floating-tag one"><span>✦</span> Explore ASL</div>
+                    
+                    <div class="floating-tag two"><span>✓</span> Learn · Practise · Explore</div>
+                </div>
             </div>
+        </section>
 
-            <div class="dashboard-card">
+        <div class="preview-dock" id="aslPreviewDock">
+            <button type="button" class="preview-launcher" id="heroPreviewToggle" aria-label="Open interactive ASL preview" aria-controls="heroPreviewPanel" aria-expanded="false">
+                <img src="{{ url_for('static', filename='logo1.png') }}" alt="">
+                <span class="preview-launcher-glow" aria-hidden="true"></span>
+            </button>
+            <div class="hero-demo-card preview-panel" id="heroPreviewPanel" aria-hidden="true">
+                        <button type="button" class="preview-close" id="heroPreviewClose" aria-label="Close ASL preview">×</button>
+                        <div class="hero-demo-head">
+                            <div>
+                                <span class="visual-label">SIGNMARK · ASL PREVIEW</span>
+                                <h2>Discover a sign</h2>
+                            </div>
+                            <span class="hero-live-dot" aria-label="Interactive preview"></span>
+                        </div>
+                        <div class="hero-sign-stage" id="heroSignStage">
+                            <img id="heroSignImage" alt="ASL sign preview for letter A" hidden>
+                            <div class="hero-sign-fallback" id="heroSignFallback">
+                                <span id="heroSignLetter">A</span>
+                                <small>ASL sign image preview</small>
+                            </div>
+                            <div class="hero-sign-caption">
+                                <span>LETTER</span>
+                                <strong id="heroSignName">A</strong>
+                            </div>
+                        </div>
+                        <div class="hero-sign-picker" role="group" aria-label="Choose an alphabet letter">
+                            <button type="button" class="hero-letter-nav" id="heroSignPrev" aria-label="Previous letter">←</button>
+                            <button type="button" class="hero-letter active" data-hero-letter="A"
+                                aria-pressed="true">A</button>
+                            <button type="button" class="hero-letter" data-hero-letter="B"
+                                aria-pressed="false">B</button>
+                            <button type="button" class="hero-letter" data-hero-letter="C"
+                                aria-pressed="false">C</button>
+                            <button type="button" class="hero-letter" data-hero-letter="D"
+                                aria-pressed="false">D</button>
+                            <button type="button" class="hero-letter" data-hero-letter="E"
+                                aria-pressed="false">E</button>
+                            <button type="button" class="hero-letter-nav" id="heroSignNext" aria-label="Next letter">→</button>
+                        </div>
+                        <p class="hero-demo-foot">Select a letter to preview its available sign image.</p>
+                    </div>
+        </div>
 
-                <div class="dashboard-card-content">
+        <div class="sign-divider" data-word="SIGNMARK" aria-hidden="true">
+            <div class="sign-track"></div>
+        </div>
 
-                    <div class="feature-icon">📚</div>
+        <div class="trust-strip">
+            <div class="container trust-inner">
+                <span><b>✦</b> ASL learning focus</span>
+                <span><b>◈</b> AI-powered recognition</span>
+                <span><b>◎</b> Interactive learning</span>
+            </div>
+        </div>
 
-                    <h3>ASL Dictionary</h3>
-
+        <section class="content-section" id="features">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-kicker">What you can explore</span>
+                    <h2>Communication made more accessible</h2>
                     <p>
-                        Learn the American Sign Language alphabet from A to Z.
+                        SignMark brings ASL learning resources and recognition tools together in one
+                        approachable platform.
                     </p>
-
-                    <a href="/dictionary" class="btn btn-primary btn-small">
-                        Explore Dictionary →
-                    </a>
-
                 </div>
 
-            </div>
-
-            <div class="dashboard-card">
-
-                <div class="dashboard-card-content">
-
-                    <div class="feature-icon">🎯</div>
-
-                    <h3>Practice Quiz</h3>
-
-                    <p>
-                        Test your ASL alphabet knowledge with fun questions.
-                    </p>
-
-                    <a href="/quiz" class="btn btn-primary btn-small">
-                        Start Quiz →
-                    </a>
-
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">⌁</div>
+                        <h3>Sign Recognition</h3>
+                        <p>Explore AI-powered recognition for supported hand signs through the SignMark recognition
+                            studio.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">▤</div>
+                        <h3>Sign Dictionary</h3>
+                        <p>Browse available signs and their meanings in an organised, easy-to-explore dictionary.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">✧</div>
+                        <h3>Interactive Practice</h3>
+                        <p>Practise supported signs and receive feedback as you work through learning activities.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">⌕</div>
+                        <h3>Text to Sign Support</h3>
+                        <p>Explore how supported words and phrases can be represented using available sign resources.
+                        </p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">◷</div>
+                        <h3>Learning Insights</h3>
+                        <p>View available project insights and model information to understand the system's
+                            capabilities.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">♡</div>
+                        <h3>Accessibility First</h3>
+                        <p>A clean, welcoming experience designed around clarity, usability and inclusive communication.
+                        </p>
+                    </article>
                 </div>
-
             </div>
+        </section>
 
-        </div>
+        <section class="content-section how-section" id="how-it-works">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-kicker">A simple experience</span>
+                    <h2>How SignMark works</h2>
+                    <p>Start exploring with a straightforward journey from learning about signs to practising them.</p>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-number">01</div>
+                        <h3>Create your account</h3>
+                        <p>Sign in to access the SignMark learning and recognition features.</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-number">02</div>
+                        <h3>Explore and learn</h3>
+                        <p>Discover supported signs, browse the dictionary and explore available learning resources.</p>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-number">03</div>
+                        <h3>Practise and recognise</h3>
+                        <p>Use the recognition studio and practice features for the sign classes supported by the
+                            system.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
+        <section class="green-band" id="redefined" aria-labelledby="redefinedTitle">
+            <div class="container green-inner">
+                <div class="green-copy">
+                    <span class="green-kicker">ASL learning, reimagined</span>
+                    <h2 id="redefinedTitle">Learn it. Show it. <em>Get honest feedback.</em></h2>
+                    <p class="lead">SignMark pairs a library of signs with a camera that checks what you actually sign,
+                        and tells you plainly when it is not sure.</p>
+                    <ul class="green-points">
+                        <li><b>Recognise</b> supported letters, numbers and phrases from a photo or your camera.</li>
+                        <li><b>Practise</b> with live feedback that moves on only after a consistent match.</li>
+                        <li><b>Learn</b> from a dictionary built on the same signs the models know.</li>
+                    </ul>
+                </div>
+                <div class="green-signs" aria-hidden="true">
+                    <div class="green-tile" data-sign="S">S</div>
+                    <div class="green-tile" data-sign="I">I</div>
+                    <div class="green-tile" data-sign="G">G</div>
+                    <div class="green-tile" data-sign="N">N</div>
+                    <div class="green-tile" data-sign="M">M</div>
+                    <div class="green-tile" data-sign="A">A</div>
+                    <div class="green-tile" data-sign="R">R</div>
+                    <div class="green-tile" data-sign="K">K</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="motion" id="motion" aria-label="Signs in motion">
+            <div class="motion-track" id="motionTrack">
+                <div class="container motion-sticky">
+                    <div class="motion-panel">
+                        <span class="green-kicker">Signs in motion</span>
+                        <h2>Spell it out, one sign at a time.</h2>
+                        <ol class="motion-steps" id="motionSteps">
+                            <li class="active"><strong>See the sign</strong>
+                                <p>Each letter is shown as a real photo of the sign.</p>
+                            </li>
+                            <li><strong>Show it to the camera</strong>
+                                <p>Practise in Sign Studio and get colour-coded feedback.</p>
+                            </li>
+                            <li><strong>Move on when it matches</strong>
+                                <p>The next sign appears only after a consistent match.</p>
+                            </li>
+                        </ol>
+                    </div>
+                    <div class="motion-stage">
+                        <div class="motion-card" id="motionCard">
+                            <img id="motionImg" alt="" width="360" height="360">
+                            <div class="fallback" id="motionFallback"><span id="motionLetter">H</span><small>sign image
+                                    not added yet</small></div>
+                        </div>
+                        <div class="motion-letters" id="motionLetters" aria-hidden="true"></div>
+                        <p class="motion-caption" id="motionCaption">Scroll to fingerspell H-E-L-L-O</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="about">
+            <div class="container">
+                <div class="mission-panel">
+                    <div>
+                        <span class="section-kicker">Our purpose</span>
+                        <h2>Building bridges through meaningful communication.</h2>
+                        <p>
+                            SignMark is an educational technology project exploring how artificial
+                            intelligence can support ASL recognition and learning.
+                            Our goal is to make ASL learning tools easier to access and explore.
+                        </p>
+                    </div>
+                    <div class="mission-quote">
+                        “Every Sign Leaves a Meaningful Mark.”
+                        <small>THE SIGNMARK PROMISE</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to explore SignMark?</h2>
+                <p>Begin exploring ASL with interactive learning and supported sign recognition.</p>
+                <a class="btn btn-primary" href="/auth">Get Started <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
+
+    <div class="sign-divider on-dark" data-word="SIGNMARK" aria-hidden="true">
+        <div class="sign-track"></div>
     </div>
+    {% include "_site_footer.html" %}
 
-</section>
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
 
-<!-- FEATURES SECTION -->
-<section class="home-section">
+        menuToggle.addEventListener("click", () => {
+            const isOpen = navLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+            menuToggle.textContent = isOpen ? "×" : "☰";
+        });
 
-    <div class="home-section-inner">
+        navLinks.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.textContent = "☰";
+            });
+        });
 
-        <div class="home-section-header">
+        document.getElementById("year").textContent = new Date().getFullYear();
 
-            <h2>Discover SignMark</h2>
+        /* Toggle the fixed logo launcher without changing the existing preview behavior. */
+        (() => {
+            const dock = document.getElementById("aslPreviewDock");
+            const toggle = document.getElementById("heroPreviewToggle");
+            const panel = document.getElementById("heroPreviewPanel");
+            const close = document.getElementById("heroPreviewClose");
+            if (!dock || !toggle || !panel) return;
+            function setOpen(open) {
+                dock.classList.toggle("open", open);
+                toggle.setAttribute("aria-expanded", String(open));
+                toggle.setAttribute("aria-label", open ? "Close interactive ASL preview" : "Open interactive ASL preview");
+                panel.setAttribute("aria-hidden", String(!open));
+            }
+            toggle.addEventListener("click", () => setOpen(!dock.classList.contains("open")));
+            close?.addEventListener("click", () => setOpen(false));
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && dock.classList.contains("open")) setOpen(false);
+            });
+        })();
 
-            <p>
-                Explore a smarter way to learn and understand sign language.
-            </p>
+        /* Interactive hero sign preview. The supplied folder mixes image extensions. */
+        (() => {
+            const image = document.getElementById("heroSignImage");
+            const fallback = document.getElementById("heroSignFallback");
+            const letterLabel = document.getElementById("heroSignLetter");
+            const nameLabel = document.getElementById("heroSignName");
+            const choices = [...document.querySelectorAll("[data-hero-letter]")];
+            const previousButton = document.getElementById("heroSignPrev");
+            const nextButton = document.getElementById("heroSignNext");
+            if (!image || !fallback || !choices.length) return;
+            const extensions = [".png", ".jpg", ".jpeg", ".webp"];
+            const letters = choices.map(button => button.dataset.heroLetter);
+            let requestId = 0;
 
-        </div>
+            function selectLetter(letter) {
+                const thisRequest = ++requestId;
+                let extensionIndex = 0;
+                letterLabel.textContent = letter;
+                nameLabel.textContent = letter;
+                fallback.hidden = false;
+                image.hidden = true;
+                image.onload = () => {
+                    if (thisRequest !== requestId) return;
+                    image.hidden = false;
+                    fallback.hidden = true;
+                };
+                const tryNextExtension = () => {
+                    if (thisRequest !== requestId) return;
+                    if (extensionIndex >= extensions.length) {
+                        image.hidden = true;
+                        fallback.hidden = false;
+                        return;
+                    }
+                    const extension = extensions[extensionIndex++];
+                    image.src = `/static/signs%20for%20web/${encodeURIComponent(letter)}${extension}`;
+                };
+                image.onerror = tryNextExtension;
+                tryNextExtension();
+                choices.forEach(button => {
+                    const active = button.dataset.heroLetter === letter;
+                    button.classList.toggle("active", active);
+                    button.setAttribute("aria-pressed", String(active));
+                });
+            }
+            choices.forEach(button => button.addEventListener("click", () => selectLetter(button.dataset.heroLetter)));
+            function moveLetter(step) {
+                const activeIndex = letters.indexOf(letterLabel.textContent);
+                const nextIndex = (activeIndex + step + letters.length) % letters.length;
+                selectLetter(letters[nextIndex]);
+            }
+            previousButton?.addEventListener("click", () => moveLetter(-1));
+            nextButton?.addEventListener("click", () => moveLetter(1));
+            selectLetter("A");
+        })();
 
-        <div class="features-grid">
+        /* ---- hand-sign dividers, green section and signs-in-motion (uses the project's own images in /static/signs/) ---- */
+        (() => {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const signExtensions = [".png", ".jpg", ".jpeg", ".webp"];
+            function loadSignImage(img, letter, onLoad, onError) {
+                const requestId = (img._signRequestId || 0) + 1;
+                img._signRequestId = requestId;
+                let extensionIndex = 0;
+                const tryNext = () => {
+                    if (img._signRequestId !== requestId) return;
+                    if (extensionIndex >= signExtensions.length) {
+                        onError?.();
+                        return;
+                    }
+                    img.src = `/static/signs%20for%20web/${encodeURIComponent(letter)}${signExtensions[extensionIndex++]}`;
+                };
+                img.onload = () => { if (img._signRequestId === requestId) onLoad?.(); };
+                img.onerror = tryNext;
+                tryNext();
+            }
+            const progress = el => {   // 0 when the element's top reaches the screen top, 1 when it has fully left
+                const r = el.getBoundingClientRect();
+                return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height)));
+            };
 
-            <div class="feature-card">
+            // dividers: fingerspell SIGNMARK; hidden if the images are not there yet
+            document.querySelectorAll('.sign-divider').forEach(divider => {
+                const track = divider.querySelector('.sign-track');
+                let loaded = 0;
+                [...divider.dataset.word].forEach(letter => {
+                    const tile = document.createElement('div'); tile.className = 'sign-tile';
+                    const img = new Image(); img.alt = '';
+                    loadSignImage(img, letter,
+                        () => { loaded++; tile.appendChild(img); track.appendChild(tile); divider.classList.remove('is-empty'); },
+                        () => { if (!loaded) divider.classList.add('is-empty'); });
+                });
+                divider.classList.add('is-empty');
+                divider._track = track;
+            });
 
-                <div class="feature-icon">📷</div>
+            // green section tiles use the same images; letters stay as a typographic fallback
+            document.querySelectorAll('.green-tile').forEach(tile => {
+                const img = new Image(); img.alt = '';
+                loadSignImage(img, tile.dataset.sign, () => { tile.textContent = ''; tile.appendChild(img); });
+            });
 
-                <h3>Sign Recognition</h3>
+            // signs in motion
+            const word = ['H', 'E', 'L', 'L', 'O'];
+            const track = document.getElementById('motionTrack');
+            const steps = [...document.querySelectorAll('#motionSteps li')];
+            const letters = document.getElementById('motionLetters');
+            word.forEach(l => { const s = document.createElement('span'); s.textContent = l; letters.appendChild(s); });
+            const img = document.getElementById('motionImg'), card = document.getElementById('motionCard'), big = document.getElementById('motionLetter');
+            let shown = -1;
+            function show(index) {
+                if (index === shown) return; shown = index;
+                const letter = word[index];
+                [...letters.children].forEach((c, i) => c.classList.toggle('active', i === index));
+                steps.forEach((li, i) => li.classList.toggle('active', i === Math.min(steps.length - 1, Math.floor(index * steps.length / word.length))));
+                big.textContent = letter;
+                card.classList.remove('no-image');
+                img.alt = `Sign for the letter ${letter}`;
+                loadSignImage(img, letter, null, () => card.classList.add('no-image'));
+            }
+            show(0);
 
-                <p>
-                    Recognize supported ASL alphabet signs using AI.
-                </p>
+            let ticking = false;
+            function update() {
+                ticking = false;
+                const band = document.getElementById('redefined');
+                band.style.setProperty('--p', progress(band).toFixed(3));
+                if (reduce) return;
+                document.querySelectorAll('.sign-divider').forEach(d => {
+                    const r = d.getBoundingClientRect();
+                    if (d._track) d._track.style.transform = `translateX(${((r.top / window.innerHeight) - .5) * 28}px)`;
+                });
+                const r = track.getBoundingClientRect();
+                const t = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)));
+                show(Math.min(word.length - 1, Math.floor(t * word.length)));
+            }
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
 
-                <br>
-
-                <a href="/studio" class="btn btn-primary btn-small">
-                    Try Now →
-                </a>
-
-            </div>
-
-            <div class="feature-card">
-
-                <div class="feature-icon">📚</div>
-
-                <h3>Learn ASL</h3>
-
-                <p>
-                    Explore the American Sign Language alphabet.
-                </p>
-
-                <br>
-
-                <a href="/dictionary" class="btn btn-primary btn-small">
-                    Learn More →
-                </a>
-
-            </div>
-
-            <div class="feature-card">
-
-                <div class="feature-icon">🎯</div>
-
-                <h3>Practice & Quiz</h3>
-
-                <p>
-                    Test your knowledge and improve your learning.
-                </p>
-
-                <br>
-
-                <a href="/quiz" class="btn btn-primary btn-small">
-                    Start Quiz →
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- CALL TO ACTION -->
-<section class="cta-section">
-
-    <div class="cta-box">
-
-        <h2>Start Your ASL Journey Today!</h2>
-
-        <p>
-            Learn, practice and explore American Sign Language
-            with SignMark. Make communication accessible for everyone.
-        </p>
-
-        <a href="/auth" class="btn">
-            Get Started →
-        </a>
-
-    </div>
-
-</section>
-
-<!-- FOOTER -->
-<footer class="home-footer">
-
-    <div class="home-footer-content">
-
-        <div>
-
-            <h2 class="footer-logo">
-                Sign<span>Mark.</span>
-            </h2>
-
-            <p>
-                Bridging communication through technology.
-                Making communication accessible for everyone.
-            </p>
-
-        </div>
-
-        <div>
-
-            <h3>Quick Links</h3>
-
-            <div class="home-footer-links">
-                <a href="/">Home</a>
-                <a href="/home">Dashboard</a>
-                <a href="/studio">Recognition</a>
-            </div>
-
-        </div>
-
-        <div>
-
-            <h3>Explore</h3>
-
-            <div class="home-footer-links">
-                <a href="/dictionary">Dictionary</a>
-                <a href="/quiz">Quiz</a>
-                <a href="/about">About</a>
-            </div>
-
-        </div>
-
-    </div>
-
-    <div class="home-footer-bottom">
-
-        <p>© 2026 SignMark | AI-Based ASL Project</p>
-
-    </div>
-
-</footer>
-
-<!-- JAVASCRIPT -->
-<script src="/static/js/studio.js"></script>
-<script src="/static/js/dictionary.js"></script>
-<script src="/static/js/quiz.js"></script>
-
+    </script>
 </body>
+
 </html>

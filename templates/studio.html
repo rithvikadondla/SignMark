@@ -1,327 +1,926 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>Sign Recognition | SignMark</title>
+{% block title %}Sign Recognition Studio | SignMark.{% endblock %}
 
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
+{% block base_styles %}
+/* =========================================
+SIGNMARK STUDIO
+========================================= */
 
-<body>
+.studio-section {
+padding: 45px 6% 85px;
+max-width: 1280px;
+margin: auto;
+}
 
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
+.studio-heading {
+position: relative;
+overflow: hidden;
+text-align: center;
+padding: 62px 25px 48px;
+border: 1px solid #E5ECFA;
+border-radius: 25px;
+background:
+radial-gradient(circle at 15% 15%, rgba(65, 105, 225, .13), transparent 35%),
+radial-gradient(circle at 85% 85%, rgba(120, 155, 235, .14), transparent 35%),
+linear-gradient(135deg, #F4F7FF, #FFFFFF 55%, #EDF3FF);
+margin-bottom: 0;
+}
 
-            <div class="logo">Sign<span>Mark.</span></div>
+.studio-heading::before,
+.studio-heading::after {
+content: "";
+position: absolute;
+border: 1px solid rgba(65, 105, 225, .10);
+border-radius: 50%;
+pointer-events: none;
+}
 
-            <ul class="nav-links">
-                <li><a href="/">Home</a></li>
-                <li><a href="/home">Dashboard</a></li>
-                <li><a href="/studio" class="active">Recognition</a></li>
-                <li><a href="/dictionary">Dictionary</a></li>
-                <li><a href="/quiz">Quiz</a></li>
-                <li><a href="/about">About</a></li>
-            </ul>
+.studio-heading::before { width: 280px; height: 280px; top: -170px; right: -65px; }
+.studio-heading::after { width: 220px; height: 220px; bottom: -155px; left: -70px; }
+.studio-heading > * { position: relative; z-index: 1; }
 
-            <a href="/home" class="nav-btn">Dashboard</a>
+.studio-tag {
+display: inline-flex;
+align-items: center;
+padding: 8px 15px;
+border: 1px solid rgba(65, 105, 225, .13);
+border-radius: 30px;
+background: rgba(65, 105, 225, .09);
+color: #4169E1;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1.6px;
+margin-bottom: 19px;
+}
 
-        </nav>
-    </header>
+.studio-heading h1 {
+font-family: inherit;
+font-size: clamp(34px, 5vw, 51px);
+font-weight: 700;
+letter-spacing: -1.7px;
+line-height: 1.15;
+color: var(--navy);
+margin-bottom: 16px;
+}
+
+.studio-heading h1 span { color: var(--blue); }
+
+.studio-heading p {
+color: var(--muted);
+font-size: 14px;
+line-height: 1.9;
+max-width: 650px;
+margin: auto;
+}
+
+/* MAIN LAYOUT */
+
+.studio-container {
+display: grid;
+grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+gap: 28px;
+align-items: stretch;
+}
+
+.studio-box,
+.result-box {
+background: var(--white);
+border: 1px solid var(--border);
+border-radius: 22px;
+padding: 30px;
+box-shadow: var(--shadow);
+min-width: 0;
+}
+
+.studio-box h2,
+.result-box h2 {
+color: var(--navy);
+font-family: var(--heading-font);
+font-size: 25px;
+margin-bottom: 9px;
+}
+
+.studio-subtitle {
+color: var(--muted);
+font-size: 13px;
+line-height: 1.7;
+margin-bottom: 25px;
+}
+
+.studio-mode-field { margin: 0 0 22px; }
+.studio-mode-field label { display: block; margin-bottom: 8px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.studio-mode-field select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); color: var(--navy); font: inherit; font-size: 13px; }
+.studio-mode-field select:focus-visible { outline: 3px solid rgba(65, 105, 225, .2); border-color: var(--blue); }
+.live-only-mode-field { display: none; }
+.studio-container.live-mode .live-only-mode-field { display: block; }
+.studio-container.live-mode .mixed-mode-note { display: none; }
+
+.studio-mode-tabs { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 11px; margin: 34px 0 39px; }
+.studio-mode-tab { padding: 11px 21px; border: 1px solid #E5EAF3; border-radius: 30px; background: #fff; color: #697991; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+.studio-mode-tab:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+.studio-mode-tab[aria-selected="true"] { border-color: var(--navy); background: var(--navy); color: #fff; box-shadow: 0 6px 17px rgba(11,31,58,.15); }
+.studio-mode-tab:focus-visible { outline: 3px solid rgba(65,105,225,.25); outline-offset: 3px; }
+@media (max-width: 560px) { .studio-heading { padding: 48px 18px 38px; border-radius: 21px; } .studio-heading h1 { font-size: 34px; } .studio-mode-tabs { gap: 8px; margin: 26px 0 30px; } .studio-mode-tab { padding: 10px 17px; } }
+.speech-mode #speechPanel .speech-column { animation: speechPanelReveal .32s ease both; }
+.speech-mode #speechPanel .speech-column:nth-child(2) { animation-delay: .06s; }
+@keyframes speechPanelReveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+    .studio-mode-tab { transition: none; }
+    .speech-mode #speechPanel .speech-column { animation: none; }
+}
+
+.mixed-mode-note { display: flex; flex-direction: column; gap: 5px; margin: 0 0 20px; padding: 13px 15px; border: 1px solid #DCE6FF; border-radius: 12px; background: #F5F7FF; }
+.mixed-mode-note strong { color: var(--navy); font-size: 13px; }
+.mixed-mode-note span { color: var(--muted); font-size: 12px; line-height: 1.55; }
+.combined-output { margin-top: 25px; padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: #F8FAFF; }
+.combined-output-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.combined-output-heading span { color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+.combined-output-heading h3 { margin-top: 4px; color: var(--navy); font-family: var(--heading-font); font-size: 19px; }
+#combinedSequence { display: block; width: 100%; min-height: 72px; resize: vertical; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--white); color: var(--navy); font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.6; }
+#combinedSequence::placeholder { color: #8793A8; font-size: 13px; font-weight: 400; }
+.combined-output-hint { margin: 9px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.clear-sequence-btn { border: 1px solid var(--border); border-radius: 9px; padding: 8px 12px; background: var(--white); color: var(--navy); font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+.clear-sequence-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+#speechPanel { display: none; }
+#speechPanel h2 { margin-bottom: 9px; color: var(--navy); font-family: var(--heading-font); font-size: 25px; }
+.speech-intro { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 22px; }
+.speech-column { display: flex; flex-direction: column; min-width: 0; padding: 30px; border: 1px solid var(--border); border-radius: 22px; background: var(--white); box-shadow: var(--shadow); }
+.speech-field { margin-bottom: 18px; }
+.speech-field label { display: block; margin-bottom: 8px; color: var(--navy); font-size: 12px; font-weight: 700; }
+#speechText, #speechVoice { width: 100%; border: 1px solid var(--border); border-radius: 10px; background: var(--white); color: var(--navy); font: inherit; font-size: 13px; padding: 12px 14px; }
+#speechText { min-height: 210px; resize: vertical; line-height: 1.7; }
+.speech-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+.speech-actions .studio-btn { flex: 1 1 auto; }
+.speech-preview-btn { background: #EAF0FF; color: var(--navy); }
+.speech-preview-btn:hover:not(:disabled) { background: #DCE6FF; }
+#speechStatus { min-height: 20px; margin-top: 14px; color: var(--muted); font-size: 12px; }
+.studio-container.speech-mode .studio-box { grid-column: 1 / -1; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.studio-container.speech-mode .camera-buttons,
+.studio-container.speech-mode #cameraStatus,
+.studio-container.speech-mode #processingIndicator { display: none !important; }
+.studio-container.speech-mode #speechPanel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; width: 100%; max-width: none; margin: 0; }
+@media (max-width: 700px) {
+    .studio-container.speech-mode #speechPanel { grid-template-columns: 1fr; gap: 18px; }
+    .speech-column { padding: 22px 18px; border-radius: 17px; }
+    #speechText { min-height: 160px; }
+}
+/* IMAGE UPLOAD */
+
+.upload-area {
+background: #F8FAFF;
+border: 2px dashed #C8D5EF;
+border-radius: 17px;
+padding: 30px 20px;
+text-align: center;
+transition: .3s ease;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+border-color: var(--blue);
+background: #F2F6FF;
+}
+
+.upload-icon {
+font-size: 38px;
+margin-bottom: 12px;
+}
+
+.upload-area h3 {
+color: var(--navy);
+font-size: 17px;
+margin-bottom: 7px;
+}
+
+.upload-area p {
+color: var(--muted);
+font-size: 12px;
+margin-bottom: 18px;
+}
+
+#imageInput {
+display: none;
+}
+
+#imagePreview {
+display: none;
+width: 100%;
+max-width: 280px;
+max-height: 260px;
+object-fit: contain;
+margin: 22px auto 15px;
+border-radius: 14px;
+background: white;
+border: 1px solid var(--border);
+padding: 8px;
+}
+
+#imagePreview.visible {
+display: block;
+}
+
+/* BUTTONS */
+
+.studio-btn,
+.camera-btn {
+border: none;
+border-radius: 10px;
+background: var(--blue);
+color: white;
+padding: 12px 19px;
+font-size: 12px;
+font-weight: 800;
+transition: .25s ease;
+}
+
+.studio-btn:hover:not(:disabled),
+.camera-btn:hover:not(:disabled) {
+background: var(--blue-dark);
+transform: translateY(-2px);
+box-shadow: 0 7px 18px rgba(65, 105, 225, .2);
+}
+
+.studio-btn:disabled,
+.camera-btn:disabled {
+opacity: .6;
+cursor: not-allowed;
+transform: none;
+}
+
+.camera-stage {
+position: relative;
+width: 100%;
+border-radius: 15px;
+overflow: hidden;
+background: #0B1F3A;
+border: 1px solid var(--border);
+}
+
+#cameraPreview {
+display: none;
+width: 100%;
+max-height: 380px;
+min-height: 230px;
+object-fit: cover;
+transform: scaleX(-1);
+}
+
+#cameraPreview.active {
+display: block;
+}
+
+#handOverlayCanvas {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+transform: scaleX(-1);
+}
+
+.remove-image-btn {
+display: none;
+border: 1px solid #F0D5D5;
+background: #FFF5F5;
+color: #C34D4D;
+border-radius: 9px;
+padding: 10px 15px;
+font-size: 12px;
+font-weight: 700;
+margin: 10px auto 0;
+}
+
+.remove-image-btn.visible {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+}
+
+.remove-image-btn:hover {
+background: #FDEAEA;
+}
+
+#recognizeBtn {
+display: none;
+margin: 15px auto 0;
+}
+
+#recognizeBtn.visible {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 6px;
+}
+
+/* IMAGE GUIDANCE */
+
+.image-guidance {
+margin-top: 25px;
+padding: 20px;
+background: #F5F7FD;
+border: 1px solid #E8EDF7;
+border-radius: 15px;
+}
+
+.image-guidance h3 {
+color: var(--navy);
+font-size: 14px;
+margin-bottom: 17px;
+}
+
+.guidance-tips {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+}
+
+.guidance-tip {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.guidance-tip span {
+font-size: 19px;
+}
+
+.guidance-tip p {
+color: var(--muted);
+font-size: 11px;
+line-height: 1.5;
+}
+
+/* CAMERA */
+
+.camera-panel {
+display: none;
+margin-top: 5px;
+}
+
+.camera-panel.active,
+#cameraPreview.active {
+display: block;
+}
+
+#cameraPreview {
+display: none;
+width: 100%;
+max-height: 380px;
+min-height: 230px;
+object-fit: cover;
+background: #0B1F3A;
+border-radius: 15px;
+border: 1px solid var(--border);
+transform: scaleX(-1);
+}
+
+.camera-buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 22px;
+}
+
+.camera-buttons button {
+flex: 1;
+min-width: 115px;
+}
+
+.stop-btn {
+background: #E9EEF8;
+color: var(--navy);
+}
+
+.stop-btn:hover:not(:disabled) {
+background: #DCE5F5;
+color: var(--navy);
+}
+
+#resetStudioBtn {
+background: #F1F5FC;
+color: var(--navy);
+}
+
+#resetStudioBtn:hover:not(:disabled) {
+background: #DCE5F5;
+}
+
+.camera-status {
+margin-top: 15px;
+padding: 11px 14px;
+border-radius: 10px;
+background: #F1F5FC;
+color: var(--muted);
+font-size: 12px;
+text-align: center;
+}
+
+/* PROCESSING */
+
+.processing-indicator {
+display: none;
+text-align: center;
+padding: 20px;
+color: var(--blue);
+font-size: 13px;
+font-weight: 700;
+}
+
+.processing-indicator.visible {
+display: block;
+}
+
+.processing-spinner {
+width: 30px;
+height: 30px;
+border: 3px solid #DCE5F5;
+border-top-color: var(--blue);
+border-radius: 50%;
+margin: 0 auto 12px;
+animation: studioSpin .8s linear infinite;
+}
+
+@keyframes studioSpin {
+to {
+transform: rotate(360deg);
+}
+}
+
+/* RECOGNITION RESULT */
+
+.result-box {
+display: flex;
+flex-direction: column;
+text-align: center;
+justify-content: flex-start;
+}
+
+.result-icon {
+width: 65px;
+height: 65px;
+display: grid;
+place-items: center;
+margin: 0 auto 17px;
+background: #EAF0FF;
+border-radius: 20px;
+font-size: 31px;
+}
+
+.result-box .studio-subtitle {
+margin-bottom: 28px;
+}
+
+.prediction-area {
+padding: 28px 15px;
+background: #F7F9FE;
+border: 1px solid #E9EEF8;
+border-radius: 17px;
+}
+
+.recognition-feedback {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 9px 15px;
+border-radius: 30px;
+background: #EAF0FF;
+color: var(--blue-dark);
+font-size: 11px;
+font-weight: 800;
+margin-bottom: 25px;
+}
+
+.prediction-area > span,
+.confidence-area > span {
+display: block;
+color: var(--muted);
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 1px;
+text-transform: uppercase;
+}
+
+.prediction-area h1 {
+color: var(--blue);
+font-family: var(--heading-font);
+font-size: clamp(42px, 5vw, 58px);
+margin: 13px 0;
+}
+
+.prediction-area p {
+color: var(--muted);
+font-size: 12px;
+line-height: 1.7;
+}
+
+.confidence-area {
+margin-top: 27px;
+}
+
+.confidence-area h3 {
+color: var(--navy);
+font-size: 28px;
+margin-top: 9px;
+}
+
+.confidence-meter {
+margin-top: 18px;
+}
+
+.confidence-meter-track {
+width: 100%;
+height: 9px;
+overflow: hidden;
+background: #E9EEF8;
+border-radius: 20px;
+}
+
+.confidence-meter-fill {
+width: 0%;
+height: 100%;
+background: linear-gradient(90deg, #4169E1, #8BA8F2);
+border-radius: 20px;
+transition: width .5s ease;
+}
+
+/* NOTE */
+
+.studio-note {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+max-width: 850px;
+margin: 30px auto 0;
+padding: 17px 22px;
+background: #EDF3FF;
+border: 1px solid #DFE8FA;
+border-radius: 13px;
+}
+
+.studio-note span {
+font-size: 21px;
+}
+
+.studio-note p {
+color: #536782;
+font-size: 11px;
+line-height: 1.7;
+}
+
+/* LIVE MODE */
+
+.studio-container.live-mode {
+grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+}
+
+.studio-container.upload-mode #startCamera,
+.studio-container.upload-mode #cameraStatus { display: none !important; }
+
+.studio-container.live-mode .upload-area,
+.studio-container.live-mode .image-guidance {
+display: none !important;
+}
+
+.studio-container.live-mode .camera-panel {
+display: block;
+padding: 16px;
+margin-top: 6px;
+border: 1px solid #E4EAF5;
+border-radius: 18px;
+background: #F7F9FE;
+box-shadow: 0 8px 22px rgba(11,31,58,.055);
+}
+
+.studio-container.speech-mode {
+grid-template-columns: minmax(0, 1fr);
+}
+
+.studio-container.speech-mode #recognitionInputs,
+.studio-container.speech-mode #startCamera,
+.studio-container.speech-mode #cameraStatus,
+.studio-container.speech-mode #processingIndicator,
+.studio-container.speech-mode .result-box,
+.studio-container.speech-mode .studio-box > h2,
+.studio-container.speech-mode .studio-box > .studio-subtitle {
+display: none !important;
+}
+
+.studio-container.speech-mode #speechPanel {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 28px;
+width: 100%;
+max-width: none;
+margin: 0;
+}
 
 
-    <!-- STUDIO SECTION -->
-    <section class="studio-section">
+/* RESPONSIVE */
 
-        <!-- HEADING -->
-        <div class="studio-heading">
+@media (max-width: 900px) {
+.studio-section {
+padding: 45px 4% 60px;
+}
 
-            <span class="studio-tag">AI POWERED ASL</span>
+.studio-container,
+.studio-container.live-mode {
+grid-template-columns: 1fr;
+}
 
-            <h1>Sign Recognition <span>Studio</span></h1>
+.result-box {
+min-height: 390px;
+}
+}
 
-            <p>
-                Show your hand sign or upload an image to explore
-                American Sign Language recognition.
+@media (max-width: 560px) {
+.studio-box,
+.result-box {
+padding: 22px 17px;
+border-radius: 17px;
+}
+
+.studio-heading {
+margin-bottom: 0;
+}
+
+.studio-heading h1 {
+font-size: 34px;
+}
+
+.guidance-tips {
+grid-template-columns: 1fr;
+}
+
+.camera-buttons {
+flex-direction: column;
+}
+
+.camera-buttons button {
+width: 100%;
+}
+
+.studio-note {
+align-items: flex-start;
+padding: 15px;
+}
+}
+{% endblock %}
+
+{% block content %}
+<section class="studio-section">
+
+    <div class="studio-heading">
+        <span class="studio-tag">AI POWERED ASL</span>
+
+        <h1>Sign Recognition <span>Studio</span></h1>
+
+        <p>
+            Show your hand sign or upload an image to explore
+            American Sign Language recognition.
+        </p>
+    </div>
+
+    <div class="studio-mode-tabs" role="tablist" aria-label="Studio sections">
+        <button type="button" class="studio-mode-tab" id="uploadModeTab" role="tab" aria-selected="true" aria-controls="studioContainer" data-studio-mode="upload">Upload</button>
+        <button type="button" class="studio-mode-tab" id="liveModeTab" role="tab" aria-selected="false" aria-controls="studioContainer" data-studio-mode="live">Live Recognition</button>
+        <button type="button" class="studio-mode-tab" id="speechModeTab" role="tab" aria-selected="false" aria-controls="studioContainer" data-studio-mode="speech">Text to Speech</button>
+    </div>
+
+    <div class="studio-container upload-mode" id="studioContainer">
+
+        <!-- LEFT SIDE: INPUT AND CAMERA -->
+        <div class="studio-box">
+
+            <h2>Try Sign Recognition</h2>
+
+            <p class="studio-subtitle">
+                Uploads check all supported categories automatically. For live recognition, choose letters, numbers, or phrases.
             </p>
 
-        </div>
+            <div id="recognitionInputs">
 
+            <div class="mixed-mode-note">
+                <strong>Automatic mixed recognition</strong>
+                <span>Supported letters, numbers, and phrases are checked together.</span>
+            </div>
+            <div class="studio-mode-field live-only-mode-field">
+                <label for="studioMode">Choose live recognition category</label>
+                <select id="studioMode" name="studioMode">
+                    <option value="alphabet">Alphabet letters</option>
+                    <option value="number">Numbers</option>
+                    <option value="phrase">Phrases</option>
+                </select>
+            </div>
+            <!-- IMAGE UPLOAD MODE -->
+            <div class="upload-area" id="uploadArea">
 
-        <!-- MAIN CONTAINER -->
-        <div class="studio-container">
+                <div class="upload-icon">📸</div>
 
+                <h3>Upload Your Image</h3>
 
-            <!-- LEFT SIDE: INPUT -->
-            <div class="studio-box">
+                <p>Choose an image of an ASL hand sign.</p>
 
-                <h2>Try Sign Recognition</h2>
+                <input type="file" id="imageInput" accept="image/jpeg,image/png,image/jpg">
 
-                <p class="studio-subtitle">
-                    Upload a hand sign image or use your camera.
-                </p>
+                <button type="button" class="studio-btn" id="chooseImageBtn">
+                    Choose Image
+                </button>
 
+                <img id="imagePreview" alt="Selected Hand Sign Preview">
 
-                <!-- IMAGE UPLOAD -->
-                <div class="upload-area">
+                <button type="button" id="recognizeBtn" class="studio-btn">
+                    🤖 Recognize Sign
+                </button>
 
-                    <div class="upload-icon">📸</div>
+                <button type="button" id="removeImageBtn" class="remove-image-btn">
+                    🗑️ Remove Image
+                </button>
 
-                    <h3>Upload Your Image</h3>
+            </div>
 
-                    <p>Choose an image of an ASL hand sign.</p>
+            <!-- IMAGE GUIDANCE -->
+            <div class="image-guidance" id="imageGuidance">
 
-                    <input
-                        type="file"
-                        id="imageInput"
-                        accept="image/jpeg,image/png,image/jpg"
-                    >
+                <h3>📸 Tips for Better Recognition</h3>
 
-                    <button
-                        type="button"
-                        class="studio-btn"
-                        onclick="document.getElementById('imageInput').click()"
-                    >
-                        Choose Image
-                    </button>
+                <div class="guidance-tips">
 
-
-                    <!-- IMAGE PREVIEW -->
-                    <img
-                        id="imagePreview"
-                        alt="Selected Hand Sign Preview"
-                        style="display:none;"
-                    >
-
-
-                    <!-- RECOGNIZE SIGN BUTTON -->
-                    <button
-                        type="button"
-                        id="recognizeBtn"
-                        class="studio-btn"
-                        style="display:none;"
-                    >
-                        🤖 Recognize Sign
-                    </button>
-
-
-                    <!-- REMOVE IMAGE -->
-                    <button
-                        type="button"
-                        id="removeImageBtn"
-                        class="remove-image-btn"
-                    >
-                        🗑️ Remove Image
-                    </button>
-
-                </div>
-
-
-                <!-- IMAGE GUIDANCE -->
-                <div class="image-guidance">
-
-                    <h3>📸 Tips for Better Recognition</h3>
-
-                    <div class="guidance-tips">
-
-                        <div class="guidance-tip">
-                            <span>💡</span>
-                            <p>Keep your hand clearly visible.</p>
-                        </div>
-
-                        <div class="guidance-tip">
-                            <span>☀️</span>
-                            <p>Use proper lighting.</p>
-                        </div>
-
-                        <div class="guidance-tip">
-                            <span>🖐️</span>
-                            <p>Keep your hand in the centre.</p>
-                        </div>
-
-                        <div class="guidance-tip">
-                            <span>🎯</span>
-                            <p>Choose a simple background.</p>
-                        </div>
-
+                    <div class="guidance-tip">
+                        <span>💡</span>
+                        <p>Keep your hand clearly visible.</p>
                     </div>
 
-                </div>
+                    <div class="guidance-tip">
+                        <span>☀️</span>
+                        <p>Use proper lighting.</p>
+                    </div>
 
+                    <div class="guidance-tip">
+                        <span>🖐️</span>
+                        <p>Keep your hand in the centre.</p>
+                    </div>
 
-                <!-- CAMERA CONTROLS -->
-                <div class="camera-buttons">
-
-                    <button
-                        type="button"
-                        class="camera-btn"
-                        id="startCamera"
-                    >
-                        📷 Start Camera
-                    </button>
-
-                    <button
-                        type="button"
-                        class="camera-btn stop-btn"
-                        id="stopCamera"
-                    >
-                        Stop Camera
-                    </button>
-
-                    <button
-                        type="button"
-                        class="camera-btn"
-                        id="resetStudioBtn"
-                    >
-                        ↩️ Reset Studio
-                    </button>
-
-                </div>
-
-
-                <!-- CAMERA PREVIEW -->
-                <video
-                    id="cameraPreview"
-                    autoplay
-                    playsinline
-                    style="display:none;"
-                ></video>
-
-
-                <!-- CAMERA STATUS -->
-                <div id="cameraStatus" class="camera-status">
-                    ⚪ Camera is inactive
-                </div>
-
-
-                <!-- PROCESSING INDICATOR -->
-                <div
-                    id="processingIndicator"
-                    class="processing-indicator"
-                    style="display:none;"
-                >
-
-                    <div class="processing-spinner"></div>
-
-                    <p>Processing Sign...</p>
+                    <div class="guidance-tip">
+                        <span>🎯</span>
+                        <p>Choose a simple background.</p>
+                    </div>
 
                 </div>
 
             </div>
 
+            <!-- CAMERA MODE -->
+            <div class="camera-panel" id="cameraPanel">
+                <div class="camera-stage">
+                    <video id="cameraPreview" autoplay playsinline muted></video>
+                    <canvas id="handOverlayCanvas"></canvas>
+                </div>
+            </div>
 
-            <!-- RIGHT SIDE: RESULT -->
-            <div class="result-box">
+            </div>
 
-                <div class="result-icon">🤟</div>
+            <!-- CAMERA CONTROLS -->
+            <div class="camera-buttons">
 
-                <h2>Recognition Result</h2>
+                <button type="button" class="camera-btn" id="startCamera" aria-pressed="false">
+                    📷 Start Live Recognition
+                </button>
 
-                <p class="studio-subtitle">
-                    Your predicted ASL sign will appear here.
+                <button type="button" class="camera-btn" id="resetStudioBtn">
+                    ↩️ Reset Studio
+                </button>
+
+            </div>
+
+            <div id="cameraStatus" class="camera-status" role="status" aria-live="polite">
+                ⚪ Camera is inactive
+            </div>
+
+            <!-- PROCESSING -->
+            <div id="processingIndicator" class="processing-indicator" aria-live="polite">
+
+                <div class="processing-spinner"></div>
+
+                <p>Processing Sign...</p>
+
+            </div>
+
+            <section id="speechPanel" aria-labelledby="speechTitle" aria-hidden="true">
+                <div class="speech-column speech-text-column">
+                    <h2 id="speechTitle">Text to Speech</h2>
+                    <p class="speech-intro">Type something and choose Speak to hear it read aloud.</p>
+                    <div class="speech-field">
+                        <label for="speechText">Text</label>
+                        <textarea id="speechText" rows="7" maxlength="500" placeholder="Type text to hear it spoken"></textarea>
+                    </div>
+                    <div class="speech-actions">
+                        <button type="button" class="studio-btn" id="speechBackToRecognition">← Back to Recognition</button>
+                        <button type="button" class="studio-btn speech-preview-btn" id="clearSpeech">Clear</button>
+                    </div>
+                </div>
+                <div class="speech-column speech-voice-column">
+                    <h2>Voice</h2>
+                    <p class="speech-intro">Choose a voice, preview it, then speak your text.</p>
+                    <div class="speech-field">
+                        <label for="speechVoice">Voice</label>
+                        <select id="speechVoice"><option value="">Default voice</option></select>
+                    </div>
+                    <button type="button" class="studio-btn speech-preview-btn" id="previewSpeechVoice">🔊 Preview voice</button>
+                    <div class="speech-actions">
+                        <button type="button" class="studio-btn" id="speakText">🔊 Speak</button>
+                        <button type="button" class="studio-btn speech-preview-btn" id="speechResetStudio">↩ Reset Studio</button>
+                    </div>
+                    <p id="speechStatus" role="status" aria-live="polite">Press Speak to listen.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- RIGHT SIDE: RECOGNITION RESULT -->
+        <div class="result-box">
+
+            <div class="result-icon">🤟</div>
+
+            <h2>Recognition Result</h2>
+
+            <p class="studio-subtitle">
+                Your predicted ASL sign will appear here.
+            </p>
+
+            <div class="prediction-area">
+
+                <div id="recognitionFeedback" class="recognition-feedback ready">
+                    <span id="feedbackIcon">✨</span>
+
+                    <span id="feedbackText">
+                        Ready for recognition
+                    </span>
+                </div>
+
+                <span>Predicted Sign</span>
+
+                <h1 id="prediction">--</h1>
+
+                <p id="resultMessage">
+                    Upload an image and click Recognize Sign.
                 </p>
 
+            </div>
 
-                <!-- PREDICTION -->
-                <div class="prediction-area">
+            <div class="confidence-area">
 
-                    <div
-                        id="recognitionFeedback"
-                        class="recognition-feedback ready"
-                    >
+                <span>Confidence Score</span>
 
-                        <span id="feedbackIcon">✨</span>
+                <h3 id="confidence">--</h3>
 
-                        <span id="feedbackText">
-                            Ready for recognition
-                        </span>
+            </div>
 
-                    </div>
+            <div class="confidence-meter">
 
-                    <span>Predicted Sign</span>
+                <div class="confidence-meter-track">
 
-                    <h1 id="prediction">--</h1>
-
-                    <p id="resultMessage">
-                        Upload an image and click Recognize Sign.
-                    </p>
-
-                </div>
-
-
-                <!-- CONFIDENCE -->
-                <div class="confidence-area">
-
-                    <span>Confidence Score</span>
-
-                    <h3 id="confidence">--</h3>
-
-                </div>
-
-
-                <!-- CONFIDENCE METER -->
-                <div class="confidence-meter">
-
-                    <div class="confidence-meter-track">
-
-                        <div
-                            id="confidenceBar"
-                            class="confidence-meter-fill"
-                        ></div>
-
-                    </div>
+                    <div id="confidenceBar" class="confidence-meter-fill"></div>
 
                 </div>
 
             </div>
 
-        </div>
-
-
-        <!-- NOTE -->
-        <div class="studio-note">
-
-            <span>💡</span>
-
-            <p>
-                Sign recognition uses the backend AI model.
-                Predictions depend on model availability and image quality.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-    <footer class="home-footer">
-
-        <h2>SignMark<span>.</span></h2>
-
-        <p>Bridging communication through technology.</p>
-
-        <div class="footer-links">
-
-            <a href="/">Home</a>
-            <a href="/home">Dashboard</a>
-            <a href="/studio">Recognition</a>
-            <a href="/dictionary">Dictionary</a>
-            <a href="/quiz">Quiz</a>
-            <a href="/about">About</a>
+            <section class="combined-output" aria-labelledby="combinedOutputTitle">
+                <div class="combined-output-heading">
+                    <div>
+                        <span>Automatic mixed recognition</span>
+                        <h3 id="combinedOutputTitle">Combined sign sequence</h3>
+                    </div>
+                    <button type="button" class="clear-sequence-btn" id="clearSequence">Clear</button>
+                </div>
+                <textarea id="combinedSequence" rows="3" readonly aria-label="Combined recognized signs" placeholder="Recognized signs will appear here."></textarea>
+                <p class="combined-output-hint">Live signs are added after they stay consistent across consecutive frames. Letters join together; numbers and phrases are separated.</p>
+            </section>
 
         </div>
 
-        <p class="copyright">
-            © 2026 SignMark | AI-Based ASL Project
+    </div>
+
+    <!-- NOTE -->
+    <div class="studio-note">
+
+        <span>💡</span>
+
+        <p>
+            Sign recognition uses the backend AI model.
+            Predictions depend on model availability and image quality.
         </p>
 
-    </footer>
+    </div>
 
+</section>
+{% endblock %}
 
-    <!-- JAVASCRIPT -->
-    <script src="/static/js/studio.js"></script>
-
-</body>
-</html>
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="{{ url_for('static', filename='studio.js') }}?v=20261129-4" defer></script>
+{% endblock %}

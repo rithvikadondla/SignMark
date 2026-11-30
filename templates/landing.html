@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08172D">
+    <meta name="description" content="SignMark. Every Sign Leaves a Meaningful Mark.">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo1.png') }}">
+    <title>SignMark. | Welcome</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #08172D;
+            --navy-light: #102747;
+            --royal: #4169E1;
+            --soft-blue: #AFC8FF;
+            --white: #FFFFFF;
+            --muted: #C5D3E9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            background: var(--navy);
+            color: var(--white);
+            font-family: "DM Sans", sans-serif;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* MAIN INTRO */
+
+        .loader {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+
+            background:
+                radial-gradient(ellipse at 50% 45%,
+                    rgba(65, 105, 225, .19),
+                    transparent 43%),
+                radial-gradient(ellipse at 15% 90%,
+                    rgba(45, 91, 174, .12),
+                    transparent 38%),
+                linear-gradient(135deg,
+                    #08172D 0%,
+                    #0B1F3A 55%,
+                    #08172D 100%);
+        }
+
+        /* BACKGROUND ATMOSPHERE */
+
+        .ambient-glow {
+            position: absolute;
+            width: min(80vw, 750px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: rgba(65, 105, 225, .075);
+            filter: blur(90px);
+            animation: glowPulse 5s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        .ambient-circle {
+            position: absolute;
+            width: min(75vw, 650px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(175, 200, 255, .11);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: circleAppear 1.5s ease both;
+        }
+
+        .ambient-circle::before,
+        .ambient-circle::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(175, 200, 255, .065);
+            border-radius: 50%;
+        }
+
+        .ambient-circle::before {
+            inset: 42px;
+        }
+
+        .ambient-circle::after {
+            inset: 90px;
+        }
+
+        .ambient-orbit {
+            position: absolute;
+            width: min(90vw, 850px);
+            aspect-ratio: 1;
+            border: 1px solid rgba(175, 200, 255, .045);
+            border-radius: 50%;
+            transform: scaleY(.72);
+            pointer-events: none;
+        }
+
+        .ambient-orbit::before {
+            content: "";
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            top: 16%;
+            left: 19%;
+            border-radius: 50%;
+            background: var(--soft-blue);
+            box-shadow: 0 0 18px 4px rgba(175, 200, 255, .3);
+        }
+
+        .ambient-orbit::after {
+            content: "";
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            bottom: 20%;
+            right: 17%;
+            border-radius: 50%;
+            background: var(--royal);
+            box-shadow: 0 0 15px 4px rgba(65, 105, 225, .4);
+        }
+
+        .ambient-line {
+            position: absolute;
+            width: min(90vw, 950px);
+            height: 1px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(175, 200, 255, .12),
+                    transparent);
+            pointer-events: none;
+        }
+
+        /* LETTER SEQUENCE */
+
+        .letter-sequence {
+            position: absolute;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(25px, 6vw, 72px);
+            white-space: nowrap;
+
+            animation: sequenceDisappear .65s ease forwards;
+            animation-delay: 2.65s;
+        }
+
+        .letter {
+            display: inline-block;
+            color: var(--white);
+            font-family: "Allura", cursive;
+            font-size: clamp(6rem, 16vw, 11.5rem);
+            line-height: 1;
+
+            opacity: 0;
+            transform: translateY(24px) scale(.75);
+            filter: blur(5px);
+
+            text-shadow: 0 0 35px rgba(175, 200, 255, .12);
+
+            animation: letterReveal .65s cubic-bezier(.2, .8, .2, 1) forwards;
+        }
+
+        .letter:nth-child(1) {
+            animation-delay: .15s;
+        }
+
+        .letter:nth-child(2) {
+            animation-delay: .68s;
+        }
+
+        .letter:nth-child(3) {
+            animation-delay: 1.21s;
+        }
+
+        .letter:nth-child(4) {
+            animation-delay: 1.74s;
+        }
+
+        @keyframes letterReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(.75);
+                filter: blur(5px);
+            }
+
+            65% {
+                opacity: 1;
+                transform: translateY(-4px) scale(1.06);
+                filter: blur(0);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes sequenceDisappear {
+            to {
+                opacity: 0;
+                transform: scale(.92);
+                filter: blur(5px);
+                visibility: hidden;
+            }
+        }
+
+        /* FINAL BRAND REVEAL */
+
+        .final-logo {
+            position: absolute;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            opacity: 0;
+            transform: translateY(20px) scale(.93);
+            filter: blur(5px);
+
+            animation: logoReveal .9s cubic-bezier(.2, .8, .2, 1) forwards;
+            animation-delay: 2.75s;
+        }
+
+        .logo-lockup {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(17px, 3vw, 32px);
+        }
+
+        .logo-symbol {
+            width: clamp(65px, 10vw, 108px);
+            height: clamp(65px, 10vw, 108px);
+            color: var(--white);
+            flex-shrink: 0;
+
+            filter: drop-shadow(0 0 15px rgba(175, 200, 255, .16));
+        }
+
+        .logo-divider {
+            height: clamp(65px, 10vw, 96px);
+            width: 1px;
+            background: linear-gradient(to bottom,
+                    transparent,
+                    rgba(255, 255, 255, .65),
+                    transparent);
+        }
+
+        .logo-word {
+            color: var(--white);
+            font-family: "Allura", cursive;
+            font-size: clamp(4rem, 10vw, 7.2rem);
+            line-height: .95;
+            white-space: nowrap;
+            letter-spacing: -1px;
+            text-shadow: 0 0 35px rgba(175, 200, 255, .12);
+        }
+
+        .logo-word .dot {
+            color: var(--soft-blue);
+            text-shadow: 0 0 18px rgba(175, 200, 255, .55);
+        }
+
+        /* TAGLINE */
+
+        .tagline {
+            margin-top: 27px;
+            color: #D6E3F8;
+            font-size: clamp(.68rem, 1.7vw, .87rem);
+            font-weight: 600;
+            letter-spacing: clamp(1px, .35vw, 2.8px);
+            line-height: 1.8;
+            opacity: 0;
+
+            animation: taglineReveal .75s ease forwards;
+            animation-delay: 3.35s;
+        }
+
+        .tagline-line {
+            width: 0;
+            height: 2px;
+            margin: 0 auto 15px;
+            border-radius: 5px;
+
+            background: linear-gradient(90deg,
+                    transparent,
+                    var(--royal),
+                    var(--soft-blue),
+                    transparent);
+
+            animation: lineReveal .7s ease forwards;
+            animation-delay: 3.35s;
+        }
+
+        @keyframes logoReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(.93);
+                filter: blur(5px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes taglineReveal {
+            from {
+                opacity: 0;
+                transform: translateY(9px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes lineReveal {
+            to {
+                width: 48px;
+            }
+        }
+
+        @keyframes glowPulse {
+            from {
+                opacity: .55;
+                transform: scale(.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.12);
+            }
+        }
+
+        @keyframes circleAppear {
+            from {
+                opacity: 0;
+                transform: scale(.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* SKIP INTRO */
+
+        .skip-button {
+            position: absolute;
+            z-index: 5;
+            right: 32px;
+            bottom: 29px;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 11px 17px;
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 30px;
+
+            color: #D6E3F8;
+            background: rgba(255, 255, 255, .035);
+            backdrop-filter: blur(10px);
+
+            font-size: .78rem;
+            font-weight: 500;
+            cursor: pointer;
+
+            transition: .25s ease;
+        }
+
+        .skip-button:hover {
+            color: white;
+            border-color: rgba(175, 200, 255, .7);
+            background: rgba(65, 105, 225, .18);
+            transform: translateY(-3px);
+        }
+
+        .skip-button:focus-visible {
+            outline: 3px solid var(--soft-blue);
+            outline-offset: 4px;
+        }
+
+        .skip-arrow {
+            color: var(--soft-blue);
+            transition: transform .25s ease;
+        }
+
+        .skip-button:hover .skip-arrow {
+            transform: translateX(4px);
+        }
+
+        /* TRANSITION TO WEBSITE */
+
+        .loader.fade-out {
+            opacity: 0;
+            transform: scale(1.015);
+            transition:
+                opacity .7s ease,
+                transform .7s ease;
+            pointer-events: none;
+        }
+
+        .loader.fade-out .skip-button {
+            opacity: 0;
+        }
+
+        /* ACCESSIBILITY */
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media(max-width: 600px) {
+            .letter-sequence {
+                gap: clamp(17px, 5vw, 27px);
+            }
+
+            .letter {
+                font-size: clamp(5.2rem, 19vw, 7.5rem);
+            }
+
+            .logo-lockup {
+                gap: 13px;
+            }
+
+            .logo-symbol {
+                width: clamp(54px, 15vw, 75px);
+                height: clamp(54px, 15vw, 75px);
+            }
+
+            .logo-divider {
+                height: 60px;
+            }
+
+            .logo-word {
+                font-size: clamp(3.5rem, 12vw, 5rem);
+            }
+
+            .tagline {
+                max-width: 290px;
+                padding: 0 12px;
+                line-height: 1.9;
+                letter-spacing: 1.4px;
+            }
+
+            .skip-button {
+                right: 18px;
+                bottom: 19px;
+                padding: 10px 14px;
+            }
+
+            .ambient-circle {
+                width: 95vw;
+            }
+        }
+
+        @media(max-width: 360px) {
+            .logo-lockup {
+                gap: 9px;
+            }
+
+            .logo-word {
+                font-size: 3.2rem;
+            }
+
+            .logo-symbol {
+                width: 48px;
+                height: 48px;
+            }
+
+            .logo-divider {
+                height: 48px;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .letter-sequence {
+                display: none;
+            }
+
+            .final-logo,
+            .tagline {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+
+            .tagline-line {
+                width: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="loader" id="loader" aria-label="SignMark welcome introduction">
+
+        <div class="ambient-glow" aria-hidden="true"></div>
+        <div class="ambient-circle" aria-hidden="true"></div>
+        <div class="ambient-orbit" aria-hidden="true"></div>
+        <div class="ambient-line" aria-hidden="true"></div>
+
+        <!-- M A R K letter sequence -->
+
+        <div class="letter-sequence" aria-hidden="true">
+            <span class="letter">M</span>
+            <span class="letter">A</span>
+            <span class="letter">R</span>
+            <span class="letter">K</span>
+        </div>
+
+        <!-- Complete SignMark logo -->
+
+        <div class="final-logo" role="img" aria-label="SignMark. Every Sign Leaves a Meaningful Mark.">
+
+            <div class="logo-lockup">
+
+                <svg class="logo-symbol" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+
+                    <path
+                        d="M29 49V27C29 23 32 20 36 20C40 20 43 23 43 27V46V17C43 13 46 10 50 10C54 10 57 13 57 17V46V24C57 20 60 17 64 17C68 17 71 20 71 24V49V34C71 30 74 27 78 27C82 27 85 30 85 34V61C85 79 73 91 56 91H50C37 91 27 83 23 70L15 54C13 50 15 46 19 44C23 42 27 44 29 48L33 57"
+                        stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <path d="M9 22L15 16M5 43H14M84 9L80 16" stroke="#AFC8FF" stroke-width="3" stroke-linecap="round" />
+
+                </svg>
+
+                <div class="logo-divider"></div>
+
+                <div class="logo-word">
+                    SignMark<span class="dot">.</span>
+                </div>
+
+            </div>
+
+            <div class="tagline">
+                <div class="tagline-line"></div>
+                EVERY SIGN LEAVES A MEANINGFUL MARK.
+            </div>
+
+        </div>
+
+        <p class="sr-only">
+            Welcome to SignMark.
+        </p>
+
+        <button class="skip-button" id="skipButton" type="button">
+            Skip intro
+            <span class="skip-arrow" aria-hidden="true">→</span>
+        </button>
+
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const loader = document.getElementById("loader");
+            const skipButton = document.getElementById("skipButton");
+
+            let redirected = false;
+            let redirectTimer;
+
+            const reducedMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches;
+
+            function enterWebsite() {
+                if (redirected) return;
+
+                redirected = true;
+
+                clearTimeout(redirectTimer);
+
+                skipButton.disabled = true;
+                loader.classList.add("fade-out");
+
+                window.setTimeout(() => {
+                    window.location.replace("/index");
+                }, reducedMotion ? 50 : 700);
+            }
+
+            // Full intro duration: approximately 4.8 seconds.
+            const introDuration = reducedMotion ? 1000 : 4800;
+
+            redirectTimer = window.setTimeout(
+                enterWebsite,
+                introDuration
+            );
+
+            skipButton.addEventListener("click", enterWebsite);
+
+            // Keyboard users can skip the intro with Escape.
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && !redirected) {
+                    enterWebsite();
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+
+</html>

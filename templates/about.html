@@ -1,341 +1,1621 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>SignMark | About Us</title>
+{% block title %}About Us | SignMark.{% endblock %}
 
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
+{% block base_styles %}
 
-<body class="about-page">
+/* =========================================
+ABOUT PAGE — SIGNMARK
+========================================= */
 
-    <!-- NAVBAR -->
-    <header>
-        <nav class="navbar">
+.about-page {
+--about-blue: #4169E1;
+--about-navy: #0B1F3A;
+--about-muted: #748197;
+--about-border: #E5EAF3;
+background: #F8FAFF;
+overflow: hidden;
+}
 
-            <div class="logo">Sign<span>Mark.</span></div>
+/* =========================================
+HERO
+========================================= */
 
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="studio.html">Recognition</a></li>
-                <li><a href="dictionary.html">Dictionary</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html" class="active">About</a></li>
-            </ul>
+.about-hero {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+min-height: 470px;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 100px 7% 105px;
+text-align: center;
+color: white;
+background:
+radial-gradient(ellipse at 50% 115%, rgba(65,105,225,.34), transparent 55%),
+radial-gradient(ellipse at 10% 5%, rgba(169,189,235,.13), transparent 35%),
+linear-gradient(125deg, #091A32 0%, #102A4C 52%, #0B1F3A 100%);
+background-image:
+linear-gradient(125deg, rgba(9,26,50,.91) 0%, rgba(16,42,76,.78) 52%, rgba(11,31,58,.72) 100%),
+radial-gradient(ellipse at 50% 115%, rgba(65,105,225,.34), transparent 55%),
+radial-gradient(ellipse at 10% 5%, rgba(169,189,235,.13), transparent 35%),
+url("{{ url_for('static', filename='ladybg3.webp') }}");
+background-size: cover;
+background-position: center 44%;
+background-repeat: no-repeat;
+}
 
-            <a href="index.html" class="nav-btn">Logout</a>
+.about-hero::before,
+.about-hero::after {
+content: "";
+position: absolute;
+z-index: -1;
+border: 1px solid rgba(169,189,235,.15);
+border-radius: 50%;
+pointer-events: none;
+}
 
-        </nav>
-    </header>
+.about-hero::before {
+width: 570px;
+height: 570px;
+left: -270px;
+top: -330px;
+box-shadow:
+0 0 0 45px rgba(169,189,235,.025),
+0 0 0 90px rgba(169,189,235,.02);
+}
+
+.about-hero::after {
+width: 650px;
+height: 650px;
+right: -320px;
+bottom: -480px;
+box-shadow:
+0 0 0 45px rgba(169,189,235,.025),
+0 0 0 90px rgba(169,189,235,.02);
+}
+
+.hero-glow {
+position: absolute;
+z-index: -1;
+width: 360px;
+height: 360px;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%);
+background: rgba(65,105,225,.12);
+filter: blur(100px);
+border-radius: 50%;
+pointer-events: none;
+}
+
+.hero-orbit {
+position: absolute;
+width: 190px;
+height: 190px;
+border: 1px solid rgba(169,189,235,.16);
+border-radius: 50%;
+right: 12%;
+top: 16%;
+animation: orbitFloat 9s ease-in-out infinite;
+pointer-events: none;
+}
+
+.hero-orbit::before,
+.hero-orbit::after {
+content: "";
+position: absolute;
+border-radius: 50%;
+border: 1px solid rgba(169,189,235,.12);
+}
+
+.hero-orbit::before {
+inset: 22px;
+}
+
+.hero-orbit::after {
+inset: 48px;
+}
+
+.hero-content {
+position: relative;
+z-index: 2;
+max-width: 850px;
+animation: aboutHeroIn .9s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.hero-eyebrow {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+padding: 9px 16px;
+margin-bottom: 27px;
+border: 1px solid rgba(169,189,235,.28);
+border-radius: 50px;
+background: rgba(255,255,255,.055);
+color: #C6D5F5;
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+backdrop-filter: blur(12px);
+}
+
+.hero-eyebrow span {
+width: 7px;
+height: 7px;
+border-radius: 50%;
+background: #91AEFF;
+box-shadow: 0 0 12px #91AEFF;
+}
+
+.about-hero h1 {
+max-width: 820px;
+margin: 0 auto 23px;
+font-family: var(--heading-font);
+font-size: clamp(40px, 6vw, 68px);
+font-weight: 600;
+line-height: 1.13;
+letter-spacing: -1.5px;
+}
+
+.about-hero h1 span {
+display: inline-block;
+color: #A9BDEB;
+font-style: italic;
+}
+
+.about-hero p {
+max-width: 660px;
+margin: auto;
+color: #C7D3E5;
+font-size: 15px;
+line-height: 2;
+}
+
+.hero-actions {
+display: flex;
+justify-content: center;
+flex-wrap: wrap;
+gap: 13px;
+margin-top: 33px;
+}
+
+.hero-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+min-height: 47px;
+padding: 12px 22px;
+border-radius: 10px;
+font-size: 12px;
+font-weight: 800;
+transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.hero-btn:hover {
+transform: translateY(-3px);
+}
+
+.hero-btn.primary {
+background: #FFFFFF;
+color: var(--about-navy);
+box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+
+.hero-btn.primary:hover {
+background: #EAF0FF;
+box-shadow: 0 12px 28px rgba(0,0,0,.2);
+}
+
+.hero-btn.secondary {
+color: white;
+border: 1px solid rgba(255,255,255,.25);
+background: rgba(255,255,255,.055);
+}
+
+.hero-btn.secondary:hover {
+background: rgba(255,255,255,.13);
+}
+
+/* =========================================
+PAGE LAYOUT
+========================================= */
+
+.about-content {
+width: min(1160px, 100%);
+margin: auto;
+padding: 88px 6% 100px;
+}
+
+.about-section {
+margin-bottom: 100px;
+}
+
+.about-section:last-child {
+margin-bottom: 0;
+}
+
+.section-heading {
+max-width: 740px;
+margin-bottom: 32px;
+}
+
+.section-kicker {
+display: inline-block;
+margin-bottom: 12px;
+color: var(--about-blue);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 2.5px;
+text-transform: uppercase;
+}
+
+.section-heading h2 {
+color: var(--about-navy);
+font-family: var(--heading-font);
+font-size: clamp(28px, 4vw, 39px);
+font-weight: 600;
+letter-spacing: -.5px;
+line-height: 1.25;
+margin-bottom: 12px;
+}
+
+.section-heading p {
+color: var(--about-muted);
+font-size: 14px;
+line-height: 1.9;
+}
+
+/* =========================================
+INTRO
+========================================= */
+
+.intro-grid {
+display: grid;
+grid-template-columns: 1.1fr .9fr;
+gap: 55px;
+align-items: center;
+}
+
+.intro-copy p {
+color: var(--about-muted);
+font-size: 14px;
+line-height: 2;
+margin-bottom: 16px;
+}
+
+.intro-copy p:last-child {
+margin-bottom: 0;
+}
+
+.intro-copy strong {
+color: var(--about-navy);
+font-weight: 700;
+}
+
+.intro-quote {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+padding: 40px 35px;
+min-height: 270px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+border: 1px solid #E3EAF8;
+border-radius: 23px;
+background:
+radial-gradient(circle at 100% 0%, rgba(169,189,235,.28), transparent 48%),
+linear-gradient(145deg, #FFFFFF, #F1F5FC);
+box-shadow: 0 16px 45px rgba(11,31,58,.055);
+}
+
+.intro-quote::after {
+content: "";
+position: absolute;
+z-index: -1;
+width: 170px;
+height: 170px;
+border: 1px solid rgba(65,105,225,.11);
+border-radius: 50%;
+right: -80px;
+bottom: -90px;
+box-shadow: 0 0 0 25px rgba(65,105,225,.025);
+}
+
+.quote-symbol {
+color: var(--about-blue);
+font-family: var(--heading-font);
+font-size: 75px;
+line-height: .75;
+}
+
+.intro-quote h3 {
+max-width: 350px;
+color: var(--about-navy);
+font-family: var(--heading-font);
+font-size: clamp(23px, 3vw, 30px);
+font-weight: 600;
+line-height: 1.45;
+margin: 18px 0 15px;
+}
+
+.intro-quote p {
+max-width: 340px;
+color: var(--about-muted);
+font-size: 12px;
+line-height: 1.9;
+}
+
+/* =========================================
+VALUES
+========================================= */
+
+.values-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 18px;
+}
+
+.value-card {
+position: relative;
+overflow: hidden;
+padding: 27px 25px;
+min-height: 195px;
+border: 1px solid var(--about-border);
+border-radius: 17px;
+background: #FFFFFF;
+transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+.value-card::after {
+content: "";
+position: absolute;
+width: 110px;
+height: 110px;
+right: -65px;
+bottom: -65px;
+border-radius: 50%;
+background: rgba(65,105,225,.045);
+transition: transform .4s ease;
+}
+
+.value-card:hover {
+transform: translateY(-7px);
+border-color: #C6D5F5;
+box-shadow: 0 18px 38px rgba(11,31,58,.075);
+}
+
+.value-card:hover::after {
+transform: scale(2.1);
+}
+
+.value-icon {
+width: 48px;
+height: 48px;
+display: grid;
+place-items: center;
+margin-bottom: 19px;
+border-radius: 14px;
+background: linear-gradient(145deg, #EAF0FF, #DCE5F5);
+font-size: 22px;
+transition: transform .35s ease;
+}
+
+.value-card:hover .value-icon {
+transform: translateY(-3px) rotate(-5deg);
+}
+
+.value-card h3 {
+position: relative;
+z-index: 1;
+color: var(--about-navy);
+font-size: 15px;
+font-weight: 800;
+margin-bottom: 9px;
+}
+
+.value-card p {
+position: relative;
+z-index: 1;
+color: var(--about-muted);
+font-size: 12px;
+line-height: 1.85;
+}
+
+/* =========================================
+PROJECT FEATURES
+========================================= */
+
+.feature-panel {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+padding: 48px;
+border-radius: 23px;
+color: white;
+background:
+radial-gradient(ellipse at 95% 5%, rgba(65,105,225,.24), transparent 42%),
+linear-gradient(130deg, #0B1F3A, #142F52);
+box-shadow: 0 20px 45px rgba(11,31,58,.12);
+}
+
+.feature-panel::before {
+content: "";
+position: absolute;
+z-index: -1;
+width: 300px;
+height: 300px;
+right: -140px;
+bottom: -190px;
+border: 1px solid rgba(169,189,235,.17);
+border-radius: 50%;
+box-shadow: 0 0 0 35px rgba(169,189,235,.025),
+0 0 0 70px rgba(169,189,235,.02);
+}
+
+.feature-heading {
+max-width: 650px;
+margin-bottom: 35px;
+}
+
+.feature-heading span {
+display: inline-block;
+color: #A9BDEB;
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 12px;
+}
+
+.feature-panel h2 {
+font-family: var(--heading-font);
+font-size: clamp(26px, 4vw, 36px);
+font-weight: 600;
+line-height: 1.3;
+}
+
+.feature-list {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 27px 42px;
+}
+
+.feature-item {
+display: flex;
+gap: 15px;
+align-items: flex-start;
+}
+
+.feature-check {
+width: 29px;
+height: 29px;
+flex-shrink: 0;
+display: grid;
+place-items: center;
+border: 1px solid rgba(169,189,235,.28);
+border-radius: 9px;
+background: rgba(169,189,235,.1);
+color: #B7CBFF;
+font-size: 14px;
+font-weight: 800;
+}
+
+.feature-item h3 {
+color: white;
+font-size: 14px;
+font-weight: 800;
+margin: 3px 0 7px;
+}
+
+.feature-item p {
+color: #C7D2E2;
+font-size: 12px;
+line-height: 1.85;
+}
+
+/* =========================================
+TEAM SECTION
+========================================= */
+
+.team-section-heading {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+gap: 25px;
+flex-wrap: wrap;
+margin-bottom: 28px;
+}
+
+.team-section-heading .section-heading {
+margin-bottom: 0;
+}
+
+.team-count {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 9px 14px;
+border: 1px solid var(--about-border);
+border-radius: 30px;
+background: white;
+color: var(--about-muted);
+font-size: 11px;
+font-weight: 700;
+}
+
+.team-count strong {
+color: var(--about-blue);
+font-size: 14px;
+}
+
+.team-toolbar {
+display: flex;
+align-items: center;
+gap: 12px;
+margin-bottom: 23px;
+}
+
+.team-search {
+width: 100%;
+max-width: 340px;
+min-height: 45px;
+padding: 0 15px;
+border: 1px solid var(--about-border);
+border-radius: 11px;
+background: white;
+color: var(--about-navy);
+font-size: 12px;
+outline: none;
+transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.team-search::placeholder {
+color: #9AA6B8;
+}
+
+.team-search:focus {
+border-color: #8CA6EF;
+box-shadow: 0 0 0 4px rgba(65,105,225,.09);
+}
+
+.team-grid {
+display: grid;
+grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 20px;
+}
+
+.member {
+position: relative;
+display: flex;
+flex-direction: column;
+min-width: 0;
+min-height: 340px;
+padding: 25px;
+overflow: hidden;
+border: 1px solid var(--about-border);
+border-radius: 18px;
+background: white;
+box-shadow: 0 5px 20px rgba(11,31,58,.025);
+transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+animation: memberEnter .65s both;
+animation-delay: var(--card-delay, 0s);
+}
+
+.member::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 3px;
+background: linear-gradient(90deg, #4169E1, #A9BDEB);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform .35s ease;
+}
+
+.member:hover {
+transform: translateY(-7px);
+border-color: #CAD7F4;
+box-shadow: 0 18px 38px rgba(11,31,58,.085);
+}
+
+.member:hover::before {
+transform: scaleX(1);
+}
+
+.member-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+margin-bottom: 15px;
+}
+
+.member-no {
+color: var(--about-blue);
+font-size: 11px;
+font-weight: 800;
+letter-spacing: 2px;
+}
+
+.member-symbol {
+width: 37px;
+height: 37px;
+display: grid;
+place-items: center;
+border-radius: 11px;
+background: #EDF2FC;
+color: var(--about-blue);
+font-size: 15px;
+font-weight: 800;
+}
+
+.member h3 {
+color: var(--about-navy);
+font-family: var(--heading-font);
+font-size: 22px;
+font-weight: 600;
+margin-bottom: 6px;
+}
+
+.member-role {
+display: inline-block;
+align-self: flex-start;
+margin-bottom: 14px;
+color: var(--about-blue);
+font-size: 10px;
+font-weight: 800;
+line-height: 1.6;
+letter-spacing: .3px;
+}
+
+.member-summary {
+color: var(--about-muted);
+font-size: 12px;
+line-height: 1.85;
+}
+
+.member details {
+margin-top: 17px;
+border-top: 1px solid #EDF0F6;
+padding-top: 13px;
+}
+
+.member summary {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+color: var(--about-navy);
+font-size: 11px;
+font-weight: 800;
+cursor: pointer;
+list-style: none;
+}
+
+.member summary::-webkit-details-marker {
+display: none;
+}
+
+.member summary::after {
+content: "+";
+width: 23px;
+height: 23px;
+display: grid;
+place-items: center;
+border-radius: 7px;
+background: #EDF2FC;
+color: var(--about-blue);
+font-size: 16px;
+transition: transform .25s ease, background .25s ease;
+}
+
+.member details[open] summary::after {
+content: "−";
+background: #DCE5F5;
+}
+
+.member details ul {
+margin: 12px 0 0 17px;
+color: var(--about-muted);
+font-size: 11px;
+line-height: 1.9;
+}
+
+.member details li {
+padding-left: 3px;
+margin-bottom: 3px;
+}
+
+.member-links {
+display: flex;
+gap: 9px;
+margin-top: auto;
+padding-top: 20px;
+}
+
+.member-links a {
+width: 37px;
+height: 37px;
+display: grid;
+place-items: center;
+border: 1px solid #E5EAF3;
+border-radius: 10px;
+background: #F1F5FC;
+color: var(--about-navy);
+transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+
+.member-links a:hover {
+transform: translateY(-3px);
+border-color: var(--about-blue);
+background: var(--about-blue);
+color: white;
+}
+
+.member-links svg {
+width: 17px;
+height: 17px;
+fill: currentColor;
+}
+
+.team-empty {
+display: none;
+padding: 35px 20px;
+border: 1px dashed #C9D5EC;
+border-radius: 15px;
+color: var(--about-muted);
+background: white;
+text-align: center;
+font-size: 13px;
+}
+
+.team-empty.visible {
+display: block;
+}
+
+/* =========================================
+CTA
+========================================= */
+
+.about-cta {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+padding: 54px 30px;
+border: 1px solid #DFE7F7;
+border-radius: 23px;
+background:
+radial-gradient(circle at 100% 0%, rgba(169,189,235,.28), transparent 42%),
+linear-gradient(130deg, #EDF2FC, #F8FAFF);
+text-align: center;
+}
+
+.about-cta::before,
+.about-cta::after {
+content: "";
+position: absolute;
+z-index: -1;
+border: 1px solid rgba(65,105,225,.1);
+border-radius: 50%;
+pointer-events: none;
+}
+
+.about-cta::before {
+width: 230px;
+height: 230px;
+left: -130px;
+top: -150px;
+}
+
+.about-cta::after {
+width: 280px;
+height: 280px;
+right: -150px;
+bottom: -190px;
+}
+
+.cta-label {
+display: inline-block;
+color: var(--about-blue);
+font-size: 10px;
+font-weight: 800;
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-bottom: 14px;
+}
+
+.about-cta h2 {
+color: var(--about-navy);
+font-family: var(--heading-font);
+font-size: clamp(27px, 4vw, 37px);
+font-weight: 600;
+margin-bottom: 13px;
+}
+
+.about-cta p {
+max-width: 540px;
+margin: 0 auto 24px;
+color: var(--about-muted);
+font-size: 13px;
+line-height: 1.9;
+}
+
+.cta-link {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 11px;
+padding: 14px 23px;
+border-radius: 10px;
+background: var(--about-blue);
+color: white;
+font-size: 12px;
+font-weight: 800;
+box-shadow: 0 8px 20px rgba(65,105,225,.2);
+transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+}
+
+.cta-link:hover {
+transform: translateY(-3px);
+background: #3156C5;
+box-shadow: 0 12px 25px rgba(65,105,225,.27);
+}
+
+/* =========================================
+ANIMATIONS
+========================================= */
+
+@keyframes aboutHeroIn {
+from {
+opacity: 0;
+transform: translateY(25px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes orbitFloat {
+0%, 100% {
+transform: translateY(0) rotate(0deg);
+}
+50% {
+transform: translateY(18px) rotate(12deg);
+}
+}
+
+@keyframes memberEnter {
+from {
+opacity: 0;
+transform: translateY(18px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+/* =========================================
+RESPONSIVE
+========================================= */
+
+@media (max-width: 980px) {
+.team-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.intro-grid {
+gap: 35px;
+}
+}
+
+@media (max-width: 760px) {
+.about-hero {
+min-height: 420px;
+padding: 80px 7%;
+}
+
+.hero-orbit {
+width: 135px;
+height: 135px;
+right: -35px;
+top: 8%;
+}
+
+.about-content {
+padding-top: 65px;
+padding-bottom: 75px;
+}
+
+.about-section {
+margin-bottom: 75px;
+}
+
+.intro-grid {
+grid-template-columns: 1fr;
+gap: 27px;
+}
+
+.intro-quote {
+min-height: 230px;
+}
+
+.values-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feature-panel {
+padding: 35px 28px;
+}
+}
+
+@media (max-width: 560px) {
+.about-hero {
+min-height: 440px;
+padding: 70px 6%;
+}
+
+.about-hero h1 {
+letter-spacing: -.7px;
+}
+
+.about-hero p {
+font-size: 13px;
+}
+
+.hero-eyebrow {
+font-size: 9px;
+letter-spacing: 1.8px;
+}
+
+.hero-actions {
+flex-direction: column;
+align-items: center;
+}
+
+.hero-btn {
+width: min(260px, 100%);
+}
+
+.about-content {
+padding: 55px 5% 65px;
+}
+
+.about-section {
+margin-bottom: 65px;
+}
+
+.values-grid,
+.feature-list,
+.team-grid {
+grid-template-columns: 1fr;
+}
+
+.value-card {
+min-height: 165px;
+}
+
+.feature-panel {
+padding: 30px 22px;
+border-radius: 18px;
+}
+
+.feature-list {
+gap: 23px;
+}
+
+.team-section-heading {
+align-items: flex-start;
+}
+
+.team-toolbar {
+width: 100%;
+}
+
+.team-search {
+max-width: none;
+}
+
+.member {
+min-height: 0;
+padding: 23px;
+}
+
+.about-cta {
+padding: 40px 22px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+animation: none !important;
+transition: none !important;
+}
+}
+
+{% endblock %}
 
 
-    <!-- ABOUT HERO -->
-    <main>
+{% block content %}
 
-        <section class="about-hero">
+<div class="about-page">
 
-            <span class="tagline">ABOUT OUR PROJECT</span>
+    <!-- HERO -->
+    <section class="about-hero">
+        <div class="hero-glow"></div>
+        <div class="hero-orbit"></div>
 
-            <h1>Breaking Barriers.<br>
-                <span>Connecting People.</span>
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span></span>
+                Discover SignMark
+            </div>
+
+            <h1>
+                Making communication more
+                <span>inclusive.</span>
             </h1>
 
             <p>
-                SignMark is designed to make learning American Sign Language
-                easier, more interactive, and more accessible through technology.
-                We believe communication should have no barriers.
+                SignMark is an AI-powered sign language recognition
+                and learning system designed to explore how technology
+                can support accessible communication and sign language learning.
             </p>
 
-            <a href="dictionary.html" class="about-hero-btn">
-                Explore ASL Alphabet →
-            </a>
+            <div class="hero-actions">
+                <a href="/studio" class="hero-btn primary">
+                    Explore Sign Studio <span aria-hidden="true">↗</span>
+                </a>
+
+                <a href="#about-team" class="hero-btn secondary">
+                    Meet Our Team <span aria-hidden="true">↓</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="about-content">
+
+        <!-- INTRODUCTION -->
+        <section class="about-section intro-grid site-reveal">
+
+            <div class="intro-copy">
+                <div class="section-heading">
+                    <span class="section-kicker">Our Story</span>
+                    <h2>What is SignMark?</h2>
+                    <p>
+                        A project built around communication, learning and accessibility.
+                    </p>
+                </div>
+
+                <p>
+                    Communication is an essential part of everyday life.
+                    Sign languages provide meaningful ways for people to
+                    express themselves, connect with others and share ideas.
+                </p>
+
+                <p>
+                    SignMark explores the use of
+                    <strong>artificial intelligence and machine learning</strong>
+                    to recognise supported sign language inputs and provide
+                    an interactive learning environment.
+                </p>
+
+                <p>
+                    Our goal is to bring recognition tools and learning
+                    resources together in one accessible platform while
+                    encouraging awareness and understanding of sign language.
+                </p>
+            </div>
+
+            <div class="intro-quote">
+                <div class="quote-symbol" aria-hidden="true">“</div>
+
+                <h3>Every Sign Leaves a Meaningful Mark.</h3>
+
+                <p>
+                    A reminder that every expression matters and every
+                    effort towards better communication makes a difference.
+                </p>
+            </div>
 
         </section>
 
 
-        <!-- PROJECT INTRODUCTION -->
-        <section class="about-intro">
+        <!-- VALUES -->
+        <section class="about-section site-reveal">
 
-            <div class="about-intro-content">
-
-                <span class="tagline">WHAT IS SIGNMARK?</span>
-
-                <h2>Making Communication <span>Accessible</span></h2>
-
+            <div class="section-heading">
+                <span class="section-kicker">What Guides Us</span>
+                <h2>Our mission and values</h2>
                 <p>
-                    SignMark is an AI-based American Sign Language learning
-                    project that helps users explore, learn, and practice
-                    ASL alphabet signs.
+                    The ideas that guide the SignMark project and shape
+                    the way we approach technology, learning and accessibility.
                 </p>
-
-                <p>
-                    Through sign recognition, an interactive alphabet dictionary,
-                    and educational quizzes, the platform creates a simple
-                    learning experience for beginners and anyone interested
-                    in sign language.
-                </p>
-
             </div>
 
-            <div class="about-intro-visual">
-                <div class="about-visual-circle">
-                    <span>🤟</span>
-                </div>
+            <div class="values-grid">
 
-                <h3>Communication For Everyone</h3>
-
-                <p>Learn signs. Understand gestures. Connect with people.</p>
-            </div>
-
-        </section>
-
-
-        <!-- MISSION & VISION -->
-        <section class="about-mission-section">
-
-            <div class="about-section-heading">
-                <span class="tagline">OUR PURPOSE</span>
-                <h2>Mission & Vision</h2>
-            </div>
-
-            <div class="about-mission-grid">
-
-                <div class="about-purpose-card">
-                    <div class="about-purpose-icon">🎯</div>
-
-                    <h2>Our Mission</h2>
-
+                <article class="value-card">
+                    <div class="value-icon">♿</div>
+                    <h3>Accessibility</h3>
                     <p>
-                        To provide an easy and interactive platform that helps
-                        people learn sign language and encourages inclusive
-                        communication through technology.
+                        Explore ways technology can support more inclusive
+                        communication experiences.
                     </p>
-                </div>
+                </article>
 
-                <div class="about-purpose-card">
-                    <div class="about-purpose-icon">🌍</div>
-
-                    <h2>Our Vision</h2>
-
+                <article class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Inclusivity</h3>
                     <p>
-                        To create a world where communication barriers are
-                        reduced and everyone has an opportunity to connect,
-                        learn, and understand one another.
+                        Encourage awareness, understanding and appreciation
+                        of sign language.
                     </p>
-                </div>
+                </article>
+
+                <article class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3>Innovation</h3>
+                    <p>
+                        Apply machine learning and AI concepts to an
+                        educational and accessibility-focused project.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div class="value-icon">📚</div>
+                    <h3>Learning</h3>
+                    <p>
+                        Provide an interactive space to explore supported
+                        signs and practise learning.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div class="value-icon">🌐</div>
+                    <h3>Awareness</h3>
+                    <p>
+                        Help users discover the importance of sign language
+                        in everyday communication.
+                    </p>
+                </article>
+
+                <article class="value-card">
+                    <div class="value-icon">✨</div>
+                    <h3>Continuous Growth</h3>
+                    <p>
+                        Build, evaluate and improve the project as its
+                        capabilities develop.
+                    </p>
+                </article>
 
             </div>
-
         </section>
 
 
         <!-- FEATURES -->
-        <section class="about-features-section">
+        <section class="about-section site-reveal">
 
-            <div class="about-section-heading">
+            <div class="feature-panel">
 
-                <span class="tagline">WHAT YOU CAN DO</span>
+                <div class="feature-heading">
+                    <span>Explore the Platform</span>
+                    <h2>What can you explore with SignMark?</h2>
+                </div>
 
-                <h2>Explore SignMark Features</h2>
+                <div class="feature-list">
 
-                <p>
-                    Everything you need to begin your ASL alphabet learning journey.
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <h3>Sign Recognition</h3>
+                            <p>
+                                Explore recognition for supported sign
+                                categories using the available models.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <h3>Sign Dictionary</h3>
+                            <p>
+                                Browse the available sign entries and
+                                their associated information.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <h3>Interactive Practice</h3>
+                            <p>
+                                Use the practice experience to check
+                                supported signs.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <h3>Text-to-Sign Support</h3>
+                            <p>
+                                Explore supported text conversion and
+                                available sign matches.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <h3>Learning Insights</h3>
+                            <p>
+                                View available project reports and
+                                model evaluation information.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-check">✓</span>
+                        <div>
+                            <h3>Learning Resources</h3>
+                            <p>
+                                Discover the signs and categories
+                                currently included in the system.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- TEAM -->
+        <section class="about-section site-reveal" id="about-team">
+
+            <div class="team-section-heading">
+
+                <div class="section-heading">
+                    <span class="section-kicker">The People Behind the Project</span>
+                    <h2>Meet the Team</h2>
+                    <p>
+                        Six contributors, working across different parts
+                        of the SignMark project.
+                    </p>
+                </div>
+
+                <div class="team-count">
+                    <strong id="teamCount">06</strong>
+                    Team Members
+                </div>
+
+            </div>
+
+            <div class="team-toolbar">
+                <input type="search" class="team-search" id="teamSearch"
+                    placeholder="Search by name or responsibility..." aria-label="Search team members">
+            </div>
+
+            <div class="team-grid" id="teamGrid"></div>
+
+            <div class="team-empty" id="teamEmpty" role="status">
+                No team members found. Try another search.
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+        <section class="about-cta site-reveal">
+
+            <span class="cta-label">Your Journey Starts Here</span>
+
+            <h2>Ready to explore SignMark?</h2>
+
+            <p>
+                Discover supported signs, explore the dictionary and
+                begin your learning journey.
+            </p>
+
+            <a href="/studio" class="cta-link">
+                Explore Sign Studio <span aria-hidden="true">→</span>
+            </a>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+    (() => {
+
+        /* =====================================
+           TEAM DATA
+        ===================================== */
+
+        const TEAM = [
+            {
+                no: '01',
+                symbol: 'D',
+                name: 'B. Arpitha',
+                role: 'Dataset & Data Preprocessing',
+                summary: 'Finds and prepares the ASL Alphabet dataset: checks its documentation and licence, explores and cleans the images, and builds the training, validation and test splits.',
+                tasks: [
+                    'Find and download the ASL Alphabet Dataset',
+                    'Read dataset documentation and licensing',
+                    'Explore dataset images and labels',
+                    'Identify missing, duplicate or incorrect images',
+                    'Resize and normalize images',
+                    'Split the dataset into training, validation and testing sets',
+                    'Create dataset visualizations and class distribution graphs',
+                    'Document preprocessing steps'
+                ],
+                github: 'https://github.com/arpithabarpati',
+                linkedin: 'https://www.linkedin.com/in/arpitha-barpati-385885431/'
+            },
+            {
+                no: '02',
+                symbol: 'M',
+                name: 'P. Meghana',
+                role: 'Machine Learning Model',
+                summary: 'Builds the recognition models: hand landmarks from MediaPipe, Random Forest and SVM classifiers, and a CNN for image classification, then compares their performance.',
+                tasks: [
+                    'Implement MediaPipe hand detection',
+                    'Extract 21 hand landmarks',
+                    'Convert landmarks into numerical features',
+                    'Train Random Forest classifier',
+                    'Train SVM classifier',
+                    'Implement CNN model for image classification',
+                    'Save trained models',
+                    'Compare model performance'
+                ],
+                github: 'https://github.com/pothumanchimeghana',
+                linkedin: 'https://www.linkedin.com/in/pothumanchi-meghana-4b053742b/'
+            },
+            {
+                no: '03',
+                symbol: 'B',
+                name: 'D. Rithvika',
+                role: 'Backend & Prediction',
+                summary: 'Develops the prediction module and backend that load the trained models and return the recognised sign with its confidence, including cases where no hand is detected.',
+                tasks: [
+                    'Develop Python prediction module',
+                    'Integrate OpenCV for webcam access',
+                    'Integrate MediaPipe for hand detection',
+                    'Load trained ML models',
+                    'Implement real-time gesture prediction',
+                    'Display predicted alphabet and confidence',
+                    'Implement letter-to-word text generation',
+                    'Handle cases where no hand is detected'
+                ],
+                github: 'https://github.com/rithvikadondla',
+                linkedin: 'https://www.linkedin.com/in/rithvika-dondla-2980983b6/'
+            },
+            {
+                no: '04',
+                symbol: 'U',
+                name: 'Kushbu Devi',
+                role: 'Frontend & UI Development',
+                summary: 'Designs the website: home page, live recognition, image upload, the alphabet reference, text-to-speech and the model performance dashboard, kept responsive and easy to use.',
+                tasks: [
+                    'Design the home page',
+                    'Develop the live recognition page',
+                    'Create image upload functionality',
+                    'Design the ASL alphabet reference page',
+                    'Display predicted alphabet and generated text',
+                    'Add text-to-speech functionality',
+                    'Develop model performance dashboard',
+                    'Make the interface user-friendly and responsive'
+                ],
+                github: 'https://github.com/kushbudevi29',
+                linkedin: 'https://www.linkedin.com/in/kushbu-devi-601b2142b/'
+            },
+            {
+                no: '05',
+                symbol: 'T',
+                name: 'D. Meghana',
+                role: 'Testing & Integration',
+                summary: 'Connects the frontend, backend and trained models, and tests the whole application: webcam, uploads, every supported gesture, different conditions, and the final evaluation metrics.',
+                tasks: [
+                    'Integrate frontend with backend',
+                    'Connect trained models to the application',
+                    'Test webcam functionality',
+                    'Test image upload functionality',
+                    'Test all supported alphabet gestures',
+                    'Test different lighting conditions and hand positions',
+                    'Check prediction accuracy on unseen data',
+                    'Generate confusion matrix',
+                    'Calculate precision, recall and F1-score',
+                    'Identify bugs and coordinate fixes',
+                    'Perform final end-to-end testing'
+                ],
+                github: 'https://github.com/meghanadumala',
+                linkedin: 'https://www.linkedin.com/in/dumala-meghana-1558b5430/'
+            },
+            {
+                no: '06',
+                symbol: 'D',
+                name: 'A. Ananya',
+                role: 'Documentation & Project Management',
+                summary: 'Documents the project end to end: abstract, objectives, methodology, architecture, results and testing, the final report and presentation, and the GitHub README.',
+                tasks: [
+                    'Prepare project abstract',
+                    'Write problem statement and objectives',
+                    'Prepare literature review',
+                    'Document existing and proposed systems',
+                    'Prepare system architecture diagram',
+                    'Document algorithms and methodology',
+                    'Prepare dataset description',
+                    'Document implementation and screenshots',
+                    'Include model evaluation results',
+                    'Prepare testing documentation',
+                    'Write conclusion and future enhancements',
+                    'Prepare final project report',
+                    'Prepare PowerPoint presentation',
+                    'Maintain GitHub README and project instructions'
+                ],
+                github: 'https://github.com/ananyaaluri11',
+                linkedin: 'https://www.linkedin.com/in/ananya-aluri-370609429/'
+            }
+        ];
+
+
+        /* =====================================
+           SOCIAL ICONS
+        ===================================== */
+
+        const ICON_GITHUB = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+        </svg>`;
+
+        const ICON_LINKEDIN = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/>
+        </svg>`;
+
+
+        /* =====================================
+           SAFE HTML TEXT
+        ===================================== */
+
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+
+        /* =====================================
+           TEAM CARD GENERATION
+        ===================================== */
+
+        const teamGrid = document.getElementById('teamGrid');
+        const teamSearch = document.getElementById('teamSearch');
+        const teamCount = document.getElementById('teamCount');
+        const teamEmpty = document.getElementById('teamEmpty');
+
+        function createMemberCard(member, index) {
+            const tasks = member.tasks
+                .map(task => `<li>${escapeHTML(task)}</li>`)
+                .join('');
+
+            return `
+            <article class="member" style="--card-delay:${index * 0.08}s">
+
+                <div class="member-top">
+                    <span class="member-no">${escapeHTML(member.no)}</span>
+                    <span class="member-symbol" aria-hidden="true">
+                        ${escapeHTML(member.symbol)}
+                    </span>
+                </div>
+
+                <h3>${escapeHTML(member.name)}</h3>
+
+                <div class="member-role">
+                    ${escapeHTML(member.role)}
+                </div>
+
+                <p class="member-summary">
+                    ${escapeHTML(member.summary)}
                 </p>
 
-            </div>
+                <details>
+                    <summary>View Responsibilities</summary>
+                    <ul>${tasks}</ul>
+                </details>
 
+                <div class="member-links">
 
-            <div class="about-features-grid">
+                    <a
+                        href="${escapeHTML(member.github)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub profile of ${escapeHTML(member.name)}"
+                        title="GitHub">
+                        ${ICON_GITHUB}
+                    </a>
 
-                <div class="about-feature-card">
-                    <div class="about-feature-icon">📷</div>
-
-                    <h3>Sign Recognition</h3>
-
-                    <p>
-                        Upload an image or use a camera interface
-                        to explore the sign recognition experience.
-                    </p>
-                </div>
-
-
-                <div class="about-feature-card">
-                    <div class="about-feature-icon">🔤</div>
-
-                    <h3>ASL Dictionary</h3>
-
-                    <p>
-                        Explore alphabet signs from A to Z
-                        and learn their hand gestures.
-                    </p>
-                </div>
-
-
-                <div class="about-feature-card">
-                    <div class="about-feature-icon">🎮</div>
-
-                    <h3>Interactive Quiz</h3>
-
-                    <p>
-                        Test your knowledge with questions,
-                        challenge yourself, and learn while playing.
-                    </p>
-                </div>
-
-
-                <div class="about-feature-card">
-                    <div class="about-feature-icon">✨</div>
-
-                    <h3>Easy Learning</h3>
-
-                    <p>
-                        A beginner-friendly interface designed
-                        to make learning simple and enjoyable.
-                    </p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- HOW IT WORKS -->
-        <section class="about-how-section">
-
-            <div class="about-section-heading">
-
-                <span class="tagline">SIMPLE LEARNING PROCESS</span>
-
-                <h2>How SignMark Works</h2>
-
-            </div>
-
-
-            <div class="about-steps-grid">
-
-                <div class="about-step-card">
-
-                    <div class="step-number">01</div>
-
-                    <div class="step-icon">📖</div>
-
-                    <h3>Learn</h3>
-
-                    <p>
-                        Explore ASL alphabet letters
-                        through the dictionary.
-                    </p>
+                    <a
+                        href="${escapeHTML(member.linkedin)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn profile of ${escapeHTML(member.name)}"
+                        title="LinkedIn">
+                        ${ICON_LINKEDIN}
+                    </a>
 
                 </div>
 
-
-                <div class="about-step-card">
-
-                    <div class="step-number">02</div>
-
-                    <div class="step-icon">🤟</div>
-
-                    <h3>Practice</h3>
-
-                    <p>
-                        Try different signs and
-                        explore the recognition studio.
-                    </p>
-
-                </div>
+            </article>
+        `;
+        }
 
 
-                <div class="about-step-card">
+        /* =====================================
+           SEARCH AND FILTER
+        ===================================== */
 
-                    <div class="step-number">03</div>
+        function renderTeam(searchTerm = '') {
+            const query = searchTerm.trim().toLowerCase();
 
-                    <div class="step-icon">🧠</div>
+            const filteredMembers = TEAM.filter(member => {
+                const searchableText = [
+                    member.name,
+                    member.role,
+                    member.summary,
+                    ...member.tasks
+                ].join(' ').toLowerCase();
 
-                    <h3>Test</h3>
+                return searchableText.includes(query);
+            });
 
-                    <p>
-                        Challenge yourself through
-                        interactive quiz questions.
-                    </p>
+            teamGrid.innerHTML = filteredMembers
+                .map((member, index) => createMemberCard(member, index))
+                .join('');
 
-                </div>
+            teamCount.textContent = String(filteredMembers.length).padStart(2, '0');
 
+            teamEmpty.classList.toggle('visible', filteredMembers.length === 0);
+        }
 
-                <div class="about-step-card">
+        renderTeam();
 
-                    <div class="step-number">04</div>
+        teamSearch.addEventListener('input', event => {
+            renderTeam(event.target.value);
+        });
 
-                    <div class="step-icon">🚀</div>
+    })();
+</script>
 
-                    <h3>Improve</h3>
-
-                    <p>
-                        Continue practicing and
-                        build your knowledge over time.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ACCESSIBILITY BANNER -->
-        <section class="about-accessibility-banner">
-
-            <div class="about-accessibility-content">
-
-                <span class="tagline">A MORE INCLUSIVE WORLD</span>
-
-                <h2>Different Ways to Communicate.<br>
-                    One World to Connect.
-                </h2>
-
-                <p>
-                    Sign language is more than gestures.
-                    It is expression, identity, culture, and connection.
-                    SignMark aims to encourage awareness and make learning
-                    sign language more approachable.
-                </p>
-
-                <a href="index.html" class="about-back-btn">
-                    Back to Home →
-                </a>
-
-            </div>
-
-            <div class="about-accessibility-icon">
-                💜
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- FOOTER -->
-    <footer class="about-footer">
-
-        <h2>SignMark<span>.</span></h2>
-
-        <p>Bridging communication through technology.</p>
-
-        <div class="about-footer-links">
-            <a href="index.html">Home</a>
-            <a href="studio.html">Recognition</a>
-            <a href="dictionary.html">Dictionary</a>
-            <a href="quiz.html">Quiz</a>
-            <a href="about.html">About</a>
-        </div>
-
-        <p class="copyright">
-            © 2026 SignMark | AI-Based ASL Project
-        </p>
-
-    </footer>
-
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,677 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Insights | SignMark.{% endblock %}
+
+{% block base_styles %}
+.insights-container {
+max-width: 1200px;
+margin: auto;
+padding: 55px 6% 80px;
+}
+
+.insights-hero {
+background: linear-gradient(125deg, #0B1F3A, #172F58);
+color: white;
+padding: 46px;
+border-radius: 21px;
+position: relative;
+overflow: hidden;
+}
+
+.insights-hero::before,
+.insights-hero::after {
+content: "";
+position: absolute;
+border: 1px solid rgba(255,255,255,.12);
+border-radius: 50%;
+pointer-events: none;
+}
+
+.insights-hero::before {
+width: 300px;
+height: 300px;
+right: -100px;
+top: -160px;
+}
+
+.insights-hero::after {
+width: 200px;
+height: 200px;
+right: 40px;
+bottom: -150px;
+}
+
+.insights-hero-content {
+position: relative;
+z-index: 1;
+max-width: 720px;
+}
+
+.insights-eyebrow {
+color: #AFC8FF;
+font-size: 12px;
+letter-spacing: 2px;
+font-weight: 700;
+text-transform: uppercase;
+margin-bottom: 14px;
+}
+
+.insights-hero h1 {
+font: 600 clamp(30px,4vw,42px)/1.2 var(--heading-font);
+margin-bottom: 14px;
+}
+
+.insights-hero p {
+color: #D8E1EF;
+line-height: 1.8;
+font-size: 14px;
+}
+
+.insights-toolbar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 15px;
+margin: 27px 0;
+flex-wrap: wrap;
+}
+
+.insights-status {
+font-size: 13px;
+color: var(--muted);
+line-height: 1.6;
+}
+
+.refresh-btn {
+border: 0;
+border-radius: 9px;
+background: var(--blue);
+color: white;
+padding: 11px 17px;
+font-weight: 700;
+font-size: 13px;
+cursor: pointer;
+transition: .2s ease;
+}
+
+.refresh-btn:hover:not(:disabled) {
+background: #3158C8;
+transform: translateY(-2px);
+}
+
+.refresh-btn:disabled {
+opacity: .65;
+cursor: wait;
+}
+
+.refresh-btn:focus-visible {
+outline: 3px solid #AFC8FF;
+outline-offset: 3px;
+}
+
+.insights-section {
+margin-top: 44px;
+}
+
+.insights-section-heading {
+margin-bottom: 20px;
+}
+
+.insights-section-heading h2 {
+color: var(--navy);
+font: 600 27px var(--heading-font);
+margin-bottom: 8px;
+}
+
+.insights-section-heading p {
+color: var(--muted);
+font-size: 13px;
+line-height: 1.7;
+}
+
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(4,1fr);
+gap: 16px;
+}
+
+.metric-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 15px;
+padding: 23px;
+min-width: 0;
+transition: transform .2s, box-shadow .2s;
+}
+
+.metric-card:hover,
+.model-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 28px rgba(11,31,58,.07);
+}
+
+.metric-label {
+color: var(--muted);
+font-size: 12px;
+font-weight: 600;
+margin-bottom: 13px;
+}
+
+.metric-value {
+color: var(--navy);
+font: 600 27px var(--heading-font);
+overflow-wrap: anywhere;
+}
+
+.metric-description {
+color: var(--muted);
+font-size: 11px;
+margin-top: 8px;
+line-height: 1.6;
+}
+
+.model-grid {
+display: grid;
+grid-template-columns: repeat(2,1fr);
+gap: 17px;
+}
+
+.model-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 15px;
+padding: 24px;
+min-width: 0;
+transition: transform .2s, box-shadow .2s;
+}
+
+.model-card h3 {
+color: var(--navy);
+font-size: 17px;
+margin-bottom: 10px;
+}
+
+.model-card p {
+color: var(--muted);
+font-size: 13px;
+line-height: 1.7;
+}
+
+.model-detail {
+margin-top: 15px;
+padding-top: 14px;
+border-top: 1px solid var(--border);
+font-size: 12px;
+color: var(--text);
+line-height: 1.9;
+overflow-wrap: anywhere;
+}
+
+.model-detail > div + div {
+margin-top: 7px;
+}
+
+.deployed-label {
+color: #3158C8;
+font-weight: 700;
+}
+
+.reports-grid {
+display: grid;
+grid-template-columns: repeat(2,1fr);
+gap: 20px;
+}
+
+.report-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 15px;
+padding: 15px;
+overflow: hidden;
+transition: transform .2s, box-shadow .2s;
+}
+
+.report-card:hover {
+transform: translateY(-3px);
+box-shadow: 0 10px 28px rgba(11,31,58,.07);
+}
+
+.report-image-wrap {
+min-height: 180px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #F5F7FC;
+border-radius: 10px;
+overflow: hidden;
+}
+
+.report-card img {
+display: block;
+width: 100%;
+max-height: 340px;
+object-fit: contain;
+}
+
+.report-card h3 {
+color: var(--navy);
+font-size: 14px;
+margin: 14px 4px 4px;
+}
+
+.report-caption {
+margin: 5px 4px 3px;
+color: var(--muted);
+font-size: 11px;
+line-height: 1.6;
+}
+
+.state-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 15px;
+padding: 27px;
+color: var(--muted);
+font-size: 13px;
+line-height: 1.8;
+grid-column: 1 / -1;
+}
+
+.state-card strong {
+display: block;
+color: var(--navy);
+font-size: 16px;
+margin-bottom: 6px;
+}
+
+.notice {
+margin-top: 38px;
+background: #EDF2FC;
+border-left: 4px solid var(--blue);
+border-radius: 10px;
+padding: 19px 22px;
+color: var(--text);
+font-size: 12px;
+line-height: 1.8;
+}
+
+@media(max-width:900px) {
+.metrics-grid {
+grid-template-columns: repeat(2,1fr);
+}
+}
+
+@media(max-width:600px) {
+.insights-container {
+padding: 30px 5% 60px;
+}
+
+.insights-hero {
+padding: 30px 23px;
+}
+
+.metrics-grid,
+.model-grid,
+.reports-grid {
+grid-template-columns: 1fr;
+}
+
+.insights-section-heading h2 {
+font-size: 23px;
+}
+
+.refresh-btn {
+width: 100%;
+}
+}
+
+@media(prefers-reduced-motion: reduce) {
+.metric-card,
+.model-card,
+.report-card,
+.refresh-btn {
+transition: none;
+}
+}
+{% endblock %}
+
+{% block content %}
+<main class="insights-container">
+
+    <section class="insights-hero">
+        <div class="insights-hero-content">
+            <div class="insights-eyebrow">Explore the technology</div>
+            <h1>Learning through insights.</h1>
+            <p>
+                Discover the performance information, evaluation metrics
+                and available reports behind the SignMark recognition system.
+                Explore how the models are evaluated and understand their
+                capabilities and limitations.
+            </p>
+        </div>
+    </section>
+
+    <div class="insights-toolbar">
+        <div class="insights-status" id="insightsStatus" role="status" aria-live="polite">
+            Loading project insights...
+        </div>
+
+        <button class="refresh-btn" id="refreshInsights" type="button">
+            ↻ Refresh insights
+        </button>
+    </div>
+
+    <section class="insights-section">
+        <div class="insights-section-heading">
+            <h2>Evaluation metrics</h2>
+            <p>
+                Review the available evaluation results for each recognition task.
+            </p>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid" aria-live="polite">
+            <div class="state-card">Loading metrics...</div>
+        </div>
+    </section>
+
+    <section class="insights-section">
+        <div class="insights-section-heading">
+            <h2>Model information</h2>
+            <p>
+                Explore the models included in the current project evaluation.
+            </p>
+        </div>
+
+        <div class="model-grid" id="modelsGrid" aria-live="polite">
+            <div class="state-card">Loading model information...</div>
+        </div>
+    </section>
+
+    <section class="insights-section">
+        <div class="insights-section-heading">
+            <h2>Visual reports</h2>
+            <p>
+                Explore available evaluation charts and model visualisations.
+            </p>
+        </div>
+
+        <div class="reports-grid" id="reportsGrid" aria-live="polite">
+            <div class="state-card">Loading reports...</div>
+        </div>
+    </section>
+
+    <div class="notice">
+        <strong>How to read these results:</strong>
+        Accuracy, precision, recall and macro F1 are measured on each model’s held-out test split.
+        These scores describe the project datasets; they do not guarantee webcam performance.
+        <ul id="insightsNotes"><li>Loading evaluation notes…</li></ul>
+    </div>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    (() => {
+        'use strict';
+
+        const $ = id => document.getElementById(id);
+
+        const metricsGrid = $('metricsGrid');
+        const modelsGrid = $('modelsGrid');
+        const reportsGrid = $('reportsGrid');
+        const insightsStatus = $('insightsStatus');
+        const refreshButton = $('refreshInsights');
+        const insightsNotes = $('insightsNotes');
+
+        const TASKS = {
+            alphabet: 'Alphabet',
+            numbers: 'Numbers',
+            phrases: 'Phrases'
+        };
+
+        const MODEL_NAMES = {
+            cnn: 'CNN trained from scratch',
+            mobilenetv2: 'MobileNetV2 (transfer learning)',
+            random_forest: 'Random Forest on pixels',
+            svm_rbf: 'SVM on pixels',
+            landmarks_mlp: 'Neural network on hand landmarks',
+            landmarks_random_forest: 'Random Forest on hand landmarks',
+            landmarks_svm_rbf: 'SVM on hand landmarks'
+        };
+
+        const nice = name =>
+            MODEL_NAMES[name] ||
+            String(name || 'Unknown model').replace(/[_-]+/g, ' ');
+
+        function make(tag, className, text) {
+            const node = document.createElement(tag);
+
+            if (className) node.className = className;
+            if (text !== undefined) node.textContent = text;
+
+            return node;
+        }
+
+        function isValidNumber(value) {
+            return value !== null &&
+                value !== undefined &&
+                value !== '' &&
+                Number.isFinite(Number(value));
+        }
+
+        function formatPct(value) {
+            if (!isValidNumber(value)) return '—';
+
+            return (Number(value) * 100).toFixed(2) + '%';
+        }
+
+        function formatDecimal(value) {
+            if (!isValidNumber(value)) return '—';
+
+            return Number(value).toFixed(4);
+        }
+
+        function renderEmpty(container, title, message) {
+            container.innerHTML = '';
+            const card = make('div', 'state-card');
+            card.appendChild(make('strong', '', title));
+            card.appendChild(document.createTextNode(message));
+            container.appendChild(card);
+        }
+
+        function renderMetrics(data) {
+            const taskEntries = Object.entries(data.tasks || {})
+                .filter(([, task]) => task && task.available);
+            if (!taskEntries.length) {
+                const summary = data.metrics || data.summary || {};
+                const entries = Object.entries(summary);
+                if (!entries.length) {
+                    renderEmpty(metricsGrid, 'No metrics available', 'Evaluation metrics will appear here once model evaluation results are published.');
+                    return;
+                }
+                metricsGrid.innerHTML = '';
+                entries.forEach(([key, info]) => {
+                    const item = typeof info === 'object' && info !== null ? info : { accuracy: info };
+                    const card = make('div', 'metric-card');
+                    card.appendChild(make('div', 'metric-label', TASKS[key] || nice(key) + ' · test accuracy'));
+                    card.appendChild(make('div', 'metric-value', formatPct(item.accuracy ?? item.test_accuracy ?? item.score)));
+                    const parts = [];
+                    if (item.best_model || item.deployed_model) parts.push('Model: ' + nice(item.best_model || item.deployed_model));
+                    if (isValidNumber(item.precision_macro ?? item.precision)) parts.push('Macro precision: ' + formatPct(item.precision_macro ?? item.precision));
+                    if (isValidNumber(item.recall_macro ?? item.recall)) parts.push('Macro recall: ' + formatPct(item.recall_macro ?? item.recall));
+                    if (isValidNumber(item.f1_macro ?? item.f1_score ?? item.f1)) parts.push('Macro F1: ' + formatPct(item.f1_macro ?? item.f1_score ?? item.f1));
+                    card.appendChild(make('div', 'metric-description', parts.join(' · ') || 'Held-out test split.'));
+                    metricsGrid.appendChild(card);
+                });
+                return;
+            }
+
+            metricsGrid.innerHTML = '';
+            taskEntries.forEach(([key, task]) => {
+                const active = task.deployed_model || task.best_by_validation || {};
+                const modelId = active.model || task.details_describe;
+                const model = (task.models || []).find(item => item.model === modelId) || {};
+                const item = { ...model, ...active };
+                const card = make('div', 'metric-card');
+                card.appendChild(make('div', 'metric-label', (TASKS[key] || nice(key)) + ' · test accuracy'));
+                card.appendChild(make('div', 'metric-value', formatPct(item.test_accuracy ?? item.accuracy)));
+
+                const parts = [];
+                if (modelId) parts.push((task.deployed_model ? 'Active model: ' : 'Evaluated model: ') + nice(modelId));
+                if (isValidNumber(item.precision_macro)) parts.push('Macro precision: ' + formatPct(item.precision_macro));
+                if (isValidNumber(item.recall_macro)) parts.push('Macro recall: ' + formatPct(item.recall_macro));
+                if (isValidNumber(item.f1_macro)) parts.push('Macro F1: ' + formatPct(item.f1_macro));
+                if (isValidNumber(item.images)) parts.push(Number(item.images).toLocaleString() + ' test examples');
+                const best = task.best_by_validation;
+                if (best && best.model && best.model !== modelId) parts.push('Best validation model: ' + nice(best.model));
+                card.appendChild(make('div', 'metric-description', parts.join(' · ') || 'Held-out test split.'));
+                metricsGrid.appendChild(card);
+            });
+        }
+
+        function renderModels(data) {
+            const models = Array.isArray(data.models)
+                ? data.models
+                : Object.entries(data.models || {}).map(([name, info]) => ({ name, ...info }));
+
+            if (!models.length) {
+                renderEmpty(
+                    modelsGrid,
+                    'No model details available',
+                    'Model comparison details will appear here when available.'
+                );
+                return;
+            }
+
+            modelsGrid.innerHTML = '';
+
+            models.forEach(model => {
+                const card = make('div', 'model-card');
+                const title = nice(model.name || model.id || model.algorithm);
+
+                card.appendChild(make('h3', '', title));
+                card.appendChild(
+                    make(
+                        'p',
+                        '',
+                        model.description || (model.features ? 'Uses ' + model.features + '.' : model.family === 'image' ? 'Image-based model evaluated on the held-out test split.' : 'Evaluated as part of the SignMark recognition pipeline.')
+                    )
+                );
+
+                const detail = make('div', 'model-detail');
+
+                if (model.deployed) {
+                    const deployedRow = make('div', 'deployed-label', '● Active in Sign Studio');
+                    detail.appendChild(deployedRow);
+                }
+
+                if (model.task) {
+                    detail.appendChild(make('div', '', 'Task: ' + (TASKS[model.task] || nice(model.task))));
+                }
+
+                if (isValidNumber(model.accuracy)) {
+                    detail.appendChild(make('div', '', 'Accuracy: ' + formatPct(model.accuracy)));
+                }
+
+                if (isValidNumber(model.precision)) {
+                    detail.appendChild(make('div', '', 'Precision: ' + formatPct(model.precision)));
+                }
+
+                if (isValidNumber(model.recall)) {
+                    detail.appendChild(make('div', '', 'Recall: ' + formatPct(model.recall)));
+                }
+
+                if (isValidNumber(model.f1_score ?? model.f1)) {
+                    detail.appendChild(make('div', '', 'F1-score: ' + formatDecimal(model.f1_score ?? model.f1)));
+                }
+
+                if (detail.children.length) {
+                    card.appendChild(detail);
+                }
+
+                modelsGrid.appendChild(card);
+            });
+        }
+
+        function renderReports(data) {
+            const reports = Array.isArray(data.reports) ? data.reports : (Array.isArray(data.images) ? data.images : []);
+            if (!reports.length) {
+                renderEmpty(reportsGrid, 'No visual reports available', 'Evaluation charts will appear here when report files are available.');
+                return;
+            }
+            reportsGrid.innerHTML = '';
+            reports.forEach(report => {
+                const url = typeof report === 'string' ? report : (report.url || report.image_url || '');
+                if (!/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(url)) return;
+                const card = make('div', 'report-card');
+                const wrap = make('div', 'report-image-wrap');
+                const img = document.createElement('img');
+                img.src = url;
+                img.alt = (typeof report === 'object' && report.title) ? report.title : 'Evaluation report chart';
+                img.loading = 'lazy';
+                wrap.appendChild(img);
+                card.appendChild(wrap);
+                card.appendChild(make('h3', '', (typeof report === 'object' && report.title) ? report.title : 'Evaluation chart'));
+                if (typeof report === 'object' && report.description) card.appendChild(make('p', 'report-caption', report.description));
+                reportsGrid.appendChild(card);
+            });
+            if (!reportsGrid.children.length) renderEmpty(reportsGrid, 'No visual reports available', 'Evaluation charts will appear here when report files are available.');
+        }
+
+        function renderNotes(data) {
+            const notes = [...(data.notes || [])];
+            for (const task of Object.values(data.tasks || {})) {
+                notes.push(...(task.notes || []));
+            }
+            const unique = [...new Set(notes.filter(Boolean))];
+            const list = $('insightsNotes');
+            if (!list) return;
+            list.replaceChildren();
+            unique.forEach(note => list.appendChild(make('li', '', note)));
+        }
+
+        async function loadInsights() {
+            refreshButton.disabled = true;
+            insightsStatus.textContent = 'Loading project insights...';
+
+            try {
+                const response = await fetch('/api/insights', {
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                const raw = await response.json();
+
+                if (!response.ok || raw.success === false || raw.ok === false) {
+                    throw new Error(
+                        raw.message ||
+                        raw.error?.message ||
+                        'Unable to load project insights.'
+                    );
+                }
+
+                const data = raw.data || raw;
+
+                renderMetrics(data);
+                renderModels(data);
+                renderReports(data);
+                renderNotes(data);
+
+                const updatedAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                insightsStatus.textContent = `Insights up to date · Last refreshed at ${updatedAt}`;
+            } catch (error) {
+                insightsStatus.textContent = 'Could not load insights.';
+                renderEmpty(metricsGrid, 'Metrics unavailable', error.message);
+                renderEmpty(modelsGrid, 'Model details unavailable', error.message);
+                renderEmpty(reportsGrid, 'Reports unavailable', error.message);
+            } finally {
+                refreshButton.disabled = false;
+            }
+        }
+
+        refreshButton.addEventListener('click', loadInsights);
+        loadInsights();
+    })();
+</script>
+{% endblock %}

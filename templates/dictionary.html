@@ -1,270 +1,1011 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends "base.html" %}
 
-    <title>SignMark | ASL Dictionary</title>
+{% block title %}Sign Dictionary | SignMark.{% endblock %}
 
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
+{% block base_styles %}
+/* ================= DICTIONARY PAGE ================= */
 
-<header>
-    <nav class="navbar">
-        <div class="logo">Sign<span>Mark.</span></div>
+.dictionary-page {
+--dict-blue: #4169E1;
+--dict-navy: #0B1F3A;
+--dict-muted: #748197;
+--dict-border: #E5EAF3;
+--dict-pale: #F1F5FC;
+max-width: 1280px;
+margin: auto;
+padding: 45px 6% 85px;
+color: var(--dict-navy);
+}
 
-        <ul class="nav-links">
-            <li><a href="/">Home</a></li>
-            <li><a href="/home">Dashboard</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/studio">Studio</a></li>
-            <li><a href="/dictionary" class="active">Dictionary</a></li>
-            <li><a href="/quiz">Quiz</a></li>
-        </ul>
-    </nav>
-</header>
+.dictionary-page * {
+box-sizing: border-box;
+}
 
-<main class="dictionary-section">
+.dict-hero {
+position: relative;
+overflow: hidden;
+text-align: center;
+padding: 62px 25px 48px;
+border-radius: 25px;
+background:
+radial-gradient(circle at 15% 15%, rgba(65, 105, 225, .13), transparent 35%),
+radial-gradient(circle at 85% 85%, rgba(120, 155, 235, .14), transparent 35%),
+linear-gradient(135deg, #F4F7FF, #FFFFFF 55%, #EDF3FF);
+border: 1px solid #E5ECFA;
+}
 
-    <div class="section-heading">
-        <span>LEARN AMERICAN SIGN LANGUAGE</span>
-        <h1>ASL Alphabet <span>Dictionary</span></h1>
-        <p>Explore and learn American Sign Language letters from A to Z.</p>
+.dict-hero::before,
+.dict-hero::after {
+content: "";
+position: absolute;
+border: 1px solid rgba(65, 105, 225, .10);
+border-radius: 50%;
+pointer-events: none;
+}
+
+.dict-hero::before {
+width: 280px;
+height: 280px;
+top: -170px;
+right: -65px;
+}
+
+.dict-hero::after {
+width: 220px;
+height: 220px;
+bottom: -155px;
+left: -70px;
+}
+
+.dict-hero-content {
+position: relative;
+z-index: 1;
+}
+
+.dict-eyebrow {
+display: inline-flex;
+align-items: center;
+gap: 9px;
+color: var(--dict-blue);
+background: rgba(65, 105, 225, .09);
+border: 1px solid rgba(65, 105, 225, .13);
+border-radius: 30px;
+padding: 8px 15px;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1.6px;
+text-transform: uppercase;
+margin-bottom: 19px;
+}
+
+.dict-hero h1 {
+color: var(--dict-navy);
+font-size: clamp(34px, 5vw, 51px);
+font-weight: 700;
+letter-spacing: -1.7px;
+line-height: 1.15;
+margin-bottom: 16px;
+}
+
+.dict-hero h1 span {
+color: var(--dict-blue);
+}
+
+.dict-hero p {
+max-width: 650px;
+margin: auto;
+color: var(--dict-muted);
+font-size: 14px;
+line-height: 1.9;
+}
+
+.dict-search {
+position: relative;
+max-width: 650px;
+margin: 30px auto 0;
+}
+
+.dict-search input {
+width: 100%;
+height: 57px;
+padding: 0 20px 0 52px;
+border-radius: 13px;
+border: 1px solid #DFE6F2;
+outline: none;
+background: white;
+color: var(--dict-navy);
+font-size: 13px;
+box-shadow: 0 7px 24px rgba(11, 31, 58, .045);
+transition: .25s ease;
+}
+
+.dict-search input:focus {
+border-color: var(--dict-blue);
+box-shadow: 0 0 0 4px rgba(65, 105, 225, .10);
+}
+
+.dict-search-icon {
+position: absolute;
+left: 19px;
+top: 50%;
+transform: translateY(-50%);
+color: #8190A8;
+font-size: 21px;
+pointer-events: none;
+}
+
+/* Filters */
+
+.dict-filters {
+display: flex;
+justify-content: center;
+align-items: center;
+flex-wrap: wrap;
+gap: 11px;
+margin: 34px 0 39px;
+}
+
+.dict-filter {
+padding: 11px 21px;
+border: 1px solid var(--dict-border);
+background: white;
+border-radius: 30px;
+color: #697991;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+transition: .25s ease;
+}
+
+.dict-filter:hover {
+border-color: var(--dict-blue);
+color: var(--dict-blue);
+transform: translateY(-2px);
+}
+
+.dict-filter.active {
+background: var(--dict-navy);
+color: white;
+border-color: var(--dict-navy);
+box-shadow: 0 6px 17px rgba(11, 31, 58, .15);
+}
+
+.dict-personal-status { flex-basis:100%; min-height:15px; margin:0; color:var(--dict-muted); text-align:center; font-size:11px; }
+.dict-card-tools { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+.dict-save { position:absolute; top:12px; right:12px; z-index:2; width:38px; height:38px; display:grid; place-items:center; padding:0; border:1px solid var(--dict-border); border-radius:50%; background:rgba(255,255,255,.96); color:var(--dict-navy); font-size:21px; line-height:1; box-shadow:0 4px 14px rgba(11,31,58,.14); cursor:pointer; transition:.2s ease; }
+.dict-save:hover { transform:translateY(-2px) scale(1.04); border-color:var(--dict-blue); }
+.dict-save.saved { border-color:#4169E1; color:#3156C5; background:#EEF2FF; }
+
+/* Results */
+
+.dict-results-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 15px;
+margin-bottom: 20px;
+}
+
+.dict-results-head h2 {
+color: var(--dict-navy);
+font-size: 23px;
+font-weight: 700;
+letter-spacing: -.5px;
+}
+
+.dict-count {
+color: var(--dict-muted);
+font-size: 12px;
+background: var(--dict-pale);
+border-radius: 30px;
+padding: 8px 13px;
+}
+
+.dict-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 20px;
+}
+
+.dict-card {
+min-width: 0;
+overflow: hidden;
+background: white;
+border: 1px solid var(--dict-border);
+border-radius: 17px;
+transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+animation: dictFadeUp .45s ease both;
+}
+
+.dict-card:hover {
+transform: translateY(-6px);
+border-color: rgba(65, 105, 225, .35);
+box-shadow: 0 16px 35px rgba(11, 31, 58, .09);
+}
+
+.dict-media {
+position: relative;
+height: 220px;
+display: grid;
+place-items: center;
+overflow: hidden;
+background:
+radial-gradient(circle at center, #FFFFFF 0%, #F0F4FC 75%);
+color: var(--dict-blue);
+}
+
+.dict-media img,
+.dict-media video {
+width: 100%;
+height: 100%;
+object-fit: contain;
+object-position: center;
+}
+
+.dict-media img {
+cursor: zoom-in;
+}
+
+.dict-media img:focus-visible {
+outline: 3px solid var(--dict-blue);
+outline-offset: -3px;
+}
+.dict-placeholder {
+font-family: Georgia, serif;
+font-size: 49px;
+font-weight: 600;
+color: var(--dict-blue);
+}
+
+.dict-card-body {
+padding: 19px;
+}
+
+.dict-category {
+color: var(--dict-blue);
+font-size: 10px;
+letter-spacing: 1.3px;
+font-weight: 700;
+text-transform: uppercase;
+}
+
+.dict-card h3 {
+color: var(--dict-navy);
+font-size: 17px;
+font-weight: 700;
+margin: 9px 0 7px;
+overflow-wrap: anywhere;
+}
+
+.dict-card p {
+min-height: 39px;
+color: var(--dict-muted);
+font-size: 12px;
+line-height: 1.7;
+}
+
+.dict-card-foot {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+border-top: 1px solid #EDF0F6;
+padding-top: 14px;
+margin-top: 16px;
+}
+
+.dict-badge {
+display: inline-flex;
+align-items: center;
+gap: 5px;
+padding: 6px 9px;
+background: #EDF3FF;
+color: #3158B7;
+border-radius: 20px;
+font-size: 9px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.dict-badge.view-only {
+background: #F1F3F7;
+color: #69758A;
+}
+
+.dict-view {
+border: 0;
+background: transparent;
+color: var(--dict-blue);
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+transition: .2s ease;
+}
+
+.dict-view:hover {
+color: var(--dict-navy);
+transform: translateX(3px);
+}
+
+/* Empty and loading states */
+
+.dict-empty {
+grid-column: 1 / -1;
+text-align: center;
+padding: 65px 20px;
+border: 1px dashed #D8E1F0;
+border-radius: 18px;
+background: #FAFBFE;
+color: var(--dict-muted);
+font-size: 13px;
+line-height: 1.9;
+}
+
+.dict-empty-icon {
+display: block;
+font-size: 36px;
+margin-bottom: 13px;
+}
+
+.dict-empty strong {
+display: block;
+color: var(--dict-navy);
+font-size: 16px;
+margin-bottom: 5px;
+}
+
+/* Information note */
+
+.dict-note {
+display: flex;
+gap: 14px;
+align-items: flex-start;
+margin-top: 35px;
+padding: 20px 22px;
+border: 1px solid #DFE8FA;
+border-radius: 13px;
+background: linear-gradient(110deg, #F0F5FF, #FAFBFF);
+}
+
+.dict-note-icon {
+flex-shrink: 0;
+width: 34px;
+height: 34px;
+display: grid;
+place-items: center;
+border-radius: 10px;
+background: #DFE9FF;
+color: var(--dict-blue);
+font-size: 16px;
+}
+
+.dict-note p {
+color: #596A83;
+font-size: 11px;
+line-height: 1.8;
+}
+
+.dict-note strong {
+color: var(--dict-navy);
+}
+
+/* Details modal */
+
+.dict-modal {
+position: fixed;
+inset: 0;
+height: 100vh;
+height: 100dvh;
+z-index: 1000;
+display: none;
+align-items: center;
+justify-content: center;
+overflow-y: auto;
+overscroll-behavior: contain;
+padding: 20px;
+background: rgba(5, 17, 34, .72);
+backdrop-filter: blur(7px);
+}
+
+.dict-modal.open {
+display: flex;
+animation: dictFadeIn .2s ease;
+}
+
+.dict-modal-content {
+position: relative;
+width: 100%;
+max-width: 560px;
+max-height: calc(100vh - 40px);
+max-height: calc(100dvh - 40px);
+overflow-y: auto;
+overscroll-behavior: contain;
+padding: 29px;
+border-radius: 20px;
+background: white;
+box-shadow: 0 25px 80px rgba(0, 0, 0, .22);
+animation: dictModalIn .25s ease;
+}
+
+.dict-modal-close {
+position: absolute;
+top: 15px;
+right: 18px;
+width: 35px;
+height: 35px;
+border: 0;
+border-radius: 50%;
+background: #F0F3F9;
+color: #64738B;
+font-size: 23px;
+cursor: pointer;
+transition: .2s;
+}
+
+.dict-modal-close:hover {
+background: #E5ECFA;
+color: var(--dict-navy);
+}
+
+.dict-modal-content h2 {
+color: var(--dict-navy);
+font-size: 24px;
+padding-right: 35px;
+}
+
+.dict-modal-media {
+display: grid;
+place-items: center;
+width: 100%;
+height: min(50vh, 380px);
+height: min(50dvh, 380px);
+min-height: 220px;
+overflow: hidden;
+margin: 22px 0;
+border-radius: 14px;
+background: #F0F4FC;
+color: var(--dict-blue);
+font-size: 45px;
+}
+
+.dict-modal-media img,
+.dict-modal-media video {
+display: block;
+width: 100%;
+height: 100%;
+max-width: 100%;
+max-height: 100%;
+object-fit: contain;
+object-position: center center;
+}
+
+.dict-modal-description,
+.dict-modal-meaning {
+color: var(--dict-muted);
+font-size: 13px;
+line-height: 1.8;
+}
+
+.dict-modal-description {
+color: var(--dict-navy);
+font-size: 16px;
+font-weight: 700;
+}
+
+.dict-modal-meaning {
+margin-top: 13px;
+padding: 13px 15px;
+border-radius: 10px;
+background: #F2F6FF;
+color: #435C8A;
+}
+
+@keyframes dictFadeUp {
+from {
+opacity: 0;
+transform: translateY(13px);
+}
+
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes dictFadeIn {
+from {
+opacity: 0;
+}
+
+to {
+opacity: 1;
+}
+}
+
+@keyframes dictModalIn {
+from {
+opacity: 0;
+transform: translateY(12px) scale(.98);
+}
+
+to {
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+.dict-grid {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+}
+
+@media (max-width: 760px) {
+.dictionary-page {
+padding: 30px 5% 65px;
+}
+
+.dict-hero {
+padding: 48px 18px 38px;
+}
+
+.dict-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 14px;
+}
+
+.dict-media {
+height: 200px;
+}
+
+.dict-card-body {
+padding: 15px;
+}
+}
+
+@media (max-width: 480px) {
+.dictionary-page {
+padding-top: 23px;
+}
+
+.dict-hero h1 {
+font-size: 34px;
+}
+
+.dict-grid {
+grid-template-columns: 1fr;
+}
+
+.dict-media {
+height: 220px;
+}
+
+.dict-results-head {
+align-items: flex-start;
+flex-direction: column;
+}
+
+.dict-modal-content {
+padding: 23px 19px;
+}
+
+.dict-note {
+padding: 16px;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+.dictionary-page *,
+.dict-modal * {
+animation-duration: .01ms !important;
+transition-duration: .01ms !important;
+}
+}
+{% endblock %}
+
+{% block content %}
+<main class="dictionary-page">
+
+    <section class="dict-hero">
+        <div class="dict-hero-content">
+            <div class="dict-eyebrow">
+                <span>✦</span> Explore and discover
+            </div>
+
+            <h1>The Sign <span>Dictionary.</span></h1>
+
+            <p>
+                Discover the sign entries available in SignMark.
+                Search, browse categories and explore the visual
+                information provided for each supported sign.
+            </p>
+
+            <div class="dict-search">
+                <span class="dict-search-icon">⌕</span>
+                <input type="search" id="dictSearch" placeholder="Search signs, letters, numbers or phrases..."
+                    aria-label="Search dictionary">
+            </div>
+        </div>
+    </section>
+
+    <div class="dict-filters" id="dictFilters" aria-label="Dictionary categories">
+        <button class="dict-filter active" data-category="all">All signs</button>
+        <button class="dict-filter" data-category="alphabet">Alphabet</button>
+        <button class="dict-filter" data-category="number">Numbers</button>
+        <button class="dict-filter" data-category="phrase">Phrases</button>
+        <button class="dict-filter" type="button" id="savedSignsToggle" data-category="saved" aria-pressed="false">Saved</button>
+        <p class="dict-personal-status" id="personalDictionaryStatus" role="status"></p>
     </div>
 
-    <div class="dictionary-tools">
-
-        <input
-            type="text"
-            id="dictionarySearch"
-            placeholder="🔍 Search any letter (A-Z)..."
-            aria-label="Search ASL letters"
-        >
-
-        <div class="alphabet-filter">
-
-            <button class="alphabet-btn active" data-letter="all">All</button>
-            <button class="alphabet-btn" data-letter="A">A</button>
-            <button class="alphabet-btn" data-letter="B">B</button>
-            <button class="alphabet-btn" data-letter="C">C</button>
-            <button class="alphabet-btn" data-letter="D">D</button>
-            <button class="alphabet-btn" data-letter="E">E</button>
-            <button class="alphabet-btn" data-letter="F">F</button>
-            <button class="alphabet-btn" data-letter="G">G</button>
-            <button class="alphabet-btn" data-letter="H">H</button>
-            <button class="alphabet-btn" data-letter="I">I</button>
-            <button class="alphabet-btn" data-letter="J">J</button>
-            <button class="alphabet-btn" data-letter="K">K</button>
-            <button class="alphabet-btn" data-letter="L">L</button>
-            <button class="alphabet-btn" data-letter="M">M</button>
-            <button class="alphabet-btn" data-letter="N">N</button>
-            <button class="alphabet-btn" data-letter="O">O</button>
-            <button class="alphabet-btn" data-letter="P">P</button>
-            <button class="alphabet-btn" data-letter="Q">Q</button>
-            <button class="alphabet-btn" data-letter="R">R</button>
-            <button class="alphabet-btn" data-letter="S">S</button>
-            <button class="alphabet-btn" data-letter="T">T</button>
-            <button class="alphabet-btn" data-letter="U">U</button>
-            <button class="alphabet-btn" data-letter="V">V</button>
-            <button class="alphabet-btn" data-letter="W">W</button>
-            <button class="alphabet-btn" data-letter="X">X</button>
-            <button class="alphabet-btn" data-letter="Y">Y</button>
-            <button class="alphabet-btn" data-letter="Z">Z</button>
-
-        </div>
+    <div class="dict-results-head">
+        <h2>Explore signs</h2>
+        <span class="dict-count" id="dictCount">Loading entries...</span>
     </div>
 
-    <div class="dictionary-grid" id="dictionaryGrid">
+    <section class="dict-grid" id="dictionaryGrid" aria-live="polite">
 
-        <div class="letter-card" data-letter="A">
-            <img src="/static/images/A.jpg" alt="ASL Letter A">
-            <h2>A</h2>
-            <p>Letter A</p>
+        <div class="dict-empty">
+            <span class="dict-empty-icon">📖</span>
+            <strong>Loading dictionary</strong>
+            Your sign entries will appear here.
         </div>
 
-        <div class="letter-card" data-letter="B">
-            <img src="/static/images/B.jpg" alt="ASL Letter B">
-            <h2>B</h2>
-            <p>Letter B</p>
-        </div>
+    </section>
 
-        <div class="letter-card" data-letter="C">
-            <img src="/static/images/C.jpg" alt="ASL Letter C">
-            <h2>C</h2>
-            <p>Letter C</p>
-        </div>
-
-        <div class="letter-card" data-letter="D">
-            <img src="/static/images/D.jpg" alt="ASL Letter D">
-            <h2>D</h2>
-            <p>Letter D</p>
-        </div>
-
-        <div class="letter-card" data-letter="E">
-            <img src="/static/images/E.jpg" alt="ASL Letter E">
-            <h2>E</h2>
-            <p>Letter E</p>
-        </div>
-
-        <div class="letter-card" data-letter="F">
-            <img src="/static/images/F.jpg" alt="ASL Letter F">
-            <h2>F</h2>
-            <p>Letter F</p>
-        </div>
-
-        <div class="letter-card" data-letter="G">
-            <img src="/static/images/G.jpg" alt="ASL Letter G">
-            <h2>G</h2>
-            <p>Letter G</p>
-        </div>
-
-        <div class="letter-card" data-letter="H">
-            <img src="/static/images/H.jpg" alt="ASL Letter H">
-            <h2>H</h2>
-            <p>Letter H</p>
-        </div>
-
-        <div class="letter-card" data-letter="I">
-            <img src="/static/images/I.jpg" alt="ASL Letter I">
-            <h2>I</h2>
-            <p>Letter I</p>
-        </div>
-
-        <div class="letter-card" data-letter="J">
-            <img src="/static/images/J.jpg" alt="ASL Letter J">
-            <h2>J</h2>
-            <p>Letter J</p>
-        </div>
-
-        <div class="letter-card" data-letter="K">
-            <img src="/static/images/K.jpg" alt="ASL Letter K">
-            <h2>K</h2>
-            <p>Letter K</p>
-        </div>
-
-        <div class="letter-card" data-letter="L">
-            <img src="/static/images/L.jpg" alt="ASL Letter L">
-            <h2>L</h2>
-            <p>Letter L</p>
-        </div>
-
-        <div class="letter-card" data-letter="M">
-            <img src="/static/images/M.jpg" alt="ASL Letter M">
-            <h2>M</h2>
-            <p>Letter M</p>
-        </div>
-
-        <div class="letter-card" data-letter="N">
-            <img src="/static/images/N.jpg" alt="ASL Letter N">
-            <h2>N</h2>
-            <p>Letter N</p>
-        </div>
-
-        <div class="letter-card" data-letter="O">
-            <img src="/static/images/O.jpg" alt="ASL Letter O">
-            <h2>O</h2>
-            <p>Letter O</p>
-        </div>
-
-        <div class="letter-card" data-letter="P">
-            <img src="/static/images/P.jpg" alt="ASL Letter P">
-            <h2>P</h2>
-            <p>Letter P</p>
-        </div>
-
-        <div class="letter-card" data-letter="Q">
-            <img src="/static/images/Q.jpg" alt="ASL Letter Q">
-            <h2>Q</h2>
-            <p>Letter Q</p>
-        </div>
-
-        <div class="letter-card" data-letter="R">
-            <img src="/static/images/R.jpg" alt="ASL Letter R">
-            <h2>R</h2>
-            <p>Letter R</p>
-        </div>
-
-        <div class="letter-card" data-letter="S">
-            <img src="/static/images/S.jpg" alt="ASL Letter S">
-            <h2>S</h2>
-            <p>Letter S</p>
-        </div>
-
-        <div class="letter-card" data-letter="T">
-            <img src="/static/images/T.jpg" alt="ASL Letter T">
-            <h2>T</h2>
-            <p>Letter T</p>
-        </div>
-
-        <div class="letter-card" data-letter="U">
-            <img src="/static/images/U.jpg" alt="ASL Letter U">
-            <h2>U</h2>
-            <p>Letter U</p>
-        </div>
-
-        <div class="letter-card" data-letter="V">
-            <img src="/static/images/V.jpg" alt="ASL Letter V">
-            <h2>V</h2>
-            <p>Letter V</p>
-        </div>
-
-        <div class="letter-card" data-letter="W">
-            <img src="/static/images/W.jpg" alt="ASL Letter W">
-            <h2>W</h2>
-            <p>Letter W</p>
-        </div>
-
-        <div class="letter-card" data-letter="X">
-            <img src="/static/images/X.jpg" alt="ASL Letter X">
-            <h2>X</h2>
-            <p>Letter X</p>
-        </div>
-
-        <div class="letter-card" data-letter="Y">
-            <img src="/static/images/Y.jpg" alt="ASL Letter Y">
-            <h2>Y</h2>
-            <p>Letter Y</p>
-        </div>
-
-        <div class="letter-card" data-letter="Z">
-            <img src="/static/images/Z.jpg" alt="ASL Letter Z">
-            <h2>Z</h2>
-            <p>Letter Z</p>
-        </div>
-
-    </div>
-
-    <p id="dictionaryNoResults" style="display:none;">
-        No letters found. Try another letter! 😊
-    </p>
-
-    <div id="dictionaryModal" class="dictionary-modal">
-        <div class="dictionary-modal-content">
-
-            <span id="closeDictionaryModal" class="dictionary-close">&times;</span>
-
-            <img id="modalSignImage" src="" alt="ASL Sign">
-
-            <h2 id="modalSignLetter"></h2>
-
-            <p>American Sign Language Alphabet</p>
-
-        </div>
+    <div class="dict-note">
+        <div class="dict-note-icon">ⓘ</div>
+        <p>
+            <strong>About this dictionary</strong><br>
+            The dictionary displays entries supplied by the current
+            SignMark catalogue. Some entries may be view-only if they
+            are not supported by the available recognition models.
+            Media is displayed only when available.
+        </p>
     </div>
 
 </main>
 
-<footer class="home-footer">
-    <div class="footer-content">
-        <h2>Sign<span>Mark.</span></h2>
-        <p>Breaking communication barriers through sign language learning.</p>
+<!-- SIGN DETAILS MODAL -->
+<div class="dict-modal" id="dictModal" role="dialog" aria-modal="true" aria-labelledby="dictModalTitle">
+
+    <div class="dict-modal-content">
+        <button class="dict-modal-close" id="dictCloseModal" aria-label="Close dialog">×</button>
+
+        <h2 id="dictModalTitle">Sign details</h2>
+
+        <div class="dict-modal-media" id="dictModalMedia">🤟</div>
+
+        <p class="dict-modal-description" id="dictModalDescription"></p>
+
+        <p class="dict-modal-meaning" id="dictModalMeaning"></p>
     </div>
+</div>
+{% endblock %}
 
-    <p class="footer-bottom">© 2026 SignMark. All rights reserved.</p>
-</footer>
+{% block scripts %}
+<script>
+    (() => {
+        const $ = id => document.getElementById(id);
 
-<script src="/static/js/dictionary.js"></script>
+        const searchInput = $('dictSearch');
+        const grid = $('dictionaryGrid');
+        const count = $('dictCount');
+        const filters = $('dictFilters');
+        const modal = $('dictModal');
 
-</body>
-</html>
+        let entries = [];
+        const requestedCategory = new URLSearchParams(window.location.search).get('category');
+        let activeCategory = ['alphabet', 'number', 'phrase'].includes(requestedCategory)
+            ? requestedCategory
+            : 'all';
+        let currentFilteredEntries = [];
+        let savedSignIds = new Set();
+        const savedToggle = $('savedSignsToggle');
+        const personalStatus = $('personalDictionaryStatus');
+
+        filters.querySelectorAll('.dict-filter').forEach(button => {
+            button.classList.toggle('active', button.dataset.category === activeCategory);
+        });
+
+        function escapeHTML(value) {
+            return String(value ?? '').replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        function normaliseCategory(category) {
+            const value = String(category || '').toLowerCase();
+
+            if (value.includes('alphabet') || value === 'letter') {
+                return 'alphabet';
+            }
+
+            if (value.includes('number')) {
+                return 'number';
+            }
+
+            if (value.includes('phrase')) {
+                return 'phrase';
+            }
+
+            return value;
+        }
+
+        function safeMediaURL(value) {
+            const url = String(value || '').trim();
+
+            if (!url) return '';
+
+            if (/^(https?:\/\/|\/|\.\/|\.\.\/)/i.test(url)) {
+                return url;
+            }
+
+            return '';
+        }
+
+        function mediaMarkup(entry) {
+            const mediaURL = safeMediaURL(entry.media_url);
+
+            if (!mediaURL) {
+                return `<div class="dict-placeholder">${escapeHTML(entry.text?.slice(0, 2) || '🤟')}</div>`;
+            }
+
+            const type = String(entry.media_type || '').toLowerCase();
+
+            const isVideo =
+                type.includes('video') ||
+                /\.(mp4|webm)(\?|$)/i.test(mediaURL);
+
+            if (isVideo) {
+                return `
+                <video
+                    src="${escapeHTML(mediaURL)}"
+                    muted
+                    playsinline
+                    controls
+                    preload="metadata">
+                </video>
+            `;
+            }
+
+            return `
+            <img
+                src="${escapeHTML(mediaURL)}"
+                alt="${escapeHTML(entry.text || 'Sign')}"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;dict-placeholder&quot;>🤟</div>'">
+        `;
+        }
+
+        function render() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            currentFilteredEntries = entries.filter(entry => {
+                const category = normaliseCategory(entry.category);
+
+                const matchesCategory =
+                    activeCategory === 'all' ||
+                    (activeCategory !== 'saved' && category === activeCategory);
+
+                const searchableText = [
+                    entry.text,
+                    entry.meaning,
+                    entry.id,
+                    entry.category
+                ].join(' ').toLowerCase();
+
+                return matchesCategory && searchableText.includes(query);
+            }).filter(entry => activeCategory !== 'saved' || savedSignIds.has(entry.id));
+
+            count.textContent =
+                `${currentFilteredEntries.length} ${currentFilteredEntries.length === 1 ? 'entry' : 'entries'}`;
+
+            if (!currentFilteredEntries.length) {
+                const noSavedSigns = activeCategory === 'saved' && savedSignIds.size === 0;
+                grid.innerHTML = `
+                <div class="dict-empty">
+                    <span class="dict-empty-icon">⌕</span>
+                    <strong>${noSavedSigns ? 'No saved signs yet' : 'No matching signs found'}</strong>
+                    ${noSavedSigns ? 'Save a sign with the heart button on its card to find it here.' : 'Try another search term or choose a different category.'}
+                </div>
+            `;
+                return;
+            }
+
+            grid.innerHTML = currentFilteredEntries.map((entry, index) => `
+            <article class="dict-card">
+                <div class="dict-media">
+                    ${mediaMarkup(entry)}
+                    <button class="dict-save ${savedSignIds.has(entry.id) ? 'saved' : ''}" type="button" data-entry-id="${escapeHTML(entry.id)}" aria-label="${savedSignIds.has(entry.id) ? 'Remove ' + escapeHTML(entry.text || entry.id || 'sign') + ' from saved signs' : 'Save ' + escapeHTML(entry.text || entry.id || 'sign')}" aria-pressed="${savedSignIds.has(entry.id)}">${savedSignIds.has(entry.id) ? '♥' : '♡'}</button>
+                </div>
+
+                <div class="dict-card-body">
+                    <div class="dict-category">
+                        ${escapeHTML(entry.category || 'Sign')}
+                    </div>
+
+                    <h3>${escapeHTML(entry.text || entry.id || 'Sign')}</h3>
+
+                    <p>
+                        ${escapeHTML(entry.meaning || 'Explore this dictionary entry.')}
+                    </p>
+
+                    <div class="dict-card-foot">
+                        <span class="dict-badge ${entry.recognisable ? '' : 'view-only'}">
+                            ${entry.recognisable ? '● Recognisable' : 'View only'}
+                        </span>
+
+                        <div class="dict-card-tools">
+                            <button class="dict-view" type="button" data-index="${index}">View details →</button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `).join('');
+
+            grid.querySelectorAll('.dict-view').forEach(button => {
+                button.addEventListener('click', () => {
+                    const entry = currentFilteredEntries[
+                        Number(button.dataset.index)
+                    ];
+
+                    if (entry) openModal(entry);
+                });
+            });
+
+            grid.querySelectorAll('.dict-save').forEach(button => button.addEventListener('click', async () => {
+                const entryId = button.dataset.entryId;
+                const save = !savedSignIds.has(entryId);
+                try {
+                    const result = await personalRequest('/api/personal/saved', 'POST', { entry_id: entryId, saved: save });
+                    savedSignIds = new Set(result.data.saved_signs || []);
+                    personalStatus.textContent = save ? 'Sign saved to your account.' : 'Sign removed from saved signs.';
+                    render();
+                } catch (error) { personalStatus.textContent = error.message; }
+            }));
+
+            const cards = Array.from(grid.querySelectorAll('.dict-card'));
+            grid.querySelectorAll('.dict-media img').forEach(image => {
+                const cardIndex = cards.indexOf(image.closest('.dict-card'));
+                const entry = currentFilteredEntries[cardIndex];
+                if (!entry) return;
+
+                image.setAttribute('role', 'button');
+                image.setAttribute('tabindex', '0');
+                image.setAttribute('aria-label', `View sign details for ${entry.text || 'sign'}`);
+                image.addEventListener('click', () => openModal(entry));
+                image.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openModal(entry);
+                    }
+                });
+            });
+        }
+
+        function openModal(entry) {
+            $('dictModalTitle').textContent =
+                entry.text || entry.id || 'Sign details';
+
+            const media = $('dictModalMedia');
+            media.innerHTML = mediaMarkup(entry);
+
+            $('dictModalDescription').textContent =
+                entry.meaning || 'No additional description is available.';
+
+            $('dictModalMeaning').textContent =
+                entry.recognisable
+                    ? 'This entry is supported by the current recognition system.'
+                    : 'This entry is available for viewing but is not currently recognised by the available models.';
+
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+
+            $('dictCloseModal').focus();
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        $('dictCloseModal').addEventListener('click', closeModal);
+
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && modal.classList.contains('open')) {
+                closeModal();
+            }
+        });
+
+        searchInput.addEventListener('input', render);
+
+        filters.querySelectorAll('.dict-filter').forEach(button => {
+            button.addEventListener('click', () => {
+                filters.querySelectorAll('.dict-filter').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                button.classList.add('active');
+                activeCategory = button.dataset.category;
+                savedToggle.setAttribute('aria-pressed', String(activeCategory === 'saved'));
+                render();
+            });
+        });
+
+        async function loadDictionary() {
+            try {
+                const response = await fetch('/api/dictionary', {
+                    credentials: 'same-origin',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                const raw = await response.json();
+
+                if (!response.ok || raw.success === false) {
+                    throw new Error(
+                        raw.message ||
+                        raw.error?.message ||
+                        'Unable to load dictionary entries.'
+                    );
+                }
+
+                const data = raw.data || raw;
+
+                entries = Array.isArray(data.entries)
+                    ? data.entries
+                    : [];
+
+                render();
+
+            } catch (error) {
+                count.textContent = 'Unavailable';
+
+                grid.innerHTML = `
+                <div class="dict-empty">
+                    <span class="dict-empty-icon">⚠</span>
+                    <strong>Unable to load dictionary</strong>
+                    ${escapeHTML(error.message)}
+                    <br>
+                    Please refresh and try again.
+                </div>
+            `;
+            }
+        }
+
+        async function personalRequest(url, method, body) {
+            const response = await fetch(url, { method, credentials: 'same-origin',
+                headers: { 'Accept': 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+                ...(body ? { body: JSON.stringify(body) } : {}) });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.error?.message || result.message || 'Could not update your dictionary.');
+            return result;
+        }
+
+
+
+        async function loadPersonalDictionary() {
+            try {
+                const result = await personalRequest('/api/personal/dictionary', 'GET');
+                savedSignIds = new Set(result.data.saved_signs || []);
+                render();
+            } catch (error) { personalStatus.textContent = 'Sign in to save signs to your account.'; }
+        }
+
+        loadDictionary();
+        loadPersonalDictionary();
+    })();
+</script>
+{% endblock %}

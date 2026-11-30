@@ -1,380 +1,915 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | SignMark</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <meta name="theme-color" content="#0B1F3A">
+    <meta name="description" content="Sign in or create your SignMark account.">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo1.png') }}">
+    <title>Sign in | SignMark</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
     <style>
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+        :root {
+            --white: #FFFFFF;
+            --cream: #F8FAFF;
+            --royal: #4169E1;
+            --royal-dark: #3156C5;
+            --navy: #0B1F3A;
+            --blue-soft: #A9BDEB;
+            --blue-pale: #DCE5F5;
+            --text: #24344D;
+            --muted: #718096;
+            --border: #E5EAF3;
+            --danger: #B42318;
+            --success: #18794E;
         }
 
-        .auth-section {
-            flex: 1;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            color: var(--text);
+            background: var(--cream);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: .92fr 1.08fr;
+        }
+
+        /* Left welcome panel */
+        .welcome-panel {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 42px clamp(30px, 5vw, 75px);
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .welcome-panel::before,
+        .welcome-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, .11);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .welcome-panel::before {
+            width: 520px;
+            height: 520px;
+            right: -300px;
+            top: 12%;
+        }
+
+        .welcome-panel::after {
+            width: 390px;
+            height: 390px;
+            right: -220px;
+            top: 23%;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            background: var(--royal);
+            border-radius: 12px;
+            color: var(--white);
+            font-family: "Playfair Display", serif;
+            font-size: 1.45rem;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 174px;
+            max-height: 43px;
+            height: auto;
+            object-fit: contain;
+            background: transparent;
+        }
+
+        .brand-dot {
+            color: #A9BDEB;
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            padding: 60px 0;
+        }
+
+        .welcome-kicker {
+            display: inline-block;
+            color: #C6D5F5;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: .76rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 {
+            color: var(--white);
+            font-family: "Playfair Display", serif;
+            font-size: clamp(2.6rem, 4.3vw, 4.1rem);
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 22px;
+        }
+
+        .welcome-content h1 span {
+            color: #A9BDEB;
+        }
+
+        .welcome-content p {
+            max-width: 430px;
+            color: #C6D0DE;
+            line-height: 1.9;
+            font-size: 1rem;
+        }
+
+        .welcome-decoration {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 410px;
+            padding: 22px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 18px;
+            background: rgba(255, 255, 255, .06);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .decoration-icon {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(169, 189, 235, .16);
+            color: #C6D5F5;
+            font-size: 1.5rem;
+        }
+
+        .welcome-decoration strong {
+            display: block;
+            font-size: .91rem;
+            color: white;
+        }
+
+        .welcome-decoration small {
+            color: #B8C6D9;
+            font-size: .78rem;
+        }
+
+        .welcome-footer {
+            position: relative;
+            z-index: 1;
+            color: #AAB7C8;
+            font-size: .78rem;
+        }
+
+        /* Form panel */
+        .form-panel {
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 50px 20px;
+            padding: 42px 30px;
+            background:
+                radial-gradient(circle at 100% 0%, rgba(169, 189, 235, .2), transparent 32%),
+                var(--cream);
         }
 
-        .auth-card {
+        .form-wrap {
             width: 100%;
-            max-width: 480px;
-            padding: 35px;
-            border-radius: 20px;
-            background: rgba(30, 30, 50, 0.95);
-            border: 1px solid rgba(141, 133, 255, 0.25);
+            max-width: 465px;
         }
 
-        .auth-card h1 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .auth-description {
-            text-align: center;
-            margin-bottom: 25px;
-            color: #b9b9cb;
-        }
-
-        .auth-tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        .auth-tabs button {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            background: #25253d;
-            color: white;
-        }
-
-        .auth-tabs button.active {
-            background: #8d85ff;
-            color: #fff;
-        }
-
-        .auth-form {
+        .mobile-brand {
             display: none;
         }
 
-        .auth-form.active {
-            display: block;
+        .form-heading {
+            margin-bottom: 27px;
         }
 
-        .auth-form label {
-            display: block;
-            margin: 12px 0 6px;
+        .form-heading .eyebrow {
+            color: var(--royal-dark);
+            text-transform: uppercase;
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
         }
 
-        .auth-form input {
-            width: 100%;
-            padding: 12px;
+        .form-heading h2 {
+            color: var(--navy);
+            font-family: "Playfair Display", serif;
+            font-size: 2.35rem;
+            line-height: 1.2;
+            margin: 9px 0 9px;
+        }
+
+        .form-heading p {
+            color: var(--muted);
+            font-size: .94rem;
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            padding: 5px;
+            background: #F0F3F9;
+            border-radius: 13px;
+            margin-bottom: 25px;
+        }
+
+        .tab {
+            min-height: 43px;
+            border: 0;
             border-radius: 9px;
-            border: 1px solid #44445c;
-            background: #17172a;
-            color: white;
+            background: transparent;
+            color: #69778A;
+            font-weight: 700;
+            font-size: .9rem;
+            transition: .2s ease;
         }
 
-        .auth-submit {
+        .tab.active {
+            color: var(--navy);
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(11, 31, 58, .07);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: appear .25s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field label {
+            display: block;
+            color: #34445C;
+            font-weight: 700;
+            font-size: .85rem;
+            margin-bottom: 7px;
+        }
+
+        .field input {
             width: 100%;
-            margin-top: 20px;
-            padding: 13px;
-            border: none;
+            min-height: 49px;
+            padding: 0 14px;
+            color: var(--navy);
+            background: var(--white);
+            border: 1px solid #DCE3ED;
+            border-radius: 11px;
+            outline: none;
+            transition: border .2s ease, box-shadow .2s ease;
+        }
+
+        .field input::placeholder {
+            color: #A1ACBA;
+        }
+
+        .field input:focus {
+            border-color: var(--royal);
+            box-shadow: 0 0 0 3px rgba(65, 105, 225, .12);
+        }
+
+        .field input[aria-invalid="true"] {
+            border-color: var(--danger);
+        }
+
+        .field-hint {
+            display: block;
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: .75rem;
+        }
+
+        .name-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 75px;
+        }
+
+        .show-password {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--royal-dark);
+            font-size: .78rem;
+            font-weight: 800;
+            padding: 6px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 2px 0 20px;
+            color: var(--muted);
+            font-size: .82rem;
+        }
+
+        .form-row a {
+            color: var(--royal-dark);
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 51px;
+            border: 0;
+            border-radius: 12px;
+            background: var(--royal);
+            color: var(--white);
+            font-weight: 800;
+            box-shadow: 0 8px 18px rgba(65, 105, 225, .18);
+            transition: background .2s ease, transform .2s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--royal-dark);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:disabled {
+            opacity: .65;
+            cursor: wait;
+            transform: none;
+        }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
             border-radius: 10px;
-            background: #8d85ff;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
+            font-size: .83rem;
+            line-height: 1.5;
+            margin-bottom: 17px;
         }
 
-        .auth-message {
-            margin-top: 15px;
+        .message.show {
+            display: block;
+        }
+
+        .message.error {
+            color: var(--danger);
+            background: #FDEDEC;
+            border: 1px solid #F8D1CE;
+        }
+
+        .message.success {
+            color: var(--success);
+            background: #EAF7F0;
+            border: 1px solid #CBEBD8;
+        }
+
+        .form-bottom {
             text-align: center;
-            color: #ff9b9b;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: .83rem;
         }
 
-        .auth-back {
-            text-align: center;
-            margin-top: 20px;
+        .form-bottom a {
+            color: var(--royal-dark);
+            font-weight: 800;
         }
 
-        .auth-back a {
-            color: #aaa1ff;
-           text-decoration: none;
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: #68778D;
+            font-size: .85rem;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            color: var(--royal);
+        }
+
+        @media (max-width: 850px) {
+            .page {
+                grid-template-columns: .78fr 1.22fr;
+            }
+
+            .welcome-panel {
+                padding: 32px 28px;
+            }
+
+            .welcome-content h1 {
+                font-size: 2.7rem;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .page {
+                display: block;
+            }
+
+            .welcome-panel {
+                display: none;
+            }
+
+            .form-panel {
+                min-height: 100vh;
+                padding: 30px 22px;
+            }
+
+            .form-wrap {
+                max-width: 440px;
+            }
+
+            .mobile-brand {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--navy);
+                font-weight: 800;
+                font-size: 1.25rem;
+                margin-bottom: 38px;
+            }
+
+            .mobile-brand .brand-mark {
+                color: white;
+            }
+
+            .mobile-brand-logo {
+                display: block;
+                width: 166px;
+                max-height: 42px;
+                height: auto;
+                object-fit: contain;
+            }
+
+            .form-heading h2 {
+                font-size: 2.15rem;
+            }
+        }
+
+        @media (max-width: 390px) {
+            .name-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
+        /* SignMark wordmark */
+        .wm {
+            display: inline-block;
+            font-family: "Playfair Display", Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -.4px;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        .wm .wm-sign {
+            font-style: italic;
+            color: inherit;
+        }
+
+        .wm .wm-i {
+            position: relative;
+            display: inline-block;
+            color: inherit;
+        }
+
+        .wm .wm-hand {
+            position: absolute;
+            left: 50%;
+            top: -.2em;
+            width: .5em;
+            height: .5em;
+            transform: translateX(-50%) rotate(-8deg);
+            fill: none;
+            stroke: var(--wm-mark, #4169E1);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .wm .wm-mark,
+        .wm .wm-dot {
+            color: var(--wm-mark, #4169E1);
+            font-style: normal;
+        }
+
+        .welcome-panel .wm,
+        footer .wm,
+        .site-footer .wm {
+            --wm-mark: #A9BDEB;
         }
     </style>
 </head>
 
 <body>
+    <main class="page">
+        <aside class="welcome-panel">
+            <a class="brand" href="/index" aria-label="SignMark homepage">
+                <img class="brand-logo" src="{{ url_for('static', filename='signmark-wordmark-auth-dark.png') }}" alt="">
+            </a>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="logo">Sign<span>Mark.</span></div>
-
-        <div class="nav-links">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-        </div>
-    </nav>
-
-    <!-- AUTH SECTION -->
-    <section class="auth-section">
-
-        <div class="auth-card">
-
-            <h1>Welcome to <span>SignMark</span></h1>
-
-            <p class="auth-description">
-                Sign in or create your account to continue.
-            </p>
-
-            <!-- TABS -->
-            <div class="auth-tabs">
-                <button id="loginTab" class="active" type="button">
-                    Login
-                </button>
-
-                <button id="registerTab" type="button">
-                    Register
-                </button>
+            <div class="welcome-content">
+                <span class="welcome-kicker">Welcome to SignMark</span>
+                <h1>Let's make communication <span>more meaningful.</span></h1>
+                <p>
+                    Explore sign language recognition and learning through a platform
+                    designed to bring technology and accessibility together.
+                </p>
             </div>
 
-            <!-- LOGIN FORM -->
-            <form id="loginForm" class="auth-form active">
-
-                <label for="loginEmail">Email</label>
-                <input
-                    type="email"
-                    id="loginEmail"
-                    required
-                    placeholder="Enter your email"
-                >
-
-                <label for="loginPassword">Password</label>
-                <input
-                    type="password"
-                    id="loginPassword"
-                    required
-                    placeholder="Enter your password"
-                >
-
-                <button type="submit" class="auth-submit">
-                    Login
-                </button>
-
-            </form>
-
-            <!-- REGISTER FORM -->
-            <form id="registerForm" class="auth-form">
-
-                <label for="firstName">First Name</label>
-                <input
-                    type="text"
-                    id="firstName"
-                    required
-                    placeholder="First name"
-                >
-
-                <label for="lastName">Last Name</label>
-                <input
-                    type="text"
-                    id="lastName"
-                    required
-                    placeholder="Last name"
-                >
-
-                <label for="registerEmail">Email</label>
-                <input
-                    type="email"
-                    id="registerEmail"
-                    required
-                    placeholder="Enter your email"
-                >
-
-                <label for="dateOfBirth">Date of Birth</label>
-                <input
-                    type="date"
-                    id="dateOfBirth"
-                    required
-                >
-
-                <label for="registerPassword">Password</label>
-                <input
-                    type="password"
-                    id="registerPassword"
-                    minlength="8"
-                    maxlength="128"
-                    required
-                    placeholder="Minimum 8 characters"
-                >
-
-                <button type="submit" class="auth-submit">
-                    Create Account
-                </button>
-
-            </form>
-
-            <!-- MESSAGE -->
-            <p id="authMessage" class="auth-message"></p>
-
-            <div class="auth-back">
-                <a href="/">← Back to Home</a>
+            <div class="welcome-decoration">
+                <div class="decoration-icon" aria-hidden="true">✧</div>
+                <div>
+                    <strong>Every Sign Leaves a Meaningful Mark.</strong>
+                    <small>Learn. Recognise. Connect.</small>
+                </div>
             </div>
 
-        </div>
+        </aside>
 
-    </section>
+        <section class="form-panel">
+            <div class="form-wrap">
+                <a class="mobile-brand" href="/index">
+                    <img class="mobile-brand-logo" src="{{ url_for('static', filename='signmark-wordmark-auth-light.png') }}" alt="SignMark">
+                </a>
 
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 SignMark. Making communication accessible.</p>
-    </footer>
+                <div class="form-heading">
+                    <span class="eyebrow">Your SignMark account</span>
+                    <h2 id="headingTitle">Welcome back</h2>
+                    <p id="headingDescription">Sign in to continue your SignMark journey.</p>
+                </div>
 
-    <!-- AUTH JAVASCRIPT -->
+                <div class="tabs" role="tablist" aria-label="Account options">
+                    <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">Log
+                        in</button>
+                    <button class="tab" id="registerTab" type="button" role="tab" aria-selected="false">Create
+                        account</button>
+                </div>
+
+                <div id="loginMessage" class="message" role="alert" aria-live="polite"></div>
+                <div id="registerMessage" class="message" role="alert" aria-live="polite"></div>
+
+                <!-- Login -->
+                <form id="loginForm" class="form-section active" novalidate>
+                    <div class="field">
+                        <label for="loginEmail">Email address</label>
+                        <input id="loginEmail" name="email" type="email" placeholder="you@example.com"
+                            autocomplete="email" required maxlength="254">
+                    </div>
+
+                    <div class="field">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrap">
+                            <input id="loginPassword" name="password" type="password" placeholder="Enter your password"
+                                autocomplete="current-password" required>
+                            <button class="show-password" type="button" data-target="loginPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <span>Use your registered email and password.</span>
+                    </div>
+
+                    <button class="submit-btn" id="loginSubmit" type="submit">Log in <span
+                            aria-hidden="true">→</span></button>
+                    <p class="form-bottom">New to SignMark? <a href="#" id="switchToRegister">Create an account</a></p>
+                </form>
+
+                <!-- Registration -->
+                <form id="registerForm" class="form-section" novalidate>
+                    <div class="name-grid">
+                        <div class="field">
+                            <label for="firstName">First name</label>
+                            <input id="firstName" name="first_name" type="text" placeholder="First name"
+                                autocomplete="given-name" required maxlength="50">
+                        </div>
+                        <div class="field">
+                            <label for="lastName">Last name</label>
+                            <input id="lastName" name="last_name" type="text" placeholder="Last name"
+                                autocomplete="family-name" required maxlength="50">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="registerEmail">Email address</label>
+                        <input id="registerEmail" name="email" type="email" placeholder="you@example.com"
+                            autocomplete="email" required maxlength="254">
+                    </div>
+
+                    <div class="field">
+                        <label for="dateOfBirth">Date of birth</label>
+                        <input id="dateOfBirth" name="date_of_birth" type="date" autocomplete="bday" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="registerPassword">Create password</label>
+                        <div class="password-wrap">
+                            <input id="registerPassword" name="password" type="password"
+                                placeholder="At least 8 characters" autocomplete="new-password" required minlength="8"
+                                maxlength="128">
+                            <button class="show-password" type="button" data-target="registerPassword">Show</button>
+                        </div>
+                        <small class="field-hint">Use at least 8 characters.</small>
+                    </div>
+
+                    <button class="submit-btn" id="registerSubmit" type="submit">Create account <span
+                            aria-hidden="true">→</span></button>
+                    <p class="form-bottom">Already have an account? <a href="#" id="switchToLogin">Log in</a></p>
+                </form>
+
+                <a class="back-link" href="/index"><span aria-hidden="true">←</span> Back to homepage</a>
+            </div>
+        </section>
+    </main>
+
+
     <script>
-
         const loginTab = document.getElementById("loginTab");
         const registerTab = document.getElementById("registerTab");
-
         const loginForm = document.getElementById("loginForm");
         const registerForm = document.getElementById("registerForm");
+        const headingTitle = document.getElementById("headingTitle");
+        const headingDescription = document.getElementById("headingDescription");
 
-        const authMessage = document.getElementById("authMessage");
 
-        // Switch to Login
-        loginTab.addEventListener("click", function () {
+        // The backend expects a date in YYYY-MM-DD format.
+        const dobInput = document.getElementById("dateOfBirth");
+        dobInput.max = new Date().toISOString().slice(0, 10);
 
-            loginTab.classList.add("active");
-            registerTab.classList.remove("active");
+        function clearMessages() {
+            ["loginMessage", "registerMessage"].forEach(id => {
+                const element = document.getElementById(id);
+                element.textContent = "";
+                element.className = "message";
+            });
+        }
 
-            loginForm.classList.add("active");
-            registerForm.classList.remove("active");
+        function showMessage(type, message, kind = "error") {
+            const element = document.getElementById(type);
+            element.textContent = message;
+            element.className = `message show ${kind}`;
+        }
 
-            authMessage.textContent = "";
+        function switchMode(mode) {
+            clearMessages();
+            const isLogin = mode === "login";
 
-        });
+            loginTab.classList.toggle("active", isLogin);
+            registerTab.classList.toggle("active", !isLogin);
+            loginTab.setAttribute("aria-selected", String(isLogin));
+            registerTab.setAttribute("aria-selected", String(!isLogin));
 
-        // Switch to Register
-        registerTab.addEventListener("click", function () {
+            loginForm.classList.toggle("active", isLogin);
+            registerForm.classList.toggle("active", !isLogin);
 
-            registerTab.classList.add("active");
-            loginTab.classList.remove("active");
+            headingTitle.textContent = isLogin ? "Welcome back" : "Create your account";
+            headingDescription.textContent = isLogin
+                ? "Sign in to continue your SignMark journey."
+                : "Join SignMark and start exploring.";
 
-            registerForm.classList.add("active");
-            loginForm.classList.remove("active");
+            document.title = isLogin ? "Log in | SignMark" : "Create account | SignMark";
+        }
 
-            authMessage.textContent = "";
+        loginTab.addEventListener("click", () => switchMode("login"));
+        registerTab.addEventListener("click", () => switchMode("register"));
 
-        });
-
-        // LOGIN
-        loginForm.addEventListener("submit", async function (event) {
-
+        document.getElementById("switchToRegister").addEventListener("click", event => {
             event.preventDefault();
+            switchMode("register");
+        });
 
-            authMessage.textContent = "Logging in...";
+        document.getElementById("switchToLogin").addEventListener("click", event => {
+            event.preventDefault();
+            switchMode("login");
+        });
 
-            const data = {
-                email: document.getElementById("loginEmail").value,
-                password: document.getElementById("loginPassword").value
-            };
+        document.querySelectorAll(".show-password").forEach(button => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.target);
+                const isPassword = input.type === "password";
+                input.type = isPassword ? "text" : "password";
+                button.textContent = isPassword ? "Hide" : "Show";
+            });
+        });
 
+        function validEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function setLoading(button, loading, label) {
+            button.disabled = loading;
+            button.textContent = loading ? "Please wait..." : label;
+        }
+
+        async function sendAuthRequest(endpoint, payload) {
+            const response = await fetch(endpoint, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify(payload)
+            });
+
+            let data = {};
             try {
-
-                const response = await fetch("/api/auth/login", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                const result = await response.json();
-
-                if (response.ok) {
-                    authMessage.style.color = "#8dffb0";
-                    authMessage.textContent = "Login successful!";
-
-                    window.location.href = "/home";
-                } else {
-                    authMessage.style.color = "#ff9b9b";
-                    authMessage.textContent =
-                        result.message || result.error?.message || "Login failed.";
-                }
-
-            } catch (error) {
-
-                authMessage.style.color = "#ff9b9b";
-                authMessage.textContent =
-                    "Server connection failed. Please try again.";
-
+                data = await response.json();
+            } catch {
+                throw new Error("The server returned an unexpected response. Please try again.");
             }
 
-        });
+            if (!response.ok || data.ok === false) {
+                const details = data.error && data.error.details
+                    ? Object.values(data.error.details).join(" ")
+                    : "";
+                const message = details || data.message || data.error?.message || data.error
+                    || "Unable to complete your request.";
 
-        // REGISTER
-        registerForm.addEventListener("submit", async function (event) {
-
-            event.preventDefault();
-
-            authMessage.textContent = "Creating account...";
-
-            const data = {
-                first_name: document.getElementById("firstName").value,
-                last_name: document.getElementById("lastName").value,
-                email: document.getElementById("registerEmail").value,
-                date_of_birth: document.getElementById("dateOfBirth").value,
-                password: document.getElementById("registerPassword").value
-            };
-
-            try {
-
-                const response = await fetch("/api/auth/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(data)
-                });
-
-                const result = await response.json();
-
-                if (response.ok) {
-
-                    authMessage.style.color = "#8dffb0";
-                    authMessage.textContent =
-                        "Account created successfully!";
-
-                    window.location.href = "/home";
-
-                } else {
-
-                    authMessage.style.color = "#ff9b9b";
-                    authMessage.textContent =
-                        result.message || result.error?.message || "Registration failed.";
-
-                }
-
-            } catch (error) {
-
-                authMessage.style.color = "#ff9b9b";
-                authMessage.textContent =
-                    "Server connection failed. Please try again.";
-
+                throw new Error(typeof message === "string"
+                    ? message
+                    : "Please check your details and try again.");
             }
 
+            return data;
+        }
+
+        // Login
+        loginForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            clearMessages();
+
+            const email = document.getElementById("loginEmail").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const button = document.getElementById("loginSubmit");
+
+            if (!email || !validEmail(email)) {
+                showMessage("loginMessage", "Please enter a valid email address.");
+                return;
+            }
+
+            if (!password) {
+                showMessage("loginMessage", "Please enter your password.");
+                return;
+            }
+
+            setLoading(button, true, "Log in →");
+
+            try {
+                await sendAuthRequest("/api/auth/login", { email, password });
+                showMessage("loginMessage", "Login successful. Taking you to your dashboard...", "success");
+                window.location.assign("/home");
+            } catch (error) {
+                showMessage("loginMessage", error.message);
+                setLoading(button, false, "Log in →");
+            }
         });
 
+        // Registration
+        registerForm.addEventListener("submit", async event => {
+            event.preventDefault();
+            clearMessages();
+
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const email = document.getElementById("registerEmail").value.trim();
+            const dateOfBirth = dobInput.value;
+            const password = document.getElementById("registerPassword").value;
+            const button = document.getElementById("registerSubmit");
+
+            if (!firstName || !lastName) {
+                showMessage("registerMessage", "Please enter both your first name and last name.");
+                return;
+            }
+
+            if (!email || !validEmail(email)) {
+                showMessage("registerMessage", "Please enter a valid email address.");
+                return;
+            }
+
+            if (!dateOfBirth) {
+                showMessage("registerMessage", "Please select your date of birth.");
+                return;
+            }
+
+            if (dateOfBirth >= new Date().toISOString().slice(0, 10)) {
+                showMessage("registerMessage", "Please enter a date of birth in the past.");
+                return;
+            }
+
+            if (password.length < 8 || password.length > 128) {
+                showMessage("registerMessage", "Your password must be between 8 and 128 characters.");
+                return;
+            }
+
+            const payload = {
+                first_name: firstName,
+                last_name: lastName,
+                email,
+                date_of_birth: dateOfBirth,
+                password
+            };
+
+            setLoading(button, true, "Create account →");
+
+            try {
+                await sendAuthRequest("/api/auth/register", payload);
+                showMessage("registerMessage", "Your account has been created. Redirecting...", "success");
+                window.location.assign("/home");
+            } catch (error) {
+                showMessage("registerMessage", error.message);
+                setLoading(button, false, "Create account →");
+            }
+        });
     </script>
-
 </body>
+
 </html>

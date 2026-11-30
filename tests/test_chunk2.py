@@ -65,6 +65,18 @@ class Chunk2Tests(unittest.TestCase):
         self.assertTrue(good.get_json()["success"])
         self.assertEqual(self.c.get("/api/auth/me").status_code, 200)
 
+    def test_server_restart_invalidates_old_session_cookie(self):
+        self.register()
+        cookie = self.c.get_cookie("session")
+        self.assertIsNotNone(cookie)
+        replacement = create_app(service=RichFake(), config={
+            "TESTING": True, "REQUIRE_LOGIN": True, "DB_PATH": str(self.dir / "t.db"),
+            "STATIC_SIGNS_DIR": str(self.dir / "signs"),
+            "CATALOGUE_FILE": str(self.dir / "dictionary.json"), "REPORTS_DIR": str(self.dir)})
+        other_client = replacement.test_client()
+        other_client.set_cookie("session", cookie.value)
+        self.assertEqual(other_client.get("/api/auth/me").status_code, 401)
+
     def test_password_is_hashed_and_duplicates_rejected(self):
         self.register()
         row = auth_db.user_by_email(str(self.dir / "t.db"), "asha@example.com")
@@ -93,6 +105,39 @@ class Chunk2Tests(unittest.TestCase):
         self.assertEqual(self.c.post("/api/predict/image").status_code, 401)
         self.register()
         self.assertEqual(self.c.get("/api/dictionary").status_code, 200)
+
+    def test_quiz_progress_is_persistent_and_deduplicated(self):
+        self.assertEqual(self.c.get("/api/quiz/progress").status_code, 401)
+        self.register()
+        event_id = "8d204a3a-df16-45ca-9d04-3478b25f4c00"
+        attempt_id = "50c4c490-3a18-4ce2-aabf-14704b71326d"
+        answer = {"event_id": event_id, "attempt_id": attempt_id, "mode": "Beginner",
+                  "level": "Beginner", "correct": True}
+        first = self.c.post("/api/quiz/progress/answer", json=answer)
+        self.assertEqual(first.status_code, 201)
+        self.assertTrue(first.get_json()["data"]["recorded"])
+        retry = self.c.post("/api/quiz/progress/answer", json=answer)
+        self.assertEqual(retry.status_code, 200)
+        self.assertFalse(retry.get_json()["data"]["recorded"])
+        wrong_answer = {**answer, "event_id": "243b4dce-6f3c-493d-928f-b232f06f815f",
+                        "attempt_id": "fce3b412-a8da-4272-b7a4-ac8446c97234",
+                        "mode": "Intermediate", "level": "Intermediate", "correct": False}
+        self.c.post("/api/quiz/progress/answer", json=wrong_answer)
+        progress = self.c.get("/api/quiz/progress").get_json()["data"]
+        self.assertEqual((progress["total_answers"], progress["correct"], progress["incorrect"],
+                          progress["accuracy"]), (2, 1, 1, 50))
+        self.assertEqual(progress["levels"]["Beginner"]["accuracy"], 100)
+        self.assertEqual(progress["levels"]["Intermediate"]["incorrect"], 1)
+        self.assertEqual(len(progress["history"]), 2)
+        self.assertTrue(all(item["total"] == 1 for item in progress["history"]))
+        self.assertIn("answered_at", progress["history"][0])
+        self.c.post("/api/auth/logout")
+        self.c.post("/api/auth/login", json={"email": USER["email"], "password": USER["password"]})
+        self.assertEqual(self.c.get("/api/quiz/progress").get_json()["data"]["total_answers"], 2)
+        with self.app.app_context():
+            saved = auth_db.quiz_answers_for_user(str(self.dir / "t.db"), 1)
+        self.assertEqual(len(saved), 2)
+        self.assertNotIn("answer", saved[0].keys())
 
     # ---- dictionary ----
     def test_dictionary(self):
@@ -152,8 +197,11 @@ class Chunk2Tests(unittest.TestCase):
         self.assertEqual((r.status_code, r.headers["Location"]), (302, "/auth"))
         self.register()
         self.assertEqual(self.c.get("/home").status_code, 200)             # placeholder until the frontend file exists
+        self.assertEqual(self.c.get("/").headers["Location"], "/home")
+        self.assertEqual(self.c.get("/index").headers["Location"], "/home")
         self.assertEqual(self.c.get("/studio").status_code, 200)           # the real page, or a placeholder if the file is missing
-        self.assertEqual(self.c.get("/index").status_code, 200)
+        self.c.post("/api/auth/logout")
+        self.assertEqual(self.c.get("/").status_code, 200)
 
 
 if __name__ == "__main__":

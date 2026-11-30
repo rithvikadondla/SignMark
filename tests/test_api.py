@@ -57,7 +57,10 @@ def data_url(value):
 class ApiTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.app = create_app(service=FakeService(), config={"REPORTS_DIR": self.tmp.name, "TESTING": True})
+        self.app = create_app(service=FakeService(), config={
+            "REPORTS_DIR": self.tmp.name, "DB_PATH": str(Path(self.tmp.name) / "signmark-test.db"),
+            "TESTING": True,
+        })
         self.c = self.app.test_client()
 
     def tearDown(self):
@@ -120,6 +123,7 @@ class ApiTests(unittest.TestCase):
     def test_frame(self):
         r = self.c.post("/api/predict/frame", json={"image": data_url(150), "mode": "alphabet", "session_id": "s"})
         self.assertEqual(r.get_json()["data"]["label"], "A")
+        self.assertTrue(r.get_json()["data"]["capture_feedback"]["tips"])
         r = self.c.post("/api/predict/frame", json={"image": "%%%", "mode": "alphabet"})
         self.assertEqual(r.get_json()["error"]["code"], "BAD_IMAGE")
         r = self.c.post("/api/predict/frame", json={"mode": "alphabet"})

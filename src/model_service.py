@@ -99,3 +99,57 @@ class ModelService:
             status, label, message = "confident", best, "Prediction made"
         return {"status": status, "label": label, "confidence": round(conf, 4),
                 "top3": top3, "threshold": thr, "message": message}
+
+
+    def predict_auto(self, rgb, camera_frame=False):
+        """Try each installed sign model and return the strongest confident candidate.
+
+        This is best-effort routing across independent classifiers; their softmax scores
+        are not calibrated against one another, so a unified model is still the route to
+        stronger cross-category accuracy.
+        """
+        candidates = []
+        for task in TASKS:
+            if not self.available(task):
+                continue
+            task_rgb = rgb
+            if camera_frame and task in ("alphabet", "numbers"):
+                height, width = rgb.shape[:2]
+                side = max(1, round(min(height, width) * 0.8))
+                left = (width - side) // 2
+                top = (height - side) // 2
+                task_rgb = rgb[top:top + side, left:left + side]
+            result = self.predict(task, task_rgb)
+            label = result["label"] or (result.get("top3") or [{}])[0].get("label")
+            threshold = float(result["threshold"])
+            confidence = float(result["confidence"])
+            normalized = max(0.0, confidence - threshold) / max(1e-6, 1.0 - threshold)
+            quality = float(self._meta[task].get("test_accuracy", 1.0))
+            candidates.append({"task": task, "result": result, "label": label,
+                               "score": normalized * quality})
+        if not candidates:
+            raise LookupError("No trained sign models are available")
+
+        sign_confident = [item for item in candidates
+                          if item["result"]["status"] == "confident"]
+        no_hand = [item for item in candidates
+                   if item["result"]["status"] == "no_hand"]
+        pool = sign_confident or no_hand or candidates
+        best = max(pool, key=lambda item: item["score"])
+        result = best["result"]
+        status = result["status"] if (sign_confident or no_hand) else "uncertain"
+        ranked = sorted(candidates, key=lambda item: item["score"], reverse=True)
+        top3 = [{"label": item["label"], "confidence": item["result"]["confidence"],
+                 "mode": item["task"]} for item in ranked[:3] if item["label"]]
+        if status == "no_hand":
+            label = None
+            message = "No hand sign detected. Show one clear supported sign."
+        elif status == "confident":
+            label = result["label"]
+            message = f"Recognized by the {best['task']} model."
+        else:
+            label = None
+            message = "No category was confident enough. Hold one clear sign steady and try again."
+        return {"status": status, "label": label, "confidence": result["confidence"],
+                "top3": top3, "threshold": result["threshold"], "message": message,
+                "detected_task": best["task"]}

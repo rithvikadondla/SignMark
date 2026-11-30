@@ -1,30 +1,25 @@
 """Creates the Flask application. Routes live in src/api/, model code in src/model_service.py."""
-import os
 import secrets
+import mimetypes
 from datetime import timedelta
 from pathlib import Path
 
 from flask import Flask, request, session
 
 from src import auth_db
-from src.api import routes_auth, routes_content, routes_info, routes_pages, routes_predict
+from src.api import routes_auth, routes_content, routes_info, routes_pages, routes_predict, routes_quiz_progress, routes_personal
 from src.api.responses import fail
 from src.model_service import ModelService
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-PROTECTED_PREFIXES = ("/api/predict", "/api/practice", "/api/text-to-sign", "/api/dictionary",
-                      "/api/insights", "/reports/")
+mimetypes.add_type("image/webp", ".webp")
+PROTECTED_PREFIXES = ("/api/predict", "/api/practice", "/api/text-to-sign", "/api/dictionary", "/api/personal/",
+                      "/api/insights", "/api/quiz/progress", "/reports/")
 
 
 def load_secret_key():
-    """SIGNMARK_SECRET if set, otherwise a random key created once and kept in data/.secret_key."""
-    if os.environ.get("SIGNMARK_SECRET"):
-        return os.environ["SIGNMARK_SECRET"]
-    f = PROJECT_ROOT / "data" / ".secret_key"
-    if not f.exists():
-        f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_text(secrets.token_hex(32))
-    return f.read_text().strip()
+    """Create a process-local signing key so stopping Flask invalidates old sessions."""
+    return secrets.token_hex(32)
 
 
 def create_app(service=None, config=None):
@@ -32,7 +27,7 @@ def create_app(service=None, config=None):
                 static_folder=str(PROJECT_ROOT / "static"))
     app.config.update(
         SECRET_KEY=None, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_HTTPONLY=True,
-        PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
+        PERMANENT_SESSION_LIFETIME=timedelta(days=365), SESSION_REFRESH_EACH_REQUEST=True,
         REQUIRE_LOGIN=False,        # app.py switches this on for the real server
         DB_PATH=str(PROJECT_ROOT / "data" / "signmark.db"),
         STATIC_SIGNS_DIR=str(PROJECT_ROOT / "static" / "signs"),
@@ -53,7 +48,7 @@ def create_app(service=None, config=None):
             service.load_all()          # once at start-up, never per request
     app.extensions["signmark_models"] = service
 
-    for module in (routes_info, routes_predict, routes_auth, routes_content, routes_pages):
+    for module in (routes_info, routes_predict, routes_auth, routes_content, routes_pages, routes_quiz_progress, routes_personal):
         app.register_blueprint(module.bp)
 
     @app.before_request

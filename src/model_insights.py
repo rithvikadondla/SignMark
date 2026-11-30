@@ -22,6 +22,21 @@ REPORTS = Path(__file__).resolve().parents[1] / "reports"
 MODELS = Path(__file__).resolve().parents[1] / "models"
 TASKS = ("alphabet", "numbers", "phrases")
 
+MODEL_LABELS = {
+    "cnn": "CNN",
+    "mobilenetv2": "MobileNetV2",
+    "random_forest": "Pixel RF",
+    "svm_rbf": "Pixel RBF SVM",
+    "landmarks_mlp": "Landmark MLP",
+    "landmarks_random_forest": "Landmark RF",
+    "landmarks_svm_rbf": "Landmark RBF SVM",
+}
+
+
+def display_model(model):
+    return MODEL_LABELS.get(model, model.replace("_", " "))
+
+
 
 def load_runs():
     runs = {t: [] for t in TASKS}
@@ -196,7 +211,7 @@ def charts(runs):
         )
         ax.set_xticks(x)
         ax.set_xticklabels(
-            [r["model"].replace("landmarks_", "lm_") for r in rs],
+            [display_model(r["model"]) for r in rs],
             rotation=40,
             ha="right",
             fontsize=8,
@@ -226,7 +241,7 @@ def charts(runs):
         ax.barh([c for _, c in items], [v for v, _ in items], color="#5B7DB1")
         ax.set_xlim(0, 1)
         ax.tick_params(axis="y", labelsize=max(5, 9 - len(items) // 10))
-        ax.set_xlabel(f"F1 per class (deployed: {best['model']})")
+        ax.set_xlabel(f"F1 per class (active: {display_model(best['model'])})")
     plt.tight_layout()
     fig.savefig(REPORTS / "per_class_f1.png", dpi=150)
     plt.close(fig)

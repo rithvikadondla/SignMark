@@ -1,1 +1,66 @@
 
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Keep large datasets and generated arrays out of Git; retain small dataset metadata.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/arrays_info.json
+!data/processed/label_map.json
+!data/processed/preprocess_info.json
+!data/processed/split_info.json
+data/interim/
+
+# Runtime Keras weights (*.keras) and *_meta.json files are intentionally trackable.
+# Keep alternative/experimental model formats out unless specifically needed.
+models/*.h5
+models/*.pkl
+models/*.joblib
+models/*.tflite
+
+# Generated outputs
+outputs/
+results/
+reports/figures/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+data/signmark.db
+data/.secret_key
